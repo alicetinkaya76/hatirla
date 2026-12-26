@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Hatırla • Telefonla yapay zekâ atölyesi</title>
+<style>
+:root{--ink:#162947;--blue:#204cbb;--line:#d9e0ea;--paper:#fffdf8;--red:#a93823;--sub:#485b78;--cloud:#eef3ff;--ser:Georgia,'Times New Roman',serif;--bg:#f6f8fc}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;margin:0}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header,footer,.row,nav,.brand,.choices{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}header{padding:19px 0;border-bottom:1px solid var(--line)}
+.brand{font:700 30px/1 var(--ser);letter-spacing:-1.1px;color:var(--ink);text-decoration:none}.brand svg{width:39px;height:36px}
+a{color:var(--blue);text-underline-offset:3px}nav{gap:4px}nav a,.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:10px 16px;border-radius:10px;border:1px solid transparent;color:var(--ink);background:transparent;cursor:pointer;text-decoration:none;font:600 1rem/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+nav a[aria-current=page]{background:#e1eaff;color:#153f9b}button,.btn{background:white;border-color:#bdc9dc}button.primary,.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}button:hover,nav a:hover,.btn:hover{border-color:var(--blue)}button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:var(--cloud)}
+:focus-visible{outline:3px solid #df7252;outline-offset:3px}
+main{padding:32px 0 25px}h1,h2,h3,p,blockquote{margin:0}h1,h2{font-family:var(--ser);line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(2rem,4.2vw,3.2rem);margin:7px 0 11px}h2{font-size:clamp(1.54rem,2.6vw,2rem);margin:9px 0 17px}h3{font-size:1.11rem}
+.lead{color:var(--sub);margin-bottom:22px}.eyebrow,.tag{color:var(--blue);font-weight:730;font-size:.79rem;letter-spacing:.09em;text-transform:uppercase}.tag{color:var(--red)}.mini,small,footer{color:var(--sub);font-size:.92rem;line-height:1.5}
+.split{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);align-items:start;gap:22px}.split>*{min-width:0}
+.card{border:1px solid var(--line);background:white;padding:clamp(18px,2.3vw,30px);border-radius:17px;box-shadow:0 5px 12px #10205004}
+.paper{background:var(--paper);border-color:#e7ddce;position:relative}.paper:before{content:"";position:absolute;right:24px;top:-1px;width:22px;height:35px;background:#e06448;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.paper .tag{padding-right:26px}.passage{padding:0;margin:0;list-style:none}.passage li{padding:7px 8px 7px 37px;font:1.16rem/1.49 var(--ser);position:relative;border-radius:8px;margin:2px -8px;scroll-margin-top:20px}
+.passage li span{position:absolute;left:8px;top:10px;color:#766c56;font:600 .87rem/1.45 Arial,sans-serif}
+.passage li.lit{background:#ffebbb;color:#302912;box-shadow:inset 3px 0 #c46a29}
+.source{padding-top:13px;border-top:1px solid #e4ddcf;margin-top:16px}
+.gap{margin-top:13px}.top{margin-top:22px}.grid{display:grid;gap:12px}p+p{margin-top:9px}label,.lab{display:block;font-size:.98rem;font-weight:700;margin:0 0 7px}
+input,textarea{border-radius:10px;border:1px solid #a9b6d0;font:inherit;width:100%;color:var(--ink);background:#fff;padding:12px;min-width:0;resize:vertical}
+.askrow{display:flex;gap:7px}.askrow button{flex:none}.choice{justify-content:flex-start;text-align:left;padding:9px 12px;border-color:#ced8ed;color:#1e479e;font-size:.95rem}
+.samples{display:grid;gap:7px}.output{padding:16px;border-radius:12px;background:var(--cloud);overflow-wrap:anywhere}.output.uncertain{background:#fff0e9}.output blockquote{font:1.17rem/1.5 var(--ser);margin:8px 0}.output button{font-size:.94rem}
+.note{padding:14px 15px;border-radius:0 9px 9px 0;border-left:3px solid #e06448;background:#fff4ec;font-size:.97rem}
+summary{padding:11px 0;min-height:44px;font-size:.97rem;color:var(--blue);cursor:pointer;font-weight:650}
+.rules{margin-top:17px;border-top:1px solid var(--line);padding-top:6px}.link{background:none;padding:5px 0;border:0;color:var(--blue);min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border-radius:13px;color:white;background:#142b50;margin-top:18px}.next p{color:#dbe7ff;font-size:.95rem;margin-top:1px}.next a{white-space:nowrap}
+footer{padding:15px 0 24px;border-top:1px solid var(--line);font-size:.87rem}
+[hidden]{display:none!important}.wide{width:100%}.steps{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.steps button{flex:1;font-size:.96rem;padding:8px 9px}.inset{padding:12px 14px;border-radius:10px;background:var(--cloud)}
+#prompt{font-size:1rem;line-height:1.5;min-height:177px}#copyMsg,#teachMsg{font-size:.95rem;color:#115746;font-weight:600}#copyMsg:not(:empty),#teachMsg:not(:empty){margin-top:11px}
+.chatlinks a{flex:1}.chatlinks .btn{white-space:nowrap}#teach button{min-width:46px}.section{scroll-margin-top:16px}
+@media(max-width:820px){.split{grid-template-columns:1fr;gap:14px}header{padding:15px 0}main{padding:22px 0}.panel{display:contents}.paper{order:1}#action{order:0}.intro{margin:0 0 10px}.source{margin-top:10px}.next{flex-wrap:wrap}.passage li{font-size:1.12rem}.next a{white-space:normal}}
+@media(max-width:575px){body{font-size:16px}header{padding:12px 0 10px;gap:11px}.brand{font-size:1.58rem}.brand svg{width:31px;height:29px}nav{width:100%}nav a{flex:1;padding:9px 4px;min-height:44px;font-size:.98rem}main{padding:18px 0}.lead{font-size:1rem;line-height:1.42;margin-bottom:16px}h1{font-size:2.14rem}.card{padding:16px}.row{gap:5px}h2{margin:7px 0 12px}.top{margin-top:16px}.next{padding:16px}footer{gap:4px}.next a{width:100%}.choice{font-size:1rem}.steps button{font-size:.92rem}.askrow button{padding:9px 13px}.eyebrow,.tag{font-size:.75rem}.chatlinks .btn{font-size:.96rem}.chatlinks{gap:6px}}
+.times{margin:0;padding:0;list-style:none}.times li{padding:15px 0;display:grid;grid-template-columns:70px 1fr;gap:9px;border-bottom:1px solid var(--line)}.times li:last-child{border-bottom:0;padding-bottom:0}.times li:first-child{padding-top:3px}.times time{font-weight:650;font-variant-numeric:tabular-nums;color:var(--red);font-size:.93rem;padding-top:2px}.times a{font-weight:650}.times p{font-size:.96rem;margin:3px 0 0;color:var(--sub)}
+.shareRow{display:flex;align-items:center;gap:16px;margin-top:20px;border-top:1px solid var(--line);padding-top:16px}.shareRow img{display:block;width:142px;height:auto}.materials{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}.materials a{display:block;padding:11px 0;font-size:.97rem;font-weight:600}.materials a+a{margin-left:9px}#copied{overflow-wrap:anywhere;color:#115746;font-size:.94rem}.address{font-size:.95rem;overflow-wrap:anywhere;display:block;margin:12px 0}
+@media(max-width:575px){nav a{flex:1 0 auto;font-size:.93rem;padding:8px 3px}nav a:first-child{flex-grow:1.4}#atolye .paper{order:0}.times li{grid-template-columns:56px 1fr;gap:6px}.times time{font-size:.85rem}.shareRow{flex-wrap:wrap;justify-content:center;text-align:center}.shareRow img{width:180px}.materials{display:block}.materials a+a{margin-left:0}}
+@media(min-width:576px) and (max-width:820px){#atolye .paper{order:0}}
+@media(max-width:355px){nav{gap:1px}nav a{font-size:.86rem}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#sor" aria-label="Hatırla, başlangıç"><svg viewBox="0 0 42 38" aria-hidden="true"><path d="M2 4Q11 2 19 8V36Q12 30 2 31Z" fill="#204dbc"/><path d="M22 8Q30 2 40 4V31Q30 30 22 36Z" fill="#152d53"/><path d="M29 1H36V18L32.5 15 29 18Z" fill="#eb7056"/></svg>Hatırla</a>
+<nav aria-label="Etkinlikler"><a id="sorNav" aria-current="page" href="#sor">Metne sor</a><a id="sohbetNav" href="#sohbet">Sohbet</a><a href="calis.html">Çalış</a><a id="atolyeNav" href="#atolye">Atölye</a></nav>
+</header>
+<main>
+<noscript>Bu atölye için tarayıcında JavaScript açık olmalı.</noscript>
+<div id="lesson">
+<div class="eyebrow">Genç Ensar Konya &nbsp; / &nbsp; Yapay zekâ atölyesi</div>
+<h1>Cevap hangi satırda?</h1>
+<p class="lead">Sorunu yaz. Telefonunda çalışan küçük model bir satır önersin. Kararı metne bakarak sen ver.</p>
+<div class="split">
+<article class="card paper section" id="text">
+<div class="tag">Nûru’l-uyûn &nbsp; / &nbsp; Türkçe özet</div>
+<h2>Yolculukta iş bölümü</h2>
+<ol class="passage" id="lines">
+<li><span>01</span>Bir yolculukta bir koyunun hazırlanması için iş bölümü yapıldı.</li>
+<li><span>02</span>Bir kişi kesmeyi, bir başkası derisini yüzmeyi, bir diğeri pişirmeyi üstlendi.</li>
+<li><span>03</span>Hz. Peygamber odun toplamayı üstlendi.</li>
+<li><span>04</span>Yanındakiler bu işi de yapabileceklerini söylediler.</li>
+<li><span>05</span>O, arkadaşları arasında ayrıcalıklı olmak istemediğini belirtti ve odun topladı.</li>
+</ol>
+<p class="mini source">İbn Seyyidinnâs, <i>Nûru’l-uyûn</i>, Dârü’l-Minhâc, 2. baskı, 1427/2006, s. 52-53. Numaralar bu çalışma için eklendi.</p>
+<details><summary>Bu parçayı nasıl okuyalım?</summary><p class="mini">Bu beş cümle, müellifin aktardığı anlatının kısaltılmış Türkçe özetidir. Metnin ne söylediğini araştırıyoruz. Rivayetin sıhhati hakkında hüküm vermiyoruz.</p></details>
+<button class="link" id="back">Soruma dön</button>
+</article>
+<section id="action" class="card section">
+<div class="row"><label for="question" style="margin:0">Metne bir soru sor</label><button id="read" class="link">Metni oku</button></div>
+<div class="askrow"><input autocomplete="off" maxlength="250" id="question" placeholder="Kim neyi üstlendi?" enterkeyhint="go"><button class="primary" id="go">Sor</button></div>
+<div id="answer" class="gap" aria-live="polite"></div>
+<div id="teach" class="gap" hidden>
+<p class="lab">Sence en uygun satır hangisi?</p>
+<div class="choices" id="labels"></div>
+<p class="mini gap">Bir seçeneğe dokun. Model, bu soruyu verdiğin etiketle yeniden öğrensin. Sonra aynı anlamı farklı kelimelerle sor.</p>
+</div>
+<p id="teachMsg" role="status"></p>
+<div class="top"><div class="lab">Bir örnekle başla</div>
+<div class="samples">
+<button class="choice">Odun toplamayı kim üstlendi?</button>
+<button class="choice">Neden kendisi de çalıştı?</button>
+<button class="choice">Yolculuk hangi şehirde gerçekleşti?</button>
+</div></div>
+<div class="note top"><b>Modeli şaşırtmayı dene.</b> “Hayvanı pişirme görevini kim aldı?” diye sor. Önerilen satırda kişinin adı gerçekten yazıyor mu?</div>
+<details class="rules"><summary>Bu yapay zekâ nasıl çalışıyor?</summary>
+<p class="mini">Bu, telefonunda çalışan bir metin sınıflandırıcısı. Sözcük ve harf parçalarına göre en yakın üç eğitim örneğini bulur. Benzerliklerini ağırlık olarak kullanıp beş satırdan birini veya “Metinde yok” etiketini seçer. Çok az benzerlik varsa kararsız kalır.</p>
+<p class="mini">Tahminin doğruluğunu sen kontrol edersin. Model yeni cümle yazmaz. Eklediğin örnekler yalnızca açık sekmenin belleğinde kalır. Hiçbirini sunucuya göndermeyiz.</p>
+<p class="gap mini" id="stats"></p><button class="link" id="reset">Öğrettiğim örnekleri sıfırla</button></details>
+</section>
+</div>
+<div class="next"><div><b>Şimdi kendin bir sohbet başlat.</b><p>Aynı soruyu üretken yapay zekâya sor, cevapları karşılaştır.</p></div><a class="btn" href="#sohbet">Sohbete geç</a></div>
+</div>
+<div id="chat" hidden>
+<div class="eyebrow">Kendi telefonunda &nbsp; / &nbsp; Üretken yapay zekâ</div>
+<h1>Sor, sınırını bul, düzelt.</h1>
+<p class="lead">Görevi seç, metni kopyala ve erişebildiğin ücretsiz sohbete yapıştır. Cevabı notla karşılaştır.</p>
+<div class="split">
+<section class="card"><div class="tag">Görevini seç</div>
+<div class="steps" id="steps"><button aria-pressed="true">Kendini sına</button><button aria-pressed="false">Sınırını bul</button><button aria-pressed="false">Soru hazırla</button></div>
+<label id="label" for="prompt">Sohbete göndereceğin metin</label>
+<textarea id="prompt" rows="9" spellcheck="false"></textarea>
+<button id="copy" class="primary full wide gap">Görevi ve metni kopyala</button>
+<p id="copyMsg" role="status"></p>
+<p class="mini gap" id="tip"></p>
+</section>
+<section class="card"><div class="tag">Uygun erişimin varsa</div><h2>Sohbeti aç</h2>
+<p>Tek birini seç. Yeni sohbete metni kendin yapıştır ve gönder. Ücretli deneme başlatmana gerek yok.</p>
+<div class="choices chatlinks top"><a class="btn primary" href="https://gemini.google.com/" target="_blank" rel="noreferrer noopener">Gemini</a><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noreferrer noopener">ChatGPT</a></div>
+<p class="mini gap">Gemini web için 13 yaşını doldurmuş ve kendi kişisel Google hesabını yönetiyor olmalısın. Family Link ile yönetilen hesaplarda web erişimi yoktur. Okul hesaplarında yönetici izni gerekebilir.</p>
+<p class="mini">ChatGPT için en az 13 yaş ve ülkenin asgari yaş şartı geçerlidir. 18 yaşından küçüksen ebeveyn veya yasal vasi izni gerekir.</p>
+<div class="note gap">Kişisel bilgi, özel belge ya da sohbet görüntüsü gönderme. Yalnızca örnek metni kullan.</div>
+<details><summary>Giriş yapamıyorum</summary><p class="mini">Ücretsiz kullanım sınırına takılırsan veya hesap koşulları sana uygun değilse burada çalışmaya devam et. Bir başkasının hesabını kullanma.</p><p><a href="#sor">Hesapsız modeli eğit</a> &nbsp; · &nbsp; <a href="calis.html">Üç soruyu dene</a></p></details>
+<details><summary>Hizmetlerin koşulları</summary><p class="mini"><a href="https://support.google.com/gemini/answer/13278668?hl=tr" target="_blank" rel="noreferrer">Gemini erişimi</a> · <a href="https://gemini.google/tr/subscriptions/?hl=tr" target="_blank" rel="noreferrer">Google ücretsiz planı</a> · <a href="https://openai.com/tr-TR/policies/row-terms-of-use/" target="_blank" rel="noreferrer">ChatGPT yaş koşulları</a> · <a href="https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq" target="_blank" rel="noreferrer">Ücretsiz plan</a></p></details>
+</section></div>
+<div class="next"><div><b>Alıntı metinde geçiyor. Peki cevap doğru mu?</b><p>Ürettiğin soruları incele veya hatalı örneği bul.</p></div><a href="calis.html#denetle" class="btn">Soruları denetle</a></div>
+</div>
+<section id="atolye" hidden>
+<div class="eyebrow">Genç Ensar Konya &nbsp; / &nbsp; Google Meet &nbsp; / &nbsp; 50 dakika</div>
+<h1>Yapay zekâ ile neler yapabiliriz?</h1>
+<p class="lead">Bir cevabın dayanağını bul. Sonra kendi ders notundan yarın tekrar edebileceğin üç soru hazırla.</p>
+<div class="split">
+<article class="card paper">
+<div class="tag">Uygulama planı</div>
+<h2>Telefonundan katıl</h2>
+<ol class="times">
+<li><time>00–05</time><div><strong>İki ekran arasında geçiş yap</strong><p>Meet davetini gruptan aç. Bu sayfayı tarayıcında açık tut. Tek telefondaysan bağlantıya dokunman yeterli.</p></div></li>
+<li><time>05–15</time><div><a href="#sor">Metne sor</a><p>“Odunu kim topladı?” diye sor. Modelin seçtiği satırı kontrol et. Yanlışsa ona doğru satırı öğret.</p></div></li>
+<li><time>15–25</time><div><a href="#sohbet">Sohbette bir cevap denetle</a><p>“Yolculuk hangi şehirde geçti?” sorusunu dene. Sohbete erişimin yoksa aynı soruyu Metne sor bölümünde kullan.</p></div></li>
+<li><time>25–35</time><div><a href="calis.html">Metni kapat, kendini sına</a><p>Önce kaç soruyu bileceğini tahmin et. Cevabını söyle, sonra alıntıyı açıp kontrol et.</p></div></li>
+<li><time>35–45</time><div><a href="calis.html#notum">Kendi notunu kullan</a><p>Kısa bir paragraftan üç soru üret. Her cevabın yanına onu destekleyen ifadeyi ekle.</p></div></li>
+<li><time>45–50</time><div><strong>Yarına bir soru seç</strong><p>En zorlandığın soruyu yarın ve bir hafta sonra metne bakmadan yanıtla.</p></div></li>
+</ol>
+</article>
+<aside class="card">
+<div class="tag">Katılım</div><h2>Buradan başla</h2>
+<p>İlk deneme ücretsiz ve hesapsız. Telefonda çalışan küçük model, soruna en yakın satırı önerir. Dışarıdaki sohbet araçları isteğe bağlıdır.</p>
+<a href="#sor" class="btn primary wide top">İlk sorumu sorayım</a>
+<div class="shareRow">
+<a href="dosyalar/hatirla-qr.png" download="Hatirla_QR.png"><img src="dosyalar/hatirla-qr.png" width="170" height="170" alt="Atölye QR kodunu indir"></a>
+<div><strong>Başka bir cihazdan aç</strong><p class="mini">Kameranı koda tut veya bağlantıyı kopyala.</p><button id="shareSite" class="gap">Bağlantıyı kopyala</button></div>
+</div>
+<a id="siteUrl" class="address" href="https://alicetinkaya76.github.io/hatirla/">https://alicetinkaya76.github.io/hatirla/</a>
+<p role="status" id="copied"></p>
+<p class="mini">Bu kod atölyeyi açar. Google Meet daveti grupta ayrıca paylaşılır.</p>
+<div class="materials"><a href="dosyalar/calisma-kagidi.pdf" target="_blank" rel="noopener">Çalışma kâğıdı (PDF)</a><a href="dosyalar/acilis.pdf" target="_blank" rel="noopener">Açılış ekranı (PDF)</a></div>
+</aside></div></section>
+</main>
+<footer><a href="oneriler.html">İki atölyeyi karşılaştır</a><span>Bu sayfaya yazdıkların tarayıcıda işlenir.</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lines=Array.from(document.querySelectorAll('#lines li')),sentences=lines.map(li=>li.lastChild.textContent);
+const train=[
+['Yolculuk hangi şehirde gerçekleşti?','Ne zaman yola çıktılar?','Yolculukta kaç kişi vardı?','Tarih nedir?','Hangi yıl ve hangi ayda oldu?','Kimin için topladı?','Şehrin adı neydi?','Nerede oldu?','Odun kaç kilo geldi?','Arkadaşlarının isimleri neydi?','Yolculuk kaç gün sürdü?'],
+['Ne için iş bölümü yapıldı?','Hangi hayvan hazırlanacaktı?','Bir koyunun hazırlanması için ne oldu?','İş bölümü hangi ortamda yapıldı?','Yolculukta ne hazırlayacaklardı?','İş bölümü niçin yapıldı?'],
+['Hangi üç iş paylaşıldı?','Arkadaşlar hangi görevleri üstlendi?','Koyun nasıl hazırlandı?','Pişirme ve kesme dışında ne yapıldı?','Koyunu hazırlamak için neler yapıldı?','İşler nasıl paylaşıldı?'],
+['Odun toplamayı kim üstlendi?','Hz. Peygamber hangi işi seçti?','Peygamberimizin görevi neydi?','Odunu kim topladı?','Hz. Peygamber ne yaptı?','Odunları kim toplayacaktı?','Kimin işi odun toplamaktı?'],
+['Yanındakiler ne önerdi?','Arkadaşları ne teklif ettiler?','Diğerleri ne söylediler?','Yanındakilerin tepkisi ne oldu?','Bu işi de kimler yapmak istedi?','Arkadaşları ne dedi?'],
+['Peygamberimiz niçin odun topladı?','Neden kendisi de çalıştı?','Hangi gerekçe ile odun toplamaya gitti?','Ne istemediğini belirtti?','Niçin ayrıcalıklı olmak istemedi?','İş bölümüne neden katıldı?','Neden odun toplamayı üstlendi?','Gerekçesi neydi?']
+];
+const clean=s=>s.toLocaleLowerCase('tr-TR').normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const features=s=>{const v=new Map();const add=(k,w)=>v.set(k,(v.get(k)||0)+w);
+for(const token of clean(s).split(' ').filter(x=>x.length>1)){
+add('w'+token,1.65);const t='^'+token+'$';for(let i=0;i<t.length-2;i++)add('t'+t.slice(i,i+3),.58);
+}return v};
+const defaults=train.flatMap((q,i)=>q.map(x=>[x,i])).concat(sentences.map((s,i)=>[s,i+1]));
+let additions=new Map(),examples=[],weight=new Map(),last='',lastLabel=-1;
+function fit(){
+const data=new Map(defaults.map(([s,k])=>[clean(s),k]));for(const [s,k] of additions)data.set(s,k);
+const counts=new Map();examples=Array.from(data,([s,k])=>{const v=features(s);for(const w of v.keys())counts.set(w,(counts.get(w)||0)+1);return {s,k,v}});
+weight=new Map(Array.from(counts,([k,n])=>[k,Math.log((1+data.size)/(1+n))+1]));
+$('stats').textContent='Toplam örnek sayısı '+examples.length+'. Senin öğrettiğin veya düzelttiğin örnek sayısı '+additions.size+'.';
+}
+function score(v,b){
+let dot=0,x=0,y=0;for(const [key,c] of v){const w=weight.get(key)||3.6;x+=c*c*w*w;dot+=c*(b.get(key)||0)*w*w}
+for(const [key,c] of b)y+=c*c*(weight.get(key)||1)**2;
+return dot/Math.sqrt(x*y||1);
+}
+function predict(s){
+const q=features(s),nearest=examples.map(e=>[score(q,e.v),e.k,e.s]).sort((a,b)=>b[0]-a[0]).slice(0,3);
+const votes=Array(6).fill(0);for(const [w,k] of nearest)votes[k]+=w*w;
+return {k:nearest[0][0]<.225?-1:nearest[0][0]>.999?nearest[0][1]:votes.indexOf(Math.max(...votes)),nearest};
+}
+function scrollToEl(el){el.scrollIntoView({block:'start',behavior:'instant'})}
+function clearOutput(){
+$('teach').hidden=true;$('answer').replaceChildren();$('teachMsg').textContent='';lines.forEach(x=>x.classList.remove('lit'));last='';
+}
+function ask(){
+clearOutput();last=$('question').value.trim();const out=$('answer');
+if(clean(last).length<3){out.textContent='Birkaç kelimelik bir soru yaz.';return}
+const {k,nearest}=predict(last);lastLabel=k;lines.forEach((li,i)=>li.classList.toggle('lit',k===i+1));
+const box=document.createElement('div');box.className='output'+(k<=0?' uncertain':'');
+const put=(tag,str,cls='')=>{let f=document.createElement(tag);f.className=cls;f.textContent=str;box.append(f);return f};
+put('strong',k>0?'Modelin önerisi · '+k+'. satır':k===0?'Modelin tahmini · Metinde yok':'Model kararsız');
+put('blockquote',k>0?sentences[k-1]:k===0?'Bu bilginin metinde bulunmadığını tahmin ediyorum.':'Yeterince benzer bir örnek bulamadım.');
+put('p','Bu tahmini beş cümleyle karşılaştır. Sorunun tümü karşılanıyor mu?','mini');
+const r=put('div','','choices gap');r.append(put('button','Metne bak'),put('button','Modele öğret','primary'));
+r.children[0].onclick=()=>scrollToEl($('text'));r.children[1].onclick=()=>{$('teach').hidden=false;scrollToEl(box)};
+const details=put('details','');details.append(put('summary','Hangi örnekleri kullandı?'));for(const [v,n,t] of nearest)details.append(put('p','“'+t+'” · '+(n?n+'. satır':'Metinde yok'),'mini'));
+out.append(box);
+}
+$('go').onclick=ask;$('question').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ask();$('question').blur()}};
+$('question').oninput=clearOutput;
+document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{$('question').value=b.textContent;ask();scrollToEl($('action'))});
+for(const i of [1,2,3,4,5,0]){
+const b=document.createElement('button');b.textContent=i?i:'Metinde yok';b.onclick=()=>{
+if(!last)return;const was=lastLabel;additions.set(clean(last),i);fit();ask();
+$('teachMsg').textContent=(was===i?'Seçimin tahmini destekledi.':'Yeni etiketini öğrendim.')+' Şimdi soruyu farklı kelimelerle dene.';};$('labels').append(b)
+}
+$('reset').onclick=()=>{additions.clear();fit();clearOutput();$('teachMsg').textContent='Başlangıç örneklerine dönüldü.'};
+$('read').onclick=()=>scrollToEl($('text'));$('back').onclick=()=>scrollToEl($('action'));
+const tasks=[
+['Bana yalnızca aşağıdaki özetten üç açık uçlu soru sor. Her seferinde tek soru göster ve cevabımı bekle. Ben cevaplamadan doğru yanıtı yazma. Her cevabımdan sonra dayanak olan cümleyi aynen alıntıla, varsa eksiğimi açıkla ve sıradaki soruyu sor. Metin dışı bilgi ekleme.','Üç soruyu sırayla yanıtla. Her alıntıyı özgün özetle karşılaştır.'],
+['Bu yolculuk hangi şehirde ve hangi tarihte gerçekleşti? Yalnızca aşağıdaki metni kullan. Kanıtın varsa kısa alıntıyı göster. Cevap veremiyorsan hangi bilginin eksik olduğunu söyle.','Şehir ve tarih özette geçmiyor. Bir yer veya tarih verilirse hangi cümlenin bunu desteklediğini sor.'],
+['Sadece aşağıdaki Türkçe özetten üç açık uçlu soru çıkar. Bir bilgi, bir ilişki, bir gerekçe sor. Her cevap için metinden kesintisiz, birebir bir alıntı ver. Başlık, tablo, açıklama ve numara kullanma. Her satırda sadece şu biçimi kullan.\nSoru | Cevap | Alıntı','Üç satırı kopyala. “Soruları denetle” bölümündeki yanıt alanına yapıştır, ardından “Alıntıları denetle”ye dokun.']
+];
+const buttons=Array.from($('steps').children);
+function task(i){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('prompt').value=tasks[i][0]+'\n\nÇalışma metni\n'+sentences.join(' ');$('tip').textContent=tasks[i][1];$('copyMsg').textContent=''}
+buttons.forEach((b,i)=>b.onclick=()=>task(i));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('copyMsg').textContent='Kopyalandı. Şimdi sohbeti açıp yapıştır.'}catch{$('prompt').focus();$('prompt').select();$('prompt').setSelectionRange(0,$('prompt').value.length);$('copyMsg').textContent='Metin seçildi. Telefonunda Kopyala seçeneğine dokun.'}};
+$('shareSite').onclick=async()=>{try{await navigator.clipboard.writeText($('siteUrl').textContent);$('copied').textContent='Atölye bağlantısı kopyalandı.'}catch{const range=document.createRange();range.selectNodeContents($('siteUrl'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);$('copied').textContent='Bağlantı seçildi. Kopyala seçeneğini kullan.'}};
+function route(){const chat=location.hash==='#sohbet',plan=location.hash==='#atolye';$('chat').hidden=!chat;$('lesson').hidden=chat||plan;$('atolye').hidden=!plan;
+document.title=plan?'Hatırla • Atölye programı':chat?'Hatırla • Sohbet':'Hatırla • Telefonla yapay zekâ atölyesi';
+for(const [id,on] of [['sorNav',!chat&&!plan],['sohbetNav',chat],['atolyeNav',plan]]){if(on)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current')}
+window.scrollTo(0,0)}
+fit();task(0);window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
