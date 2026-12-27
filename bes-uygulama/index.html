@@ -1,0 +1,458 @@
+<!doctype html><html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Bir eser, beş uygulama • Nûru’l-uyûn</title>
+<meta name="description" content="Nûru’l-uyûn’dan kısa bir metni kelime kelime oku, aynı kökten sözcükler bul, kaynakları karşılaştır ve iki oyunu dene.">
+<meta property="og:title" content="Bir eser, beş uygulama • Nûru’l-uyûn">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:description" content="Genç Ensar Konya için atölye taslağı. Satır arası okuma, kök sözlüğü, kaynaklarla siyer, dijital ve basılı oyun.">
+<meta property="og:url" content="https://alicetinkaya76.github.io/hatirla/bes-uygulama/">
+<style>
+:root{--ink:#193c35;--forest:#103f37;--soft:#e2f0eb;--orange:#98441c;--muted:#516860;--rule:#d2dfd7;--bg:#f5f6f1;--paper:#fffcf4;--ser:Georgia,'Times New Roman',serif;--ar:'Geeza Pro','Noto Naskh Arabic','Traditional Arabic','Arabic Typesetting',serif}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;margin:0}
+[hidden]{display:none!important}button,input,textarea,select{font:inherit;color:inherit}button,a,summary{cursor:pointer;touch-action:manipulation;text-underline-offset:4px}button{background:transparent;border:none;padding:0}
+button:hover:not(:disabled),a:hover,summary:hover{text-decoration:underline}:focus-visible{outline:3px solid #ce6b29;outline-offset:3px}
+header{background:var(--forest);color:white}
+.bar,.shell,.tabs,.foot{width:min(1170px,93%);margin:auto}
+.bar,.logo,.row,.tabs,.controls,.sides,.foot,.arrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar,.row,.foot,.sides{justify-content:space-between}
+.bar{padding:19px 0}.logo{font:700 1.7rem/1.15 var(--ser);letter-spacing:-.02em}.logo svg{height:36px;width:38px}
+.bar small{color:#d4e7dc}.bar button{color:white;background:#26544b;border-radius:8px;border:1px solid #668b80;padding:8px 14px;font-size:.96rem}
+.tabs{gap:25px;flex-wrap:nowrap}.under{border-bottom:1px solid var(--rule);background:white}
+.tabs button{display:flex;align-items:center;gap:8px;border-bottom:3px solid transparent;padding:16px 0 13px;font-weight:650;color:var(--muted);font-size:1rem}
+.tabs button b{width:24px;height:24px;display:grid;place-items:center;font-size:.84rem;border-radius:50%;background:#f1f4f2}
+.tabs button[aria-current=page]{color:var(--forest);border-color:var(--forest)}.tabs button[aria-current=page] b{background:var(--forest);color:white}
+h1,h2,h3,p{margin:0}h1,h2{font:700 clamp(2rem,3.5vw,2.8rem)/1.13 var(--ser);letter-spacing:-.036em}h2{font-size:1.65rem}h3{font-size:1.07rem;line-height:1.3}
+a{color:#146056}.shell{padding:26px 0}.headrow{margin-bottom:20px}.eyebrow{font-weight:700;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+h1{margin:5px 0 8px}.lead{color:var(--muted);max-width:780px}.small,small{font-size:.94rem;color:var(--muted)}
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:20px}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:15px;padding:clamp(18px,2.1vw,28px);min-width:0}
+.paper{background:var(--paper);border-color:#e2d4b5}.stroke{border-bottom:1px solid var(--rule);padding-bottom:14px}
+.btn{display:inline-flex;justify-content:center;align-items:center;color:var(--forest);border:1px solid #aac5bb;background:white;border-radius:9px;min-height:45px;padding:9px 14px;font-weight:620;font-size:.98rem;text-decoration:none}
+.btn.fill,.btn[aria-pressed=true]{color:white;background:var(--forest);border-color:var(--forest)}
+.btn:disabled{opacity:.55;cursor:default}
+.ctrl{display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:500;font-size:.94rem}input[type=checkbox]{accent-color:var(--forest);width:18px;height:18px}
+select,input[type=search],textarea{font-size:1rem;background:white;color:var(--ink);padding:10px 11px;min-height:44px;border-radius:8px;border:1px solid #a2bdb2;max-width:100%}
+select{font-weight:600}.lines{margin:10px 0}.line{padding:11px 0 14px}.line+.line{border-top:1px solid #e6dcca}.words{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:8px;margin:6px auto 13px}.word{display:flex;flex-direction:column;text-align:center;align-items:center;border:1px solid transparent;padding:5px 14px 9px;min-width:94px;max-width:100%;border-radius:10px}.word:hover{background:#f6ecd9}.word[aria-pressed=true]{background:#fae9c4;border-color:#c58135;box-shadow:0 2px 0 #b47431}.word [lang=ar]{font:2.25rem/1.7 var(--ar);color:#12352f}
+.word .gloss{font-size:.96rem;color:#624325;font-weight:520}.noMean .gloss{display:none}.line p{text-align:center;font:1.17rem/1.4 var(--ser)}
+.exp{background:var(--soft);padding:14px 16px;border-radius:10px;margin:15px 0;color:#20463d}
+.rootTop{display:flex;align-items:center;gap:15px;justify-content:space-between;padding:10px 0 9px;flex-wrap:wrap}
+.ar{font-family:var(--ar);line-height:1.5;direction:rtl;unicode-bidi:isolate}.big{font-size:2.6rem}.mid{font-size:1.7rem}.mini{font-size:1.33rem}
+.rootBox{border-top:1px solid var(--rule);margin-top:15px;padding-top:14px}.rootBox h3{margin-bottom:6px}.workLinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.chip{border-radius:9px;padding:6px 12px;color:var(--forest);background:#f0f5f1;display:inline-flex;align-items:center;gap:9px;font-size:.97rem}.chip[aria-pressed=true]{background:#d9eeea;box-shadow:inset 0 0 0 1px #699288}
+summary{color:var(--forest);font-size:1rem;font-weight:630;padding:12px 0}
+details img{background:white;display:block;width:100%;height:auto;margin:8px auto}
+.foot{padding:17px 0;border-top:1px solid var(--rule);font-size:.88rem;color:var(--muted)}.foot a{font-size:.9rem}
+.gap{margin-top:16px}.space{margin:12px 0}.softline{border-top:1px solid var(--rule);margin-top:14px}
+#rootlist{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}#rootlist button{padding:11px 14px;border-radius:9px;border:1px solid var(--rule);text-align:left;background:#fcfdfb;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px;justify-content:space-between}#rootlist button[aria-pressed=true]{background:var(--soft);border-color:#4b8475}#query{width:100%}
+#gamearea{max-width:870px;margin:auto}#deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.tile{height:111px;border-radius:11px;border:1px solid #afcbbe;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.tile[aria-pressed=false]{background-color:#164c41;color:white;background-image:radial-gradient(#ffffff20 1px,transparent 1.5px);background-size:10px 10px}
+.tile.other[aria-pressed=false]{background-color:#8a4625}.tile[aria-pressed=true]{background:#fff9ec;border-color:#cf8e4b}.tile:disabled{opacity:1;cursor:default}.tile.matched{background:#dfefe8;border-color:#b2d3c5;color:var(--forest)}
+.tile .ar{font-size:1.83rem}.tile .id{font-size:1.4rem;font-weight:700}.tile small{color:inherit;font-size:.88rem}.gameMsg{margin:14px 0;padding:9px 12px;border-radius:8px;background:#f5f4eb}
+.sheet{display:block;width:100%;height:auto;height:auto;box-shadow:0 4px 18px #253e3217;border:1px solid #e2e1dc}ol{padding-left:24px}li{margin:9px 0}section a[download]{margin-top:3px}textarea{display:block;width:100%;resize:vertical;line-height:1.55}
+#trialout .ar{font-size:1.6rem}#trialout .muted{color:#7f3718}#trialout .line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+#trialout p{font:inherit;font-size:.93rem;text-align:left;width:100%}.arrow{font-weight:650;color:var(--forest);min-height:42px;font-size:.97rem}
+#plan article{margin-top:20px}.timeline{display:grid;grid-template-columns:64px 1fr;row-gap:13px;padding-top:18px;column-gap:12px}.timeline b{color:var(--orange);font-variant-numeric:tabular-nums;font-size:.93rem}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.tabs{gap:0;justify-content:space-between}.tabs button{gap:5px}.bar small{display:none}.shell{padding:19px 0}.logo{font-size:1.45rem}#sheetBox{grid-row:2}.word [lang=ar]{font-size:2.04rem}#detail{order:2}}
+@media(max-width:685px){.tabs button b{display:none}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.tabs button{justify-content:center;line-height:1.2;min-height:53px;padding:8px 0 6px;font-size:.89rem}.logo{font-size:1.25rem;gap:7px}.logo svg{width:24px;height:28px}.bar{padding:13px 0;gap:6px}.bar button{font-size:.88rem;padding:7px 9px}.btn{font-size:.94rem}body{font-size:16px}.headrow{margin-bottom:16px}.word{min-width:0;flex:0 1 auto;padding:3px 8px 7px}.word .gloss{font-size:.88rem}.word [lang=ar]{font-size:1.87rem}.panel{padding:15px}.words{gap:3px}.line{padding-top:4px}.lead{line-height:1.43}.row{gap:7px}.duo{gap:13px}.tile{height:89px}.tile .ar{font-size:1.49rem}.tile small{font-size:.79rem}#deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.big{font-size:2.2rem}.workLinks{gap:6px}.mid{font-size:1.5rem}.foot{display:block}.foot span{display:block;margin:5px 0}#reader .stroke{padding-bottom:7px}.controls{gap:7px}.eyebrow{font-size:.71rem}}
+@media(max-width:385px){.tabs button{font-size:.77rem}.tabs,.bar{width:97%}.logo{font-size:1.11rem}.word [lang=ar]{font-size:1.58rem}.word{padding-left:5px;padding-right:5px}.word .gloss{font-size:.8rem}.bar button{font-size:.8rem}.line p{font-size:1.09rem}.panel{padding:12px}.tile small{font-size:.75rem}.tile .ar{font-size:1.28rem}#rootlist{gap:5px}#rootlist button{padding:8px}.ctrl{font-size:.91rem}h1{font-size:1.85rem}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo"><svg aria-hidden="true" viewBox="0 0 42 37" fill="none" stroke="#efcb8c" stroke-width="2"><path d="M21 9Q11 3 2 5v25q10-2 19 3 9-5 19-3V5Q31 3 21 9v24"/><path d="M7 11q5 0 9 2M7 18q4 0 9 2M35 11q-4 0-9 2M35 18q-4 0-9 2"/></svg>Bir eser, beş uygulama</div><small>Genç Ensar Konya &nbsp; / &nbsp; Nûru’l-uyûn</small><button data-to="plan">Program</button></div></header>
+<div class="under"><nav class="tabs" aria-label="Uygulamalar">
+<button data-to="read"><b>1</b>Satır arası</button>
+<button data-to="dict"><b>2</b>Kök sözlüğü</button>
+<button data-to="src"><b>3</b>Kaynaklar</button>
+<button data-to="play"><b>4</b>Eşleştir</button>
+<button data-to="print"><b>5</b>Basılı oyun</button>
+</nav></div>
+<noscript>Bu örneği JavaScript açık bir tarayıcıda açın.</noscript>
+<main>
+<section id="read" class="shell" hidden>
+<div class="headrow"><div class="eyebrow">Nûru’l-uyûn &nbsp; / &nbsp; s. 52–53</div><h1>Yolculukta iş bölümü</h1>
+<p class="lead">Bir kelimeye dokun. Türkçe anlamını, kökünü ve aynı aileden başka kelimeleri metnin yanında gör.</p></div>
+<div class="duo">
+<section id="reader" class="panel paper">
+<div class="row stroke"><select id="fragment" aria-label="Okunacak parça"><option value="0">Odun toplamak</option><option value="1">İş paylaşımı</option><option value="2">Ayrıcalık istememek</option></select>
+<label class="ctrl"><input type="checkbox" id="translation" checked>Türkçe anlamlar</label></div>
+<div id="lines"></div>
+<div class="small" id="context"></div>
+<details class="softline"><summary>Bu parçalar kitapta nerede?</summary>
+<p class="small">İbn Seyyidinnâs, <i>Nûru’l-uyûn</i>, Dârü’l-Minhâc, 2. baskı, 1427/2006, s. 52–53. Bu örnekte yolculuk anlatısından seçilen kısa ifadeler ve Türkçe anlamları yer alıyor.</p>
+<p class="small gap"><b>s. 52</b> · Yolculuk, iş bölümü ve odun toplama görevinin üstlenilmesi.</p>
+<p class="small gap"><b>s. 53</b> · Ayrıcalık istememe gerekçesi ve odunun toplanması.</p></details>
+</section>
+<section class="panel" id="detail"><div id="selected" aria-live="polite"></div>
+<div class="controls gap"><button class="btn fill" data-to="lab">Yapay zekâ ile üret</button><button class="btn" id="lookup">Sözlükte gör</button></div></section>
+</div></section>
+<section id="dict" class="shell" hidden>
+<div class="headrow"><div class="eyebrow">Kelimeler arasında</div><h1>Aynı kökten neler türemiş?</h1><p class="lead">Kök harflerini, kelimeyi veya Türkçe anlamını ara. Harekeler olmadan da arayabilirsin.</p></div>
+<div class="duo">
+<section class="panel"><label for="query"><b>Sözlükte ara</b></label><input class="gap" type="search" id="query" dir="auto" placeholder="جمع, ج م ع, yolculuk, mutfak…" autocomplete="off">
+<div class="workLinks" id="searchExamples"><button class="chip" data-query="جمع">جمع</button><button class="chip" data-query="mutfak">mutfak</button><button class="chip" data-query="söz">söz</button><button class="chip" data-query="">Tümü</button></div>
+<p class="small" id="count" role="status"></p><div id="rootlist"></div></section>
+<section id="lex" class="panel paper" aria-live="polite"></section></div>
+</section>
+<section id="src" hidden><div id="bookSource"></div></section>
+<section class="shell" id="play" hidden>
+<div id="gamearea"><div class="headrow"><div class="eyebrow">Dijital oyun &nbsp; / &nbsp; 6 çift</div><h1>Kök Aileleri</h1>
+<p class="lead">Üstten bir harf kartı, alttan bir sayı kartı aç. Ortak kökü bulursan iki kart da açık kalır.</p></div>
+<div class="panel"><div class="row"><b id="points"></b><div class="controls"><label class="ctrl"><input type="checkbox" checked id="hint">Anlamları göster</label><button class="btn" id="restart">Karıştır</button></div></div>
+<div class="gameMsg" id="msg" role="status"></div>
+<div id="deck"></div><div class="row"><span class="small" id="tries"></span><button id="again" hidden class="btn fill">Kartları kapat</button><button class="arrow" data-to="print">Masada oyna →</button></div>
+<details class="softline"><summary>Bir oyun kuralı daha üret</summary><p>Alttaki isteği kopyala. Önerilen kuralı tek turda sınayıp arkadaşlarınla değiştir.</p><textarea id="gamePrompt" class="gap" readonly rows="5" aria-label="Oyun tasarımı isteği"></textarea>
+<button data-copy="gamePrompt" class="btn gap">İsteği kopyala</button><div role="status" id="gamePromptMsg" class="small"></div></details>
+</div></div></section>
+<section id="print" class="shell" hidden>
+<div class="headrow"><div class="eyebrow">Basılı oyun &nbsp; / &nbsp; 2–4 oyuncu</div><h1>Bir sayfa, on iki kart</h1><p class="lead">Ekrandaki kök oyununu tek A4 kâğıt ve bir makasla masaya taşı.</p></div>
+<div class="duo">
+<div class="panel" id="sheetBox"><img class="sheet" loading="lazy" width="983" height="1390" src="kartlar.png" alt="Kök Aileleri için kesilecek 12 kelime kartının ve cevap anahtarının baskı görünümü"></div>
+<div class="panel paper"><h2>Kök Aileleri</h2><ol><li>A4 kâğıda tek taraflı bas. Cevap anahtarını kesip ayır.</li><li>Harfli ve numaralı kartları iki grup hâlinde karıştır. Yazılar alta bakacak şekilde masaya diz.</li><li>Sırayla her gruptan bir kart aç. Kökler aynıysa çifti al. Farklıysa iki kartı da aynı yere kapat.</li><li>En çok çift toplayan kazanır.</li></ol><div class="controls"><a class="btn fill" id="pdgame" href="kok-aileleri.pdf" download="Kok_Aileleri.pdf">Kartları indir (PDF)</a><button class="btn" data-to="play">Dijital oyunu aç</button></div><div class="exp"><b>Bir kuralı değiştir.</b> Her oyuncu bulduğu çiftteki metin kelimesini satır arasında da gösterebilirse fazladan bir puan alsın. Bu kural oyunu nasıl değiştirir?</div>
+<p class="small">Harfli kartlar eserden seçildi. Numaralı kelimeler aynı kökü tanımak için eklendi.</p></div></div></section>
+<section class="shell" id="lab" hidden>
+<div class="headrow"><div class="eyebrow">Canlı üretim &nbsp; / &nbsp; 15 dakika</div><h1>Bir yanıttan satır arası metne</h1><p class="lead">İki kısa parçayı karşılaştır. Aynı kök bir yerde “toplama”, diğerinde “topladı” anlamını nasıl veriyor?</p></div>
+<div class="duo"><div class="panel">
+<h2>1. Kelimeleri ayır</h2><p class="space">Aşağıdaki isteği kopyala. Kullanma iznin olan bir sohbet aracına yapıştır. Cevabı ikinci bölüme aktar.</p>
+<textarea id="prompt" rows="10" aria-label="Yapay zekâya verilecek istek" readonly></textarea>
+<div class="controls gap"><button data-copy="prompt" class="btn fill">İsteği kopyala</button><button class="btn" data-example="right">Hazır örneği dene</button></div><p class="small" id="promptMsg" role="status"></p>
+<div class="exp">Hesabın yoksa hazır örneği dene. Kişisel bilgi paylaşma. Bu sayfa sohbet aracına otomatik veri göndermez.</div>
+<button class="arrow" data-to="read">← Satır arası okumaya dön</button>
+</div>
+<div class="panel paper"><h2>2. Cevabı denetle</h2><label for="draft" class="small">Her satıra Arapça kelime, Türkçe anlam ve kök gelecek. Sütunları | işaretiyle ayır.</label>
+<textarea class="gap" rows="5" id="draft" spellcheck="false" maxlength="1500" placeholder="Kelime | Anlam | Kök"></textarea>
+<div class="controls gap"><button id="make" class="btn fill">Satır arası görünümü oluştur</button><button class="btn" data-example="wrong">Hatalı örneği gör</button></div>
+<div id="report" class="gap" role="status"></div><div id="trialout"></div><button class="arrow" id="compare" hidden>Öğretim örneğiyle karşılaştır</button><div id="reference" hidden></div>
+</div></div></section>
+<section id="plan" class="shell" hidden>
+<div class="headrow"><div class="eyebrow">Google Meet &nbsp; / &nbsp; Önerilen akış</div><h1>Yapay zekâ ile neler yapabiliriz?</h1><p class="lead">Lise ve üniversite öğrencileri için iki ayrı 50 dakikalık oturum ve 5 dakika ara.</p></div>
+<div class="row"><a class="btn fill" id="pdagenda" href="program.pdf" download="Bir_Eser_Bes_Uygulama.pdf">Programı indir (PDF)</a><button class="btn" data-to="lab">Canlı üretim örneği</button></div>
+<div class="duo gap" id="sessions"></div>
+<div class="exp"><b>Başvuru formu için öneri</b><p>Yapay zekâya bu eserden ne yaptırmak isterdin? Kim, ne için kullanırdı?</p><p class="small">Uygulanabilir bir öneri önceden seçilir. Anlatıcı, önerinin ilk taslağını ve düzeltilmiş hâlini ikinci oturumda gösterir.</p></div>
+<p class="small">Gösterimde yalnızca kısa metinler kullanılır. Alıntı, rivayet ve yorum ayrılır. Hz. Peygamber ve sahabe tasvir edilmez. Etkinlikte ücretli hesap şartı yoktur.</p></section>
+</main>
+<footer class="foot"><span>İbn Seyyidinnâs · <i>Nûru’l-uyûn</i> · Dârü’l-Minhâc, 2. baskı, 1427/2006</span><span>İstişare için örnek çalışma</span></footer>
+<template id="origin"><style>
+:host{--ink:#1d322d;--green:#07584e;--gray:#556860;--gold:#8d4c16;--rule:#d7dfd7;--teal:#dcefe7;--cream:#fffaf0;--ser:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}:host{margin:0;background:#f5f6f2;color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+a,button,summary{color:var(--green);font:inherit;cursor:pointer;text-underline-offset:.18em;touch-action:manipulation}button{margin:0;border:0;background:none;padding:0}
+button:hover,a:hover,summary:hover{text-decoration:underline}:focus-visible{outline:3px solid #cd8122;outline-offset:4px}
+header{background:#113f37;color:#fff}.top,main,footer{width:min(1180px,93%);margin:auto}
+.top,.flex,.title,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.top{padding:18px 0}.title{font:700 1.59rem/1.1 var(--ser);gap:12px;letter-spacing:-.02em}
+.top span{color:#d5e7dc;font-size:.92rem}.title svg{width:33px;height:33px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.16;font-family:var(--ser);letter-spacing:-.025em}
+h1{font-size:clamp(2.1rem,4vw,3.25rem);margin:5px 0 3px}h2{font-size:1.73rem;margin:8px 0 14px}h3{font-size:1.35rem;margin:22px 0 7px}
+main{padding:28px 0 26px;display:grid;grid-template-columns:minmax(0, .81fr) minmax(0,1.32fr);gap:24px;align-items:start}
+article,aside{min-width:0;border:1px solid var(--rule);border-radius:14px;padding:clamp(20px,2.4vw,34px);background:white}
+aside{position:sticky;top:12px;background:var(--cream);border-color:#deceae}aside:after{content:'';position:absolute;right:26px;top:-1px;height:39px;width:20px;background:#b0582d;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.strap{font:700 .77rem/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+.meta,summary,.note,.muted,footer{color:var(--gray);font-size:.92rem;line-height:1.56}.meta{font-weight:520}.note{margin:15px 0 0;padding-top:15px;border-top:1px solid #e7dcc3}.meta a{font-weight:600}
+img{display:block;width:100%;height:auto;margin:14px auto 8px}
+#book{display:flex;gap:7px;margin:18px 0 16px}
+#book button{flex:1;min-width:0;display:grid;justify-items:center;border:1px solid #d6c7a6;border-radius:9px;padding:12px 2px 10px;background:white;color:var(--ink);font-weight:650;line-height:1.3}
+#book b{font:400 clamp(1.55rem,2.25vw,2rem)/1.65 'Geeza Pro','Traditional Arabic',serif}
+#book span{font-size:.95rem}#book [aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#scope{font-family:var(--ser);font-size:1.14rem}
+summary{font-weight:600;color:var(--green);padding:10px 0}
+aside details{margin-top:14px;border-top:1px solid #e2d4bb}
+nav{display:flex;gap:20px;border-bottom:1px solid var(--rule);margin:15px 0 21px}
+nav button{padding:8px 0 11px;color:var(--gray);border-bottom:3px solid transparent;font-weight:650;font-size:1rem}
+nav [aria-pressed=true]{color:var(--green);border-color:var(--green)}#:host{overflow-wrap:anywhere}
+.lede{font:1.27rem/1.52 var(--ser);margin-bottom:17px}.passage{margin-top:14px}
+.word{font:inherit;font-weight:600;color:var(--green);text-decoration:underline dotted 2px;text-underline-offset:4px}.ref{display:inline-block;padding:2px 3px;color:#12675c;font-weight:700;font-size:.86rem;white-space:nowrap}
+.key{background:#eef5ef;border-left:3px solid var(--green);margin-top:19px;padding:16px 20px;border-radius:0 9px 9px 0}.key h3{margin:0 0 8px}.key p{font-size:1rem}
+.actions{justify-content:flex-start;gap:10px;margin-top:19px}.btn{display:inline-flex;align-items:center;justify-content:center;font-size:1rem;min-height:45px;border:1px solid #aabfb6;background:white;border-radius:8px;padding:9px 15px;text-decoration:none;color:var(--green);font-weight:600}.solid{background:var(--green);color:#fff;border-color:var(--green)}
+details.entry{border-bottom:1px solid var(--rule);padding:7px 0}
+.entry summary{font-size:1.02rem}.entry .muted{margin:2px 0 9px}.entry p{margin:7px 0}.entry a,dialog a{display:inline-block;margin:6px 0 12px;font-weight:600;font-size:.97rem}
+.ar{font:1.6rem/1.75 'Geeza Pro',serif;color:#225e51;margin:10px 0;padding-right:14px;border-right:3px solid #c4a05c}
+textarea{width:100%;height:260px;resize:vertical;background:#fafbf8;padding:16px;border:1px solid #aebeb7;border-radius:8px;color:var(--ink);font:1rem/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin-top:14px}
+#status{font-weight:600;font-size:.92rem;color:var(--green);margin-top:10px}
+dialog{width:min(480px,92%);color:var(--ink);padding:26px;border-radius:13px;border:none}dialog::backdrop{background:#0d282388}
+dialog button{font-weight:700;min-height:42px;padding:6px 12px;background:#edf5f0;border-radius:8px}dialog .muted{margin-top:15px}
+footer{border-top:1px solid var(--rule);padding:15px 0 25px}#body a:after,dialog a:after{content:' ↗'}
+@media(max-width:860px){main{grid-template-columns:1fr;gap:14px;padding:16px 0}aside{position:relative;top:auto}aside h2{font-size:1.55rem;margin:4px 0 6px}.top{padding:13px 0}.top span{font-size:.86rem}#book{margin:12px 0}#book b{font-size:1.75rem}#book button{padding:7px 3px 8px}.note{padding-top:8px;margin-top:7px}aside details{margin-top:10px}aside .meta{font-size:.88rem}#scope{font-size:1.08rem}aside img{max-width:600px}article,aside{padding:18px}}
+@media(max-width:530px){:host{font-size:16px}.top span{font-size:.82rem}.title{font-size:1.3rem;gap:8px}.title svg{width:25px;height:27px}.top{gap:4px}nav{gap:13px;margin:10px 0 16px;justify-content:space-between}nav button{font-size:.94rem}.lede{font-size:1.17rem}aside .strap{padding-right:22px}#book span{font-size:.9rem}#book b{font-size:1.62rem}h1{font-size:2.02rem}.key{padding:14px}.actions .btn{flex-grow:1}aside:after{height:29px;right:17px}#book{gap:5px}.top,main,footer{width:93%}}
+@media(max-width:369px){.top span{display:none}nav{gap:8px}nav button{font-size:.85rem}#book b{font-size:1.37rem}aside,article{padding:14px}.strap{font-size:.71rem}}
+@media(max-height:680px){aside{position:relative;top:auto}}
+ :host{display:block}main{padding-top:24px}footer{display:block}</style>
+<main>
+<aside>
+<div class="strap">Ana metin &nbsp; / &nbsp; s. 41</div>
+<h2>Gazveler</h2>
+<p class="meta">İbn Seyyidinnâs’ın sıraladığı ilk üç isme dokunarak farklı kaynaklardan ayrıntıları okuyun.</p>
+<div id="book" dir="rtl" role="group" aria-label="Gazve seç">
+<button data-key="bedir" aria-pressed="false"><b lang="ar">بَدْرٍ</b><span dir="ltr">Bedir</span></button>
+<button data-key="uhud" aria-pressed="false"><b lang="ar">وَأُحُدٍ</b><span dir="ltr">Uhud</span></button>
+<button data-key="hendek" aria-pressed="true"><b lang="ar">وَالْخَنْدَقِ</b><span dir="ltr">Hendek</span></button>
+</div>
+<p id="scope"></p>
+<details id="original"><summary>Kitaptaki sıralamayı gör</summary>
+<div class="ar" dir="rtl" lang="ar">بَدْرٍ، وَأُحُدٍ، وَالْخَنْدَقِ</div><p class="muted">Bedir, Uhud ve Hendek. Burada gazveler listesinin ilk üç adını görüyorsun. Ana metin ile diğer eserlerin verdiği ayrıntıları karşılaştırabilirsin.</p></details>
+<p class="note"><i>Nûru’l-uyûn</i>, Dârü’l-Minhâc, 2. baskı, 1427/2006, s. 41.</p>
+</aside>
+<article>
+<div class="strap">Diğer kaynaklardan</div>
+<div aria-live="polite" aria-atomic="true"><h1 id="name"></h1><p class="meta" id="meta"></p></div>
+<nav aria-label="Okuma biçimi"><button data-view="read" aria-pressed="true">Anlatım</button><button data-view="evidence" aria-pressed="false">Kaynaklar</button><button data-view="ai" aria-pressed="false">Yapay zekâ</button></nav>
+<section id="body"></section>
+</article>
+</main>
+<footer>Bu örnek, Genç Ensar Konya için hazırlanan etkileşimli siyer çalışmasındaki Hendek örneğine dayanır. Metinler Türkçe özet, Arapça ibareler kısa alıntıdır. Bağlantılar için internet gerekir.</footer>
+<dialog id="more" aria-labelledby="detailTitle"><div class="flex"><div class="strap" id="kind"></div><button id="dismiss">Kapat</button></div><h2 id="detailTitle"></h2><section id="detail"></section></dialog>
+</template>
+<script>
+(function(document){document.appendChild(window.document.getElementById("origin").content.cloneNode(true));
+
+const $=id=>document.getElementById(id);
+const tdv='https://islamansiklopedisi.org.tr/',sad='https://hadits.net/ar/sirah/books/ibn-sad/';
+const uy='https://www.islamweb.net/ar/library/content/1048/224/غزوة-الخندق';
+const sources={
+hendek:[
+['Gazvenin adı','İbn Seyyidinnâs, Nûru’l-uyûn, s. 41','Bu pasajda Hendek, Uhud’un ardından anılır. Listede olayın tarihi, orduların sayısı veya kuşatmanın sonucu verilmez.','وَالْخَنْدَقِ'],
+['Tarih rivayetleri','İbn Seyyidinnâs, Uyûnü’l-eser, II, “Gazvetü’l-Hendek”, bölüm başı, İslâmweb metni','Müellif, İbn İshak’ın hicretin beşinci yılının Şevval ayını, İbn Sa‘d’ın ise Zilkade ayını verdiğini nakleder.','في شوال سنة خمس … في ذي القعدة',uy],
+['Savunma kararı ve kuvvetler','İbn Sa‘d, et-Tabakātü’l-kübrâ, II, 50–51','İbn Sa‘d, Zilkade ayını kaydeder. Hendek kazma fikrini Selmân-ı Fârisî’ye nispet eder. Müslümanların Sel‘ dağını arkalarına aldığını aktarır. Müslümanlar için 3.000, müttefik kuvvetler için toplam 10.000 sayısını verir.','فأشار عليه سلمان الفارسي بالخندق',sad+'439'],
+['Kuşatmanın sonu','İbn Sa‘d, et-Tabakātü’l-kübrâ, II, 53–54','İbn Sa‘d’ın anlatısında rüzgâr ordugâhtaki düzeni bozar. Ebû Süfyân, erzak ve bineklerle ilgili güçlükleri de sayarak ayrılma çağrısı yapar.','فارتحلوا فإني مرتحل',sad+'439'],
+['Adlandırma ve coğrafya','Muhammed Hamîdullah, “Hendek Gazvesi”, TDV İslâm Ansiklopedisi','Medine önlerinde yaşanan bu kuşatma, hendekle yapılan savunmadan ötürü Hendek, müttefik gruplar sebebiyle Ahzâb adını taşır. İlgili madde gazveyi hicrî 5, milâdî 627 yılına tarihler.','',tdv+'hendek-gazvesi'],
+['Selmân’ın hayatı','İbrahim Hatiboğlu, “Selmân-ı Fârisî”, TDV İslâm Ansiklopedisi','Selmân, hürriyetine kavuşmadan önce Bedir ve Uhud’a katılamamıştı. Hendek, katıldığı ilk gazve olarak öne çıkar.','',tdv+'selman-i-farisi']
+],
+bedir:[
+['Gazvenin adı','İbn Seyyidinnâs, Nûru’l-uyûn, s. 41','Seçili listenin başında Bedir adı yer alır. Burada kuyulardan veya karargâh seçiminden söz edilmez.','بَدْرٍ'],
+['Kuyular ve konaklama','İbn Sa‘d, et-Tabakātü’l-kübrâ, II, 10–11','İbn Sa‘d’ın rivayetine göre Hubâb b. Münzir, bölgedeki kuyuları tanıdığı için konaklama yerinin değiştirilmesini ve bir su havuzu yapılmasını teklif eder.','ثم نبني عليه حوضا',sad+'397'],
+['Yer, tarih ve sonuç','Mustafa Fayda, “Bedir Gazvesi”, TDV İslâm Ansiklopedisi','Bedir, Medine’nin güneybatısında, kervan yollarının buluştuğu bir yerdi. Hicrî 2 yılında (624) Müslümanlarla Mekkeli müşrikler arasındaki savaş Müslümanların zaferiyle sonuçlandı.','',tdv+'bedir-gazvesi']
+],
+uhud:[
+['Gazvenin adı','İbn Seyyidinnâs, Nûru’l-uyûn, s. 41','Bu parçada Uhud, Bedir ile Hendek arasında sayılır. Okçuların sayısı ve görevleri pasajda yer almaz.','وَأُحُدٍ'],
+['Okçuların görevi','İbn Sa‘d, et-Tabakātü’l-kübrâ, II, 30','İbn Sa‘d’a göre Ayneyn’e elli okçu yerleştirildi. Başlarına Abdullah b. Cübeyr getirildi. Kendilerinden ordunun arkasını korumaları istendi.','وجعل عليه خمسين من الرماة',sad+'417'],
+['Görev yerinde kimler kaldı?','İbn Sa‘d, et-Tabakātü’l-kübrâ, II, 32','Okçular arasında görüş ayrılığı çıktığını, Abdullah b. Cübeyr’in küçük bir grupla yerinde kaldığını, diğerlerinin tepeden indiğini aktarır. Süvariler oluşan boşluktan yararlanır.','وثبت أميرهم عبد الله بن جبير',sad+'417'],
+['Dağ ve tepe','Muhammed Hamîdullah ve Casim Avcı, “Uhud Gazvesi”, TDV İslâm Ansiklopedisi','Hicrî 3 yılında (625) gerçekleşen gazve adını Medine’nin kuzeyindeki Uhud dağından alır. Okçuların mevzisi, Uhud’un karşı tarafındaki Ayneyn tepesiydi.','',tdv+'uhud-gazvesi']
+]};
+const events={
+hendek:['Hendek','Medine  ·  Hicrî 5 / 627','Hendek adı bu listede Uhud’dan sonra gelir. Müellif bu satırda kuşatmanın ayrıntılarına girmez.','Hendek Gazvesi için hangi aylar naklediliyor? Hendek kazma teklifini ve asker sayılarını hangi eserden öğrendiğimizi de belirt.'],
+bedir:['Bedir','Bedir  ·  Hicrî 2 / 624','Bedir, bu sıralamanın ilk adıdır. Müellif burada ordunun nerede konakladığını açıklamaz.','Bedir’de konaklama yerinin seçiminde suyun nasıl bir rolü olmuş olabilir? Kaynakta geçen teklif ile kendi çıkarımını ayır.'],
+uhud:['Uhud','Medine  ·  Hicrî 3 / 625','Müellif bu listede Uhud’u Bedir’den sonra anar. Okçuların görevini burada anlatmaz.','“Uhud’da bütün okçular görev yerini terk etti” iddiasını hem kişi hem yer adı vererek kontrol et.']
+};
+const extra={
+selman:['Kişi','Selmân-ı Fârisî','Selmân’ın adı bu üç gazveden hangisinde karşımıza çıkar? İbrahim Hatiboğlu’nun aktardığına göre Selmân, henüz hürriyetine kavuşmadığı için Bedir ve Uhud’a katılamadı. Hendek’te ve daha sonraki gazvelerde yer aldı.',6],
+sel:['Yer','Sel‘ dağı','İbn Sa‘d, Müslümanların Sel‘ dağının eteğinde konakladığını, dağı arkalarına aldıklarını anlatır. Böylece “Medine” ifadesinden daha ayrıntılı bir yer bilgisine ulaşırız.',3],
+ahzab:['Diğer adı','Ahzâb','Kuşatmayı farklı gruplar birlikte yürüttü. Ahzâb adının dayandığı ittifak ile Hendek adına kaynaklık eden savunma tedbiri, aynı olayı iki farklı yönden anlatır.',5],
+kuyu:['Yer','Bedir kuyuları','Bedir, kervanların konakladığı bir noktadaydı. Kuyuları bilen birinin önerisi, suya ulaşımı hesaba katan bir konaklama tercihini anlamamızı sağlar.',3],
+hubab:['Kişi','Hubâb b. Münzir','İbn Sa‘d’ın anlatısında Hubâb, kuyuların özelliklerini bildiğini söyleyerek konaklama yeriyle ilgili görüş bildirir ve bir havuz yapılmasını önerir.',2],
+ayneyn:['Yer','Ayneyn tepesi','Uhud, gazveye adını veren dağdır. Ayneyn ise okçuların konuşlandığı tepedir. İki adın aynı yer için kullanılması, olayın anlaşılmasını güçleştirir.',4],
+cubeyr:['Kişi','Abdullah b. Cübeyr','İbn Sa‘d, okçuların başında Abdullah b. Cübeyr’in bulunduğunu ve kendisiyle birlikte az sayıda okçunun mevzide kaldığını aktarır.',3]
+};
+let current='hendek',view='read';
+function ref(i){return '<button class="ref" data-ref="'+i+'" aria-label="'+i+'. kaynağı incele">['+i+']</button>'}
+function word(id,text){return '<button class="word" data-word="'+id+'">'+(text||extra[id][1])+'</button>'}
+function link(src){return src[4]?'<a href="'+src[4]+'" rel="noopener noreferrer" target="_blank">'+(src[4].includes('islamansiklopedisi')?'Ansiklopedi maddesini aç':'Arapça metni aç')+'</a>':'<button class="btn" id="openpage">Kitaptaki sıralamayı göster</button>'}
+function render(){
+let data=events[current],s=sources[current];
+$('scope').textContent=data[2];$('name').textContent=data[0]+' Gazvesi';$('meta').textContent=data[1];
+document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(current===b.dataset.key)));
+document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(view===b.dataset.view)));
+let t='';
+if(view==='read'){
+ if(current==='hendek'){
+ t='<p class="lede">Medine’yi kuşatan müttefik gruplar sebebiyle bu gazveye '+word('ahzab')+' da denir. Hendek adı ise şehri savunmak için kazılan hendekten gelir. '+ref(5)+'</p>'+
+ '<h3>Şehir nasıl savunuldu?</h3><p>İbn Sa‘d’ın nakline göre istişare sırasında '+word('selman')+' hendek kazılmasını önerdi. Müslümanlar '+word('sel','Sel‘ dağını')+' arkalarına alarak dağın eteğinde toplandılar. '+ref(3)+'</p>'+
+ '<p class="passage">İbn Sa‘d, Medine’yi savunan Müslümanların sayısını 3.000, kuşatmaya katılan çeşitli kabilelerin toplamını 10.000 olarak aktarır. '+ref(3)+' Rüzgârın ordugâhı dağıttığını, Ebû Süfyân’ın geri çekilme çağrısı yaptığını da anlatır. '+ref(4)+'</p>'+
+ '<div class="key"><h3>Şevval mi, Zilkade mi?</h3><p><i>Nûru’l-uyûn</i>’un bu satırında ay adı geçmez. '+ref(1)+' Aynı müellif <i>Uyûnü’l-eser</i>’de İbn İshak’tan <b>Şevval</b>, İbn Sa‘d’dan <b>Zilkade</b> rivayetini nakleder. '+ref(2)+' İbn Sa‘d’ın kendi metninde de Zilkade yazılıdır. '+ref(3)+'</p></div>';
+ }else if(current==='bedir'){
+ t='<p class="lede">Medine’nin güneybatısındaki Bedir, kervan yollarının kesiştiği bir konak yeriydi. '+ref(3)+'</p>'+
+ '<h3>Karargâh neden taşındı?</h3><p>İbn Sa‘d’ın aktardığı anlatıda '+word('hubab')+', '+word('kuyu','Bedir kuyularını')+' bildiği için ordunun başka bir su kaynağının yanına geçmesini ve orada bir havuz yapılmasını teklif eder. '+ref(2)+'</p>'+
+ '<p class="passage">Hicrî 2 yılındaki gazve Müslümanların zaferiyle sonuçlanır. '+ref(3)+'</p>'+
+ '<div class="key"><h3>Olay ile yorumu ayıralım</h3><p>Ana metindeki listede yalnızca Bedir adını görürüz. '+ref(1)+' Suya erişimin önemli olduğu yorumunu Hubâb’ın teklifine dayandırabiliriz. '+ref(2)+' Bu pasaj tek başına savaşın sonucunu kuyularla açıklamaya yetmez.</p></div>';
+ }else{
+ t='<p class="lede">Gazveye adını veren Uhud dağı Medine’nin kuzeyindedir. Okçular ise karşı taraftaki '+word('ayneyn','Ayneyn tepesine')+' yerleştirilmişti. '+ref(4)+'</p>'+
+ '<h3>Okçulara hangi görev verildi?</h3><p>İbn Sa‘d’a göre elli okçunun başına '+word('cubeyr')+' getirildi. Birliğin görevi, ordunun arkasını korumaktı. '+ref(2)+'</p>'+
+ '<p class="passage">Savaşın ilerleyen safhasında okçuların bir kısmı tepeden indi. Abdullah b. Cübeyr ve küçük bir grup yerlerini korudu. Süvariler açılan boşluktan yararlandı. '+ref(3)+'</p>'+
+ '<div class="key"><h3>Tek bir sözcük neyi değiştirir?</h3><p>“Bütün okçular ayrıldı” dersek tepede kalanları anlatımdan sileriz. İbn Sa‘d’ın anlattığı bu ayrıntı '+ref(3)+' ana metindeki gazveler listesinde geçmez. '+ref(1)+'</p></div>'
+ }
+ t+='<div class="actions"><button class="btn solid" data-go="evidence">Kaynakları karşılaştır</button><button class="btn" data-go="ai">Yapay zekâ ile dene</button></div><p class="note">Altı çizili adlara dokunarak bilgi alın. Köşeli parantezdeki numaralar ilgili kaynağı açar.</p>'
+}
+if(view==='evidence'){
+ t='<p class="muted">Her numara anlatımdaki bir bilgiye karşılık gelir. Basılı sayfa numaraları ilgili bağlantıdaki nüshaya aittir.</p>';
+ s.forEach((src,i)=>{
+ t+='<details class="entry" id="src'+(i+1)+'" open><summary>['+(i+1)+'] '+src[0]+'</summary><p class="muted">'+src[1]+'</p>'+(src[3]?'<div dir="rtl" lang="ar" class="ar">'+src[3]+'</div>':'')+'<p>'+src[2]+'</p>'+link(src)+'</details>';
+ });
+ t+='<div class="actions"><button class="btn solid" data-go="read">Anlatıma dön</button><button class="btn" data-go="ai">Yapay zekâ ile dene</button></div>';
+}
+if(view==='ai'){
+ t='<h2>Kaynaklardan bir açıklama yaz</h2><p>Önce kendin düşün. '+data[3]+'</p><p class="passage">Aşağıdaki metni kopyalayıp kullanma iznin olan bir sohbet aracına yapıştır. Sonra her cümleyi numaralı kaynaklarla karşılaştır.</p><textarea aria-label="Kopyalanacak istek ve kaynak özetleri" id="ask" readonly></textarea><div class="actions"><button class="btn solid" id="copy">İstek ve özetleri kopyala</button><button class="btn" data-go="evidence">Kaynakları aç</button></div><p role="status" id="status"></p><p class="note">Bu sayfa kendiliğinden hiçbir yere metin göndermez. İstersen sohbet aracı kullanmadan da bu kaynaklarla kendi açıklamanı hazırlayabilirsin.</p>'
+}
+$('body').innerHTML=t;
+if(view==='ai'){
+ $('ask').value='Yalnızca aşağıdaki kaynak özetlerinden hareketle bir lise öğrencisi için en fazla 90 kelimelik bir açıklama yaz. '+data[3]+' Önce [1] numaralı ana pasajın ne söylediğini belirt. Diğer eserlerden gelen bilgileri ayrı göster. Her iddianın sonuna ilgili kaynak numarasını koy. Farklı aktarımları koru. Özetleri doğrudan alıntı gibi sunma. Özetlerde karşılığı olmayan bir ayrıntı istenirse bunu belirt.\n\n'+s.map((a,i)=>'['+(i+1)+'] '+a[1]+'\n'+a[2]).join('\n\n');
+ $('copy').onclick=async()=>{const a=$('ask');if(!a)return;let done=false;
+ try{await navigator.clipboard.writeText(a.value);done=true}catch{a.focus();a.select();try{done=window.document.execCommand('copy')}catch{}}
+ if($('status'))$('status').textContent=done?'Metin kopyalandı. Sohbet aracına kendin yapıştırabilirsin.':'Metin seçildi. Cihazındaki Kopyala komutunu kullan.'}
+}
+}
+function take(el){el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})}
+function change(v){view=v;render();let nav=document.querySelector('nav');if(nav.getBoundingClientRect().top<0||nav.getBoundingClientRect().top>innerHeight-110)nav.scrollIntoView({block:'start'})}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {key,view:v,ref:r,word:w,go}=b.dataset;
+ if(key){current=key;view='read';render();if(matchMedia('(max-width:860px)').matches)document.querySelector('article').scrollIntoView({block:'start'});return}
+ if(v||go){change(v||go);if(go)document.querySelector('nav [aria-pressed=true]').focus({preventScroll:true});return}
+ if(r){change('evidence');const target=$('src'+r);target.querySelector('summary').focus({preventScroll:true});target.scrollIntoView({block:'center'});return}
+ if(w){const [kind,title,msg,i]=extra[w],s=sources[current][i-1];$('kind').textContent=kind;$('detailTitle').textContent=title;$('detail').innerHTML='<p>'+msg+'</p><p class="muted">'+s[1]+'</p>'+link(s);$('more').showModal();return}
+ if(b.id==='openpage'){$('original').open=true;take($('original').querySelector('summary'));$('original').scrollIntoView({block:'center'})}
+ if(b.id==='dismiss')$('more').close();
+});
+render();
+})(document.getElementById('bookSource').attachShadow({mode:'open'}));
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id), els=s=>Array.from(document.querySelectorAll(s));
+const ar=(v,c='mid')=>'<bdi dir="rtl" lang="ar" class="ar '+c+'">'+escapeHTML(v)+'</bdi>';
+function escapeHTML(s){const node=document.createElement('span');node.textContent=s;return node.innerHTML}
+function norm(s){return s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640\s]/g,'').replace(/ى/g,'ي')}
+const roots={
+'جمع':['toplamak','مَجْمُوعَة','grup','جَمْع, bir araya getirme işinin adı. جَمَعَ ise bu eylemin yapıldığını anlatır.','jmE'],
+'سفر':['yolculuk','مُسَافِر','yolcu','Yolculuk ile bu yolculuğa çıkan kişi ortak kökten gelir.','sfr'],
+'قول':['söylemek','قَوْل','söz','قَالَ fiilinde ortadaki kök harfi و görünmez. قَوْل biçiminde onu görebilirsin.','qwl'],
+'طبخ':['pişirmek','مَطْبَخ','mutfak','Yemek pişirmek ile yemeğin pişirildiği yer arasında anlam bağı var.','!'],
+'علم':['bilmek','عِلْم','bilgi','“Biliyorum” ve “bilgi” aynı kökten gelir.','Elm'],
+'كره':['hoşlanmamak','كَرَاهِيَة','hoşlanmama','Fiil, kişinin tutumunu anlatır. Örnek isim bu tutuma ad verir.','krh'],
+'حطب':['odun','حَطَّاب','oduncu','Odun ile odun toplayan kişi aynı kök ailesindedir.'],
+'رجل':['erkek, adam','رِجَال','adamlar','رِجَال, رَجُل kelimesinin kırık çoğuludur.'],
+'أخر':['başka, diğer','أُخْرَى','başka, diğer (dişil)','آخَرُ burada bir başka kişiyi işaret eder.'],
+'كفي':['yetmek','كِفَايَة','yeterlilik','Burada bir kişinin üstlendiği işe başkalarının yetişmesini anlatır.'],
+'ميز':['ayırmak','تَمْيِيز','ayırt etme','Bu bağlamda başkalarından ayrı bir konumda olma düşüncesiyle ilişkilidir.']
+};
+const words=[
+['وَعَلَيَّ','bana da düşer','', 'Bağlaç, edat ve zamir','وَ “ve”, عَلَى “üzerine”, ي ise “ben” anlamını taşır. Burada bir işi üstlenmek söz konusu.'],
+['جَمْعُ','toplama','جمع','İsim · mastar','Burada yapılacak işin adıdır. Hemen sonraki kelime neyin toplanacağını gösterir.'],
+['الْحَطَبِ','odunun','حطب','İsim · tamlayan','Önceki kelimeyle birlikte “odun toplama” anlamını verir. Sondaki kesreye dikkat et.'],
+['فَجَمَعَ','ardından topladı','جمع','Fiil · geçmiş zaman','فَ olayları birbirine bağlar. جَمَعَ yapılan işi bildirir. Bu kez ortadaki م harfinin üzerinde üstün var.'],
+['الْحَطَبَ','odunu','حطب','İsim · nesne','“Neyi topladı?” sorusunu cevaplar. Kelimenin sonunda üstün var.'],
+['فِي','içinde, -de','', 'Edat','Zamanı veya durumu belirtir. سَفَرٍ ile “bir yolculukta” anlamını verir.'],
+['سَفَرٍ','bir yolculuk','سفر','İsim','فِي edatından sonra isim mecrur olur. Burada belirsiz isim olduğu için sonuna iki esre gelir.'],
+['فَقَالَ','bunun üzerine dedi','قول','Fiil · geçmiş zaman','Baştaki فَ, sözü önceki olaya bağlar. قَالَ kısmı “dedi” anlamına gelir.'],
+['رَجُلٌ','bir adam','رجل','İsim · özne','Sözü söyleyen kişiyi bildirir. Bu kısa parçada kişinin adı geçmez.'],
+['وَقَالَ','ve dedi','قول','Fiil · geçmiş zaman','وَ bağlacı, bir başka kişinin sözünü önceki söze bağlar.'],
+['آخَرُ','bir başkası','أخر','İsim görevinde','Burada iş bölümüne katılan bir başka kişiyi anlatır.'],
+['عَلَيَّ','bana düşer','','Edat ve zamir','Bağlama göre “benim üzerime” veya “benim işim” diye çevrilebilir.'],
+['طَبْخُهَا','onu pişirmek','طبخ','Mastar ve zamir','طَبْخُ pişirme işini, هَا ise anlatıda daha önce sözü edilen koyunu gösterir.'],
+['قَدْ','elbette, zaten','','Edat','Burada geçmiş fiille birlikte bilginin kesinliğini vurgular. Tek başına her zaman “zaten” demek değildir.'],
+['عَلِمْتُ','biliyorum','علم','Fiil · birinci tekil kişi','Biçimce “bildim” anlamındadır. Türkçede bu cümlede “biliyorum” demek daha doğal olur.'],
+['أَنَّكُمْ','sizin … olduğunuzu','','Edat ve zamir','Ardından gelen cümleyi “biliyorum” fiiline bağlar. كُمْ birden çok muhataba işaret eder.'],
+['تَكْفُونَنِي','bana yetiyorsunuz','كفي','Fiil ve zamir','Burada başkalarının işi onun yerine de üstlenebileceğini anlatır. Sondaki ي birinci tekil kişiyi gösterir.'],
+['وَلَكِنْ','ancak','','Bağlaç','İkinci düşünceyi birincisine karşıtlık ilişkisiyle bağlar.'],
+['أَكْرَهُ','hoşlanmıyorum','كره','Fiil · birinci tekil kişi','Sonrasında gelen ifade, kişinin neden hoşlanmadığını açıklar.'],
+['أَنْ','-mek, -mak','','Edat','Ardından gelen fiille birlikte Türkçede “olmaktan” diye çevrilebilen bir yapı kurar.'],
+['أَتَمَيَّزَ','ayrıcalıklı olayım','ميز','Fiil · birinci tekil kişi','Önündeki أَنْ ile birlikte “ayrıcalıklı olmak” anlamını verir.'],
+['عَلَيْكُمْ','size karşı','','Edat ve zamir','Bu cümlede bağlama uygun karşılık “aranızda” veya “size göre” olabilir.']
+];
+const parts=[
+[[[0,1,2],'Odun toplamak da bana düşer.','52'],[[3,4],'Ardından odunu topladı.','53']],
+[[[5,6],'Bir yolculukta…','52'],[[7,8],'Bunun üzerine bir adam dedi ki…','52'],[[9,10,11,12],'Bir başkası da “Onu pişirmek benim işim” dedi.','52']],
+[[[13,14,15,16],'Bu işi benim yerime yapabileceğinizi biliyorum.','52–53'],[[17,18,19,20,21],'Ancak aranızda ayrıcalıklı olmaktan hoşlanmam.','53']]
+];
+const notes=['İki ayrı satıra dikkat et. İlkinde üstlenilen iş, ikincisinde yapılan eylem anlatılıyor.','Bunlar anlatının farklı yerlerinden üç kısa parça. Yolculukta yemek hazırlığı için iş bölümü yapılıyor.','Anlatıda, yanındakilerin işi kendilerinin de yapabileceğini söylemelerine verilen cevap.'];
+let part=0,active=1,root='جمع';
+const belonging=i=>parts.findIndex(set=>set.some(row=>row[0].includes(i)));
+const members=r=>words.map((w,i)=>[w,i]).filter(x=>x[0][2]===r);
+const listRoots=Object.keys(roots);
+function chips(r){return members(r).map(([w,i])=>'<button class="chip" data-return="'+i+'">'+ar(w[0],'mini')+' '+w[1]+'</button>').join('')}
+function spaced(r){return [...r].join(' ')}
+function readLines(){
+ $('fragment').value=part;
+ $('lines').innerHTML=parts[part].map(([set,tr,p])=>'<div class="line"><div class="small">s. '+p+'</div><div class="words" dir="rtl">'+set.map(i=>'<button class="word" data-index="'+i+'"><span lang="ar" dir="rtl">'+words[i][0]+'</span><span class="gloss" dir="ltr">'+words[i][1]+'</span></button>').join('')+'</div><p class="gloss">'+tr+'</p></div>').join('');
+ $('context').textContent=notes[part]; selectWord(active);
+}
+function selectWord(i){
+ active=i;const [a,t,r,kind,note]=words[i];
+ els('.word').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===i)));
+ $('selected').innerHTML='<div class="eyebrow">Seçtiğin kelime</div><div class="rootTop">'+ar(a,'big')+'<h2>'+t+'</h2></div><div class="small">'+kind+'</div><p class="space">'+note+'</p>'+(r?'<div class="rootBox"><div class="row"><h3>Kök</h3>'+ar(spaced(r))+'</div><p class="small">'+roots[r][3]+'</p><div class="workLinks">'+chips(r)+'</div><div class="row"><span class="small">Ek sözlük örneği</span><span>'+ar(roots[r][1],'mini')+' &nbsp; '+roots[r][2]+'</span></div></div>':'<div class="exp">Bu yapıya kök atamıyoruz. Bir fiil veya isme dokunarak kök ailesini inceleyebilirsin.</div>');
+ $('lookup').hidden=!r;
+}
+$('translation').onchange=()=>{$('lines').classList.toggle('noMean',!$('translation').checked)};
+$('fragment').onchange=e=>{part=+e.target.value;active=[1,6,14][part];readLines()};
+$('lookup').onclick=()=>{root=words[active][2];$('query').value='';renderDict();go('dict')};
+function renderDict(){
+ let q=norm($('query').value),list=listRoots.filter(k=>[k,...roots[k].slice(0,3),...members(k).flatMap(([w])=>w.slice(0,2))].some(s=>norm(s).includes(q)));
+ $('count').textContent=list.length?list.length+' kök ailesi · Bu sözlük yalnızca seçilmiş parçaları kapsar.':'Eşleşme yok. Aramayı kısalt veya Tümü seçeneğine dokun.';
+ if(!list.includes(root))root=list[0]||'';
+ $('rootlist').innerHTML=list.map(k=>'<button data-root="'+k+'" aria-pressed="'+(root===k)+'">'+ar(spaced(k),'mini')+'<span>'+roots[k][0]+'</span></button>').join('');
+ if(!root){$('lex').innerHTML='<p class="small">Arama sonucunda seçilecek bir kök bulunamadı.</p>';return}
+ const [gloss,form,mean,desc,link]=roots[root];
+ const dest=link==='!'?'https://www.arabicacademy.gov.eg/ar/search_engine/roots/طبخ':'https://corpus.quran.com/qurandictionary.jsp?q='+link;
+ $('lex').innerHTML='<div class="eyebrow">Kök ailesi</div><div class="rootTop">'+ar(spaced(root),'big')+'<h2>'+gloss+'</h2></div><p>'+desc+'</p><div class="rootBox"><h3>Seçili satırlarda</h3><p class="small">Kelimeye dokunarak kitaptaki yerine dön.</p><div class="workLinks">'+chips(root)+'</div></div><div class="rootBox"><h3>Öğretim için eklenen örnek</h3><div class="row">'+ar(form)+'<b>'+mean+'</b></div></div>'+(link?'<p class="small gap"><a target="_blank" rel="noopener noreferrer" href="'+dest+'">Kökü '+(link==='!'?'Kahire Arap Dil Kurumu sözlüğünde':'Quranic Arabic Corpus’ta')+' incele ↗</a></p>':'')+'<button class="btn fill gap" data-to="play">Eşleştirmeyi dene</button>';
+}
+$('query').oninput=renderDict;
+function go(id){
+ if(!['read','dict','src','play','print','lab','plan'].includes(id))id='read';
+ els('main>section').forEach(s=>s.hidden=s.id!==id);
+ els('.tabs button,header button').forEach(b=>{if(b.dataset.to===(id==='lab'?'read':id))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(id==='dict')renderDict();if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ window.scrollTo(0,0);
+}
+const sourceCards=[1,6,7,12,14,18],familyCards=[12,18,6,14,1,7];let board=[],pick=[],pairs=0,attempts=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function restart(){
+ pick=[];pairs=attempts=0;
+ board=[...shuffle(sourceCards.map((id,i)=>({id,label:'ABCDEF'[i],title:words[id][0],tr:id===7?"dedi":words[id][1],side:0}))),...shuffle(familyCards.map((id,i)=>({id,label:String(1+i),title:roots[words[id][2]][1],tr:roots[words[id][2]][2],side:1})))];
+ $('msg').textContent='Bir kart seç. Her harfin bir sayı eşi var.';draw()
+}
+function draw(){
+ $('points').textContent=pairs+' / 6 çift';$('tries').textContent=attempts+' deneme';$('again').hidden=pick.length!==2;
+ $('deck').innerHTML=board.map((c,i)=>{
+ const open=pick.includes(i)||c.done;
+ return '<button data-place="'+i+'" class="tile '+(c.side?'other ':'')+(c.done?'matched':'')+'" aria-pressed="'+!!open+'" '+(c.done?'disabled':'')+'>'+(open?ar(c.title)+($('hint').checked?'<small>'+c.tr+'</small>':'')+(c.done?'<small>✓ '+spaced(words[c.id][2])+'</small>':''):'<span class="id">'+c.label+'</span><small>'+(c.side?'Aynı aileden':'Metinden')+'</small>')+'</button>'
+ }).join('')
+}
+function flip(i){
+ const c=board[i];if(c.done)return;
+ if(pick.length===2)pick=[];
+ if(pick[0]===i){pick=[];$('msg').textContent='Kartı kapattın. Yeni bir kart seç.'}
+ else if(!pick.length||board[pick[0]].side===c.side){pick=[i];$('msg').textContent=c.side?'Şimdi bir harf seç.':'Şimdi bir sayı seç.'}
+ else{pick.push(i);attempts++;const first=board[pick[0]];
+ if(first.id===c.id){first.done=c.done=true;pairs++;pick=[];$('msg').textContent=(pairs===6?'Altı çifti de buldun! ':'Eşleşti. ')+first.tr+' · '+c.tr+' — '+spaced(words[c.id][2])}
+ else{$('msg').textContent='Farklı kökler. '+spaced(words[first.id][2])+' / '+spaced(words[c.id][2])+'. Yeni bir kart seç veya kartları kapat.'}}
+ draw();const focus=board[i].done?document.querySelector('#deck button:not(:disabled)')||$('restart'):document.querySelector('[data-place="'+i+'"]');focus.focus({preventScroll:true})
+}
+$('again').onclick=()=>{pick=[];$('msg').textContent='Yeni bir çift ara.';draw()};
+$('hint').onchange=draw;$('restart').onclick=restart;
+$('gamePrompt').value='Bu altı kelime çiftini kullanarak iki kişilik bir masa oyunu tasarla. Yeni kelime veya tarihî olay ekleme. Üç kural, bir örnek tur ve kazanma koşulunu yaz. Turlar iki dakikayı geçmesin.\n'+sourceCards.map(i=>words[i][0]+' ↔ '+roots[words[i][2]][1]).join('\n');
+const rows=[1,2,3,4].map(i=>words[i].slice(0,3));
+$('prompt').value='Arapça iki kısa parçayı bir öğrenci için kelime kelime işle. Sadece dört satır yaz. Başlık, numara, yorum veya tablo çizgisi ekleme. Her satırda üç alanı | ile ayır. İlk alana kelimeyi harekeleriyle aynen al. İkinci alana kısa Türkçe karşılığını, üçüncü alana üç kök harfini boşluksuz yaz. Bağlacı ayrı kelime sayma. Kökü bilmiyorsan ? koy. Kelime sırasını koru.\n\nجَمْعُ الْحَطَبِ\nفَجَمَعَ الْحَطَبَ';
+function cleanrow(row){const r=row.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());return r}
+function trial(){
+ const a=$('draft').value.trim().split(/\r?\n/).filter(x=>x.trim()).map(cleanrow);
+ $('compare').hidden=true;$('reference').hidden=true;$('trialout').innerHTML='';
+ if(a.length!==4||a.some(x=>x.length!==3||x.some(y=>!y))){$('report').textContent='Dört satır bekleniyor. Başlıkları çıkar. Her satırda üç dolu alanı | işaretiyle ayır.';return}
+ let errors=0;const normWord=x=>x.normalize('NFC').replace(/\u0640/g,'');
+ const findings=a.map(([w,g,k],i)=>{
+ let issues=[];
+ if(normWord(w)!==normWord(rows[i][0]))issues.push('Kelimeyi ve harekeleri asıl satırla karşılaştır.');
+ if(norm(k)!==norm(rows[i][2]))issues.push('Kökü yeniden incele.');
+ if(issues.length)errors++;return issues.join(' ')});
+ $('report').textContent=(errors?errors+' satırın yazımını veya kökünü kontrol et.':'Dört kelimenin yazımı ve kökleri örnekle eşleşti.')+' Türkçe anlamları sen denetle. İsimle fiili ayırabildin mi?';
+ $('trialout').innerHTML=[0,2].map(j=>'<div class="softline"><div class="words" dir="rtl">'+a.slice(j,j+2).map(([w,g,k],t)=>'<div class="word">'+ar(w)+'<span class="gloss" dir="ltr">'+escapeHTML(g)+'</span><small dir="rtl">'+escapeHTML(k)+'</small></div>').join('')+'</div>'+findings.slice(j,j+2).map((v,i)=>v?'<p class="muted">'+(i+j+1)+'. satır · '+v+'</p>':'').join('')+'</div>').join('');
+ $('compare').hidden=false;
+ $('reference').innerHTML='<div class="exp">'+rows.map(([s,g,r])=>'<div class="row">'+ar(s,'mini')+'<span>'+g+'</span>'+ar(spaced(r),'mini')+'</div>').join('')+'<p class="gap">İlk parça “odun toplama”, ikincisi “ardından odunu topladı” anlamında. Dört kelimenin köklerini doğru vermek tek başına iyi bir çeviriyi garanti etmez.</p></div>'
+}
+$('make').onclick=trial;
+$('draft').oninput=()=>{$('compare').hidden=$('reference').hidden=true;$('report').textContent=$('trialout').textContent=''};
+$('compare').onclick=()=>{$('reference').hidden=false;$('reference').scrollIntoView({block:'nearest'})};
+const flow=[['Metinden sözlüğe',[['00–05','Açılış · Kitaptan yolculuk anlatısını okuyun.','read'],['05–20','Satır arası · Anlamı tahmin edip kelimeye dokunun.','read'],['20–35','Kök sözlüğü · Toplama ve topladı neden aynı ailede?','dict'],['35–50','Birlikte üretim · Dört kelimelik bir yapay zekâ cevabını işleyin.','lab']]],['Kaynaktan oyuna',[['00–15','Hendek · Aynı olayın farklı kaynaklarını karşılaştırın.','src'],['15–25','Dijital oyun · Altı kök ailesini eşleştirin.','play'],['25–35','Masada oyun · Kartları kesin, bir kuralı değiştirin.','print'],['35–45','Öğrenci önerisi · Önceden seçilen bir fikri birlikte uygulayın.'],['45–50','Paylaşım · Bu yöntem hangi esere uygulanabilir?']]]];
+$('sessions').innerHTML=flow.map(([t,l],i)=>'<article class="panel"><div class="eyebrow">'+(i+1)+'. Oturum &nbsp; / &nbsp; 50 dakika</div><h2 class="gap">'+t+'</h2><div class="timeline">'+l.map(([m,v,k])=>'<b>'+m+'</b><div>'+(k?'<a href="#'+k+'" data-to="'+k+'">'+v+'</a>':v)+'</div>').join('')+'</div></article>').join('');
+async function copy(id){const el=$(id);let ok=false;try{await navigator.clipboard.writeText(el.value);ok=true}catch{el.focus();el.select();el.setSelectionRange(0,el.value.length);try{ok=document.execCommand('copy')}catch{}}
+ $(id+'Msg').textContent=ok?'Kopyalandı. Şimdi sohbet aracına yapıştır.':'Metin seçildi. Cihazındaki Kopyala komutunu kullan.'}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-to],button');if(!b)return;const data=b.dataset;
+ if(data.to){e.preventDefault();go(data.to)}
+ if(data.index!==undefined){selectWord(Number(data.index));if(window.innerWidth<=900&&$('detail').getBoundingClientRect().top>window.innerHeight-185)$('detail').scrollIntoView({block:'center'})}
+ if(data.return!==undefined){active=+data.return;part=belonging(active);$('translation').checked=true;$('lines').classList.remove('noMean');readLines();go('read');document.querySelector('.word[aria-pressed=true]').focus({preventScroll:true})}
+ if(data.query!==undefined){$('query').value=data.query;renderDict()}
+ if(data.root!==undefined){root=data.root;renderDict();if(innerWidth<=900)$('lex').scrollIntoView({block:'nearest'})}
+ if(data.place!==undefined)flip(+data.place);
+ if(data.copy)copy(data.copy);
+ if(data.example){const raw=rows.map(row=>row.slice());if(data.example==='wrong'){raw[0][1]='topladı';raw[2][1]='toplama';raw[2][2]='جعل'}
+ $('draft').value=raw.map(row=>row.join(' | ')).join('\n');trial();if(innerWidth<=900)$('draft').scrollIntoView({block:'start'})}
+});
+readLines();renderDict();restart();go(location.hash.slice(1)||'read');
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+</script></body></html>
