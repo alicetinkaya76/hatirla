@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#112f48">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Bir satırdan üç alana · Nûru’l-uyûn</title>
+<meta name="description" content="Metindeki kelimelere dokun, rivayetleri karşılaştır, üç mührü topla. Telefonunda çalışan modele kendi sorunla kaynak bulmayı öğret.">
+<meta property="og:title" content="Bir satırdan üç alana · Nûru’l-uyûn">
+<meta property="og:description" content="Bir siyer metninde üç keşif. Hadis, fıkıh ve hukuk tarihinin izini sür. Üç görevi tamamlayıp kendi okuma defterini oluştur.">
+<meta property="og:url" content="https://alicetinkaya76.github.io/hatirla/bir-satir/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://alicetinkaya76.github.io/hatirla/bir-satir/atolye.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nûru’l-uyûn’da etkileşimli metin ve Kanıt Avı">
+<meta property="og:type" content="website">
+<link rel="icon" href="muhur.svg">
+<link rel="preload" as="font" type="font/woff2" href="yazi/amiri-arabic-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="atolye.css">
+<script defer src="bul.js"></script>
+<script defer src="atolye.js"></script>
+</head>
+<body>
+<a class="skip" href="#metin">Metne geç</a>
+<header><div class="wrap head">
+<div class="identity"><img src="muhur.svg" alt="" width="45" height="45"><div>Nûru’l-uyûn<small>Genç Ensar Konya</small></div></div>
+<nav aria-label="Atölye araçları">
+<button data-do="help" aria-label="Rehber"><i data-icon="help"></i><span>Rehber</span></button>
+<button data-do="notes" aria-label="Defterim"><i data-icon="book"></i><span>Defterim</span><b hidden id="saved"></b></button>
+<button data-do="share" aria-label="Paylaş"><i data-icon="share"></i><span>Paylaş</span></button>
+<button data-do="ai" class="ink"><i data-icon="stars"></i>Yapay zekâ</button>
+</nav></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Bir satırdan <em>üç alana</em></h1>
+<p>Renkli ifadelere dokun, kaynakları karşılaştır ve üç mührü topla.</p></div>
+<button class="trail" data-do="trail" id="trail"></button></div>
+<div class="workspace">
+<section id="metin" tabindex="-1" aria-label="Etkileşimli Arapça metin">
+<div class="cover">
+<div class="coverbar"><button data-do="edition" aria-label="Kitap ve baskı bilgilerini aç"><i data-icon="open"></i><span>İbn Seyyidinnâs</span><span id="folio"></span></button><button data-do="gloss" id="gloss" aria-pressed="false"><i data-icon="lines"></i>Kelime kelime</button></div>
+<div class="leaf">
+<div class="margin"></div>
+<div class="flourish"><img src="tac.svg" alt=""></div>
+<div id="passage"></div>
+<div class="lozenge" aria-hidden="true"><span>✦</span></div>
+<div id="translation"></div>
+<div class="labelend" aria-hidden="true"><img width="26" height="26" src="muhur.svg" alt=""></div>
+</div>
+<div class="paging"><button data-do="prev" aria-label="Önceki pasaj"><i data-icon="left"></i></button><button id="chapter" data-do="contents"></button><button data-do="next" aria-label="Sonraki pasaj"><i data-icon="right"></i></button></div>
+</div>
+<div class="hint" id="hint"></div>
+</section>
+<section id="research" aria-label="Kaynakları karşılaştır" tabindex="-1">
+<div class="tabs" role="group" aria-label="Alan seç">
+<button data-topic="hadis"><i data-icon="scroll"></i>Hadis</button>
+<button data-topic="fikih"><i data-icon="scale"></i>Fıkıh</button>
+<button data-topic="hukuk"><i data-icon="arch"></i>Hukuk tarihi</button>
+</div>
+<div id="detail"></div>
+<div class="tools"><button id="play" data-do="game" class="ink"></button><button data-do="save" id="pin"></button><button data-do="back" class="back"><i data-icon="up"></i>Metne dön</button></div>
+</section>
+</div>
+<section class="more" aria-label="Diğer etkinlikler">
+<div><strong>Bir eser, beş uygulama</strong><span>Önceki atölyeyi keşfet</span></div>
+<a href="../bes-uygulama/#read"><i data-icon="lines"></i>Satır arası</a>
+<a href="../bes-uygulama/#dict"><i data-icon="root"></i>Kök sözlüğü</a>
+<a href="../bes-uygulama/#src"><i data-icon="map"></i>Gazveler</a>
+<a href="../bes-uygulama/#play"><i data-icon="cards"></i>Eşleştir</a>
+<a href="../bes-uygulama/#print"><i data-icon="print"></i>Basılı oyun</a>
+</section>
+</main>
+<footer class="wrap"><span>Genç Ensar Konya &nbsp; · &nbsp; Yapay Zekâ ile Neler Yapabiliriz?</span><button data-do="edition">Kaynaklar ve yöntem</button><a href="../bes-uygulama/#plan">Seminer programı ↗</a></footer>
+<dialog id="modal" aria-labelledby="title"><div class="dialoghead"><h2 id="title" tabindex="-1"></h2><button aria-label="Kapat" data-do="close"><i data-icon="x"></i></button></div><div id="body"></div></dialog>
+<div role="status" id="toast"></div>
+<div id="print" hidden></div>
+<noscript>Kaynaklar ve oyun için tarayıcında JavaScript’i etkinleştir.</noscript>
+</body></html>
