@@ -91,7 +91,6 @@ const source={
     'oldu yapti kisi hangisi dedi hz peygamber peygamberimiz peygamberimizin peygamberin muhammed ' +
     'kaynak kaynakta gecer geciyor hadis hadiste rivayet madde maddede maddesi gore dort dunyanin etti eder adi demek'
   ).split(' '));
-  const ozel = new Map();
   const ilk = new Map(Object.entries(kitap).flatMap(([id, liste]) => liste.map(s => [sade(s), {id, s}])));
   const duz = soru => typeof soru === 'string' ? soru.trim().slice(0, 360) : '';
   function vektor(k) {
@@ -106,7 +105,7 @@ const source={
   }
   let veri, idf;
   function egit() {
-    const derlem = new Map([...ilk, ...ozel]);
+    const derlem = ilk;
     idf = new Map();
     veri = Array.from(derlem, ([k, e]) => {
       const v = vektor(k);
@@ -127,7 +126,7 @@ const source={
   }
   function ara(soru) {
     const k = sade(duz(soru));
-    const tam = ozel.get(k) || ilk.get(k);
+    const tam = ilk.get(k);
     if (tam) return {id:tam.id, ornek:tam.s, puan:1};
     const q = vektor(k);
     if (q.size < 3) return {id:'', ornek:'', puan:0};
@@ -136,42 +135,42 @@ const source={
     const bilinen = terimler.filter(t => idf.has('='+t) || (t.length >= 4 && idf.has('^'+t.slice(0,2)) && idf.has(t.slice(0,3))));
     if (bilinen.length <= terimler.length * .5) return {id:'', ornek:'', puan:0};
     const yakin = veri.map(e => ({id:e.id, ornek:e.s, puan:benzerlik(q, e.v)})).sort((a,b) => b.puan-a.puan);
-    const sinif = Object.keys(kitap).map(id => {
-      const grup = yakin.filter(e => e.id === id);
-      return {en:grup[0], oy:grup.slice(0,3).reduce((n,e,i) => n + e.puan**2 * [1,.28,.14][i],0)};
-    }).filter(x => x.en).sort((a,b) => b.oy-a.oy);
+    const gruplar=new Map();
+    for(const e of yakin){
+      if(!gruplar.has(e.id))gruplar.set(e.id,[]);
+      const grup=gruplar.get(e.id);
+      if(grup.length<3)grup.push(e);
+    }
+    const sinif = Array.from(gruplar.values(), grup=>({
+      en:grup[0],oy:grup.reduce((n,e,i) => n + e.puan**2 * [1,.28,.14][i],0)
+    })).sort((a,b) => b.oy-a.oy);
     const bir = sinif[0], iki = sinif[1];
     if (bir.en.puan < .29 || (iki && bir.oy < iki.oy * 1.13)) {
       return {id:'', ornek:yakin[0].puan > .15 ? yakin[0].ornek : '', puan:yakin[0].puan};
     }
     return bir.en;
   }
-  function ogret(soru, id) {
-    const s = duz(soru), k = sade(s);
-    if (!id || typeof id !== 'string' || !Object.hasOwn(kitap,id) || k.length < 3) return false;
-    ozel.set(k, {id, s});
+  // Kişisel soru dizinini her okumada ve yedek yüklemede tek seferde kur.
+  const hazir = new Map(ilk);
+  function yukle(rows) {
+    for (const id of Object.keys(kitap)) if (id.startsWith('user')) delete kitap[id];
+    ilk.clear();
+    for (const [k,v] of hazir) ilk.set(k,v);
+    rows.forEach(({question:s},i)=>{
+      const id='user'+i;
+      kitap[id]=[s];
+      ilk.set(sade(s),{id,s});
+    });
     egit();
-    return true;
   }
-  function sifirla() { ozel.clear(); egit(); }
-  egit();
-  function add(id,s) {
-    const k=sade(s);
-    if(!k||ilk.has(k))return false;
-    kitap[id]=[s];ilk.set(k,{id,s});egit();return true;
-  }
-  function remove(id){
-    for(const [k,v] of ilk)if(v.id===id)ilk.delete(k);
-    delete kitap[id];egit()
-  }
-  globalThis.bul = {ara,add,remove, ogret, sifirla, adet:() => ozel.size};
+  globalThis.bul = {ara, yukle, sade, hazir:s=>hazir.has(sade(s))};
 })();
 
 const $=id=>document.getElementById(id);
 const ref='https://kuran.diyanet.gov.tr/tefsir/Ahz%C3%A2b-suresi/3542/9-11-ayet-tefsiri';
 const uyun='https://www.islamweb.net/ar/library/content/1048/224/غزوة-الخندق';
 const original='https://alicetinkaya76.github.io/hatirla/bes-uygulama/#src';
-const extra={};let seq=0,step=0;
+let step=0;
 const labels=['İki kaynağı karşılaştır','Âyet ve tefsir','Kendi kaynağım'];
 const tests=[
  {cap:'Temsili sohbet cevabı',sub:'Bu cümlede bir hata var',text:'“Nûru’l-uyûn’da Hendek Gazvesi’nin Şevval ayında gerçekleştiği yazıyor.”',name:'Hangi düzeltme daha doğru?',
@@ -189,6 +188,8 @@ const tests=[
 const done=[false,false,false];
 function mark(){document.querySelectorAll('[data-step]').forEach((b,i)=>{b.setAttribute('aria-current',i===step?'step':'false');b.classList.toggle('done',done[i]);b.querySelector('b').textContent=done[i]?'✓':i+1})}
 function go(i){
+ const hash=['','#ayet','#kaynaklar'][i];
+ if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash);
  step=i;mark();if(i===2){library();return}
  const t=tests[i];
  $('desk').innerHTML='<div class="stage"><div><div class="cover"><div class="mast"><span>'+t.cap+'</span><span>0'+(i+1)+'</span></div><div class="leaf"><div class="margin"></div><div class="flourish"><img src="../bir-satir/tac.svg" alt=""></div><strong>'+t.sub+'</strong><p>'+t.text+'</p></div></div>'+t.refs+'</div><section><div class="kicker">Kanıt Avı · '+labels[i]+'</div><h2>'+t.name+'</h2><p class="lead">İki kaydı oku. Cevabına dokunup gerekçeyi gör.</p>'+t.choices.map((s,j)=>'<button class="answer" data-choice="'+j+'"><span>'+('ABC'[j])+'</span>'+s+'</button>').join('')+'<div id="feedback" role="status"></div><div id="closed" hidden><div class="kicker">Defterine yazabileceğin örnek</div><p class="expl">'+t.fixed+'</p><button id="continue" class="ink wide">'+t.next+' →</button></div></section></div>';
@@ -204,37 +205,248 @@ function fillExample(){
  $('record').value='Diyanet · Kur’an Yolu';$('where').value='Ahzâb 33/9–11 tefsiri';$('link').value=ref;
  $('summary').value=tests[1].fixed;$('tag').value=question;$('record').focus({preventScroll:true});
 }
+// Yalnızca bu atölyeye ait kayıtları oku. Diğer derslerin verilerine dokunma.
+const storageKey='hatirla.hendek.kaynaklar.v1';
+const format='hendek-kaynaklari';
+let records=[], snapshot=null, warning='', dirty=false;
+
+function validate(row){
+ const limits={name:120,place:100,url:700,summary:500,question:220};
+ const clean={};
+ for(const [key,max] of Object.entries(limits)){
+  const v=row?.[key];
+  if(typeof v!=='string'||v.length>max||(key!=='url'&&!v.trim()))return null;
+  clean[key]=v.trim();
+ }
+ if(clean.question.length<4||!/[a-zA-ZğüşöçıİĞÜŞÖÇ]/.test(clean.question))return null;
+ if(clean.url){
+  try{
+   const u=new URL(clean.url);
+   if(u.protocol!=='https:'||u.username||u.password)return null;
+  }catch{return null}
+ }
+ return clean;
+}
+function encode(rows){
+ return JSON.stringify({format,version:1,records:rows});
+}
+function decode(raw){
+ const data=JSON.parse(raw);
+ if(data?.format!==format||data.version!==1||!Array.isArray(data.records))throw Error('format');
+ const rows=data.records.map(validate);
+ if(rows.includes(null))throw Error('record');
+ return rows;
+}
+function uniqueRows(existing, incoming){
+ const seen=new Set(existing.map(r=>bul.sade(r.question)));
+ return incoming.filter(row=>{
+  const k=bul.sade(row.question);
+  if(!k||seen.has(k)||bul.hazir(row.question))return false;
+  seen.add(k);return true
+ });
+}
+function displayRecords(rows){
+ records=rows;
+ bul.yukle(rows);
+ done[2]=rows.length>0;
+ mark();
+ $('storageNote').textContent=warning||'Kişisel kaynakların bu cihazdaki tarayıcıya kaydedilir.';
+ if($('details')){
+  $('resultBox').hidden=true;
+  list();
+ }
+}
+function syncRecords(){
+ if(dirty)return;
+ let raw;
+ try{
+  raw=localStorage.getItem(storageKey);
+  if(raw===snapshot&&!warning)return;
+  const rows=raw===null?[]:decode(raw);
+  if(uniqueRows([],rows).length!==rows.length)throw Error('duplicate');
+  snapshot=raw;warning='';
+  displayRecords(rows);
+ }catch{
+  warning='Tarayıcıdaki kayıtlar okunamadı. Yeni kaynaklar geçici olarak bu sekmede kalır. Sayfayı kapatmadan yedek indir.';
+  displayRecords(records);
+ }
+}
+function applyRecords(rows,deleting=false){
+ const raw=encode(rows);
+ if(!warning){
+  try{
+   // Başka sekmede yeni bir değişiklik varsa eski listeyi onun üzerine yazma.
+   if(localStorage.getItem(storageKey)!==snapshot){
+    syncRecords();
+    return false;
+   }
+   localStorage.setItem(storageKey,raw);
+   snapshot=raw;dirty=false;warning='';
+  }catch{
+   warning='Tarayıcı kaydedemedi. Depolama kapalı veya dolu olabilir. Yeni kayıtların bu sekmede geçici. Şimdi yedek indir.';
+  }
+ }
+ if(warning&&deleting){
+  displayRecords(records);
+  return false;
+ }
+ dirty=Boolean(warning);
+ displayRecords(rows);
+ return true;
+}
+window.addEventListener('storage',e=>{
+ if(e.key===storageKey||e.key===null)syncRecords()
+});
+window.addEventListener('pageshow',syncRecords);
+
+function saveBackup(){
+ if(!records.length)return;
+ const blob=new Blob([encode(records)],{type:'application/json'});
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(blob);
+ link.download='hendek-kaynaklarim-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ $('backupStatus').textContent='Yedek dosyanı sakla. Başka bir cihazda “Yedek yükle” ile açabilirsin.';
+}
+async function loadBackup(event){
+ const input=event.target,file=input.files[0],status=$('backupStatus');
+ input.value='';
+ if(!file)return;
+ let incoming;
+ try{
+  if(file.size>12*1024*1024)throw Error('size');
+  incoming=decode(await file.text());
+ }catch{
+  status.textContent='Bu dosya geçerli bir Hendek yedeği değil. Mevcut kayıtlar değişmedi.';return;
+ }
+ if(!input.isConnected)return;
+ syncRecords();
+ const added=uniqueRows(records,incoming);
+ const skipped=incoming.length-added.length;
+ if(!added.length){
+  status.textContent=incoming.length?'Bu sorular zaten var. Mevcut kayıtlar korundu.':'Bu yedekte kayıt yok.';return;
+ }
+ if(!applyRecords(records.concat(added))){
+  status.textContent='Liste değişti. Kayıtları kontrol edip yeniden dene.';return;
+ }
+ status.textContent=added.length+' kayıt '+(warning?'bu sekmeye geçici olarak eklendi.':'geri yüklendi.')+(skipped?' Aynı soruyu içeren '+skipped+' kayıt atlandı.':'');
+}
+
+
 function library(){
- $('desk').innerHTML='<div class="stage"><div><div class="kicker">Yeni kayıt · Yalnızca bu sayfada</div><h2>Kendi kaynağını ekle</h2><p class="lead">Önce kaynağı incele. Bilgiyi kendi sözlerinle özetle ve bir soru yaz. Sayfayı yenilersen kişisel kayıtların silinir.</p><button id="fill" class="quiet">Kur’an Yolu örneğini doldur ↙</button><label>Eser veya kurum<input id="record" maxlength="120"></label><label>Sayfa, madde veya âyet<input id="where" maxlength="100"></label><label>Bağlantı (isteğe bağlı)<input id="link" type="url" placeholder="https://" maxlength="700"></label><label>Kısa özet<textarea id="summary" rows="3" maxlength="500"></textarea></label><label>Örnek soru<input id="tag" maxlength="220"></label><button id="save" class="ink wide">Kaydı ekle ve soruyu dene</button><p id="msg" role="status"></p></div><section><div class="cover"><div class="mast"><span>Kaynak bul</span><span id="total"></span></div><p class="light">Modelin önerdiği kaydı açıp kontrol et. Benzer sorular farklı olaylara ait olabilir.</p><input id="question" aria-label="Soru" placeholder="Medine’yi kim savunacak?" maxlength="240"><button id="ask" class="ink wide">Kaynak ara</button><div id="resultBox" role="status" hidden></div></div><p class="hand">Bu örnekte model, yazdığın soruyu hazır sorular ve eklediğin örneklerle karşılaştırır. Bağlantının içeriğini kendiliğinden okumaz.</p><div id="details"></div></section></div>';
- $('fill').onclick=fillExample;$('ask').onclick=search;$('question').onkeydown=e=>{if(e.key==='Enter')search()};
+ $('desk').innerHTML=`<div class="stage">
+  <div>
+   <div class="kicker">Kişisel kaynaklar</div>
+   <h2>Kendi kaynağını ekle</h2>
+   <p class="lead">Kısa bir özet ve bir soru yaz. Kaynakların bu tarayıcıda saklanır. Ortak cihazda kişisel bilgi ekleme.</p>
+   <div class="entrytools"><button id="fill" class="quiet">Kur’an Yolu örneğini doldur ↙</button>
+    <button id="jump" class="quiet">Kaynaklarım ↓</button></div>
+   <label>Eser veya kurum<input id="record" maxlength="120"></label>
+   <label>Sayfa, madde veya âyet<input id="where" maxlength="100"></label>
+   <label>Bağlantı (isteğe bağlı)<input id="link" type="url" placeholder="https://" maxlength="700"></label>
+   <label>Kısa özet<textarea id="summary" rows="3" maxlength="500"></textarea></label>
+   <label>Örnek soru<input id="tag" maxlength="220"></label>
+   <button id="save" class="ink wide">Kaydı ekle ve soruyu dene</button>
+   <p id="msg" role="status"></p>
+  </div>
+  <section>
+   <div class="cover">
+    <div class="mast"><span>Kaynak bul</span><span id="total"></span></div>
+    <p class="light">Modelin önerdiği kaydı açıp kontrol et. Benzer sorular farklı olaylara ait olabilir.</p>
+    <input id="question" aria-label="Soru" placeholder="Medine’yi kim savunacak?" maxlength="240">
+    <button id="ask" class="ink wide">Kaynak ara</button>
+    <div id="resultBox" role="status" hidden></div>
+   </div>
+   <p class="hand">Model, yazdığın soruyu örnek sorularla karşılaştırır. Bağlantının içeriğini kendiliğinden okumaz.</p>
+   <div id="archive" tabindex="-1">
+    <div class="spreadline"><h3>Kaynaklarım</h3><span id="count"></span></div>
+    <p id="notice" role="status"></p>
+    <div class="actions">
+     <button id="export" class="line">Yedek indir</button>
+     <button id="import" class="line">Yedek yükle</button>
+     <input id="importFile" type="file" accept=".json,application/json" hidden aria-label="Kaynak yedeği">
+    </div>
+    <p id="backupStatus" role="status"></p>
+    <details><summary>Kaynaklarım nerede saklanıyor?</summary>
+     <p>Kaynaklar bu tarayıcı profiline kaydedilir. Bu profili kullanan diğer kişiler de kayıtlarını görebilir. Kişisel bilgi ekleme.</p>
+     <p>Tarayıcı verilerini silmeden veya cihaz değiştirmeden önce JSON yedeğini indir. Gizli sekmedeki kayıtlar sekme kapandığında kaybolabilir. Başka bir tarayıcıda yedeğini yükleyebilirsin. Aynı soru zaten varsa mevcut kayıt korunur.</p>
+    </details>
+    <div id="details"></div>
+   </div>
+  </section>
+ </div>`;
+ $('fill').onclick=fillExample;
+ $('jump').onclick=()=>{$('archive').focus({preventScroll:true});$('archive').scrollIntoView({block:'start'})};
+ $('ask').onclick=search;
+ $('question').onkeydown=e=>{if(e.key==='Enter')search()};
+ $('export').onclick=saveBackup;
+ $('import').onclick=()=>$('importFile').click();
+ $('importFile').onchange=loadBackup;
  $('save').onclick=()=>{
- const [name,place,url,s,t]=['record','where','link','summary','tag'].map(n=>$(n).value.trim());
- const tell=m=>{$('msg').textContent=m};
- if(!name||!place||!s||t.length<4||!/[a-zA-ZğüşöçıİĞÜŞÖÇ]/.test(t))return tell('Kaynağın adını, yerini, özetini ve kısa bir Türkçe soru yaz.');
- if(url){try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)throw 1}catch{return tell('Bağlantı https:// ile başlamalı. Boş da bırakabilirsin.')}}
- const id='user'+(++seq);if(!bul.add(id,t))return tell('Bu örnek soru zaten kayıtlı. Farklı bir soru yaz.');
- extra[id]=[3,name+' · '+place,s,url,t];done[2]=true;mark();
- tell('Kayıt eklendi. Şimdi aynı soruyu kendi kelimelerinle tekrar dene.');$('question').value=t;list();search();
- for(const k of ['record','where','link','summary','tag'])$(k).value='';
- $('resultBox').scrollIntoView({block:'center'});
+  const [name,place,url,summary,tag]=['record','where','link','summary','tag'].map(n=>$(n).value.trim());
+  const tell=m=>{$('msg').textContent=m};
+  const row=validate({name,place,url,summary,question:tag});
+  if(!row){
+   const badUrl=url&&validate({name,place,url:'',summary,question:tag});
+   return tell(badUrl?'Bağlantı https:// ile başlamalı. Boş da bırakabilirsin.':
+    'Kaynağın adını, yerini, özetini ve kısa bir Türkçe soru yaz.');
+  }
+  syncRecords();
+  if(!uniqueRows(records,[row]).length)return tell('Bu örnek soru zaten kayıtlı. Farklı bir soru yaz.');
+  if(!applyRecords([...records,row]))return tell('Liste değişti. Kayıtları kontrol edip yeniden dene.');
+  tell(warning||'Kaynak bu tarayıcıya kaydedildi. Şimdi soruyu kendi kelimelerinle dene.');
+  $('question').value=tag;search();
+  for(const k of ['record','where','link','summary','tag'])$(k).value='';
+  $('resultBox').scrollIntoView({block:'center'});
  };
  list();
 }
 function item(el,k){
- const v=extra[k]||source[k];const h=document.createElement('b');h.textContent=v[1];el.append(h);
+ const row=k.startsWith('user')?records[Number(k.slice(4))]:null;
+ const v=row?[3,row.name+' · '+row.place,row.summary,row.url]:source[k];
+ const h=document.createElement('b');h.textContent=v[1];el.append(h);
  const p=document.createElement('p');p.textContent=v[2];el.append(p);
  const u=v[3]||urls[k]||(['din','savunma'].includes(k)?urls.vesika:'');
- if(u){let a=document.createElement('a');a.href=u;a.textContent='Kaynağı aç ↗';a.target='_blank';a.rel='noopener noreferrer';a.className='ref';el.append(a)}
+ if(u){const a=document.createElement('a');a.href=u;a.textContent='Kaynağı aç ↗';a.target='_blank';a.rel='noopener noreferrer';a.className='ref';el.append(a)}
 }
 function search(){
- const s=$('question').value.trim();const r=bul.ara(s),el=$('resultBox');el.hidden=false;el.replaceChildren();
+ const s=$('question').value.trim(),r=bul.ara(s),el=$('resultBox');
+ el.hidden=false;el.replaceChildren();
  if(!r.id){el.textContent='Güçlü bir eşleşme bulamadım. Soruyu daralt veya yeni bir kaynak ekle.';return}
- item(el,r.id);const a=document.createElement('small');a.textContent=(extra[r.id]?'Senin eklediğin kayıt · ':'Hazır kayıt · ')+'En yakın soru — '+r.ornek;el.append(a)
+ item(el,r.id);
+ const a=document.createElement('small');
+ a.textContent=(r.id.startsWith('user')?'Senin eklediğin kayıt · ':'Hazır kayıt · ')+'En yakın soru — '+r.ornek;
+ el.append(a)
 }
 function list(){
- $('total').textContent='8 hazır + '+Object.keys(extra).length+' kişisel';$('details').replaceChildren();
- for (const k in extra){
- const a=document.createElement('article');item(a,k);const b=document.createElement('button');b.className='quiet wide';b.textContent='Bu kaydı kaldır';b.onclick=()=>{bul.remove(k);delete extra[k];done[2]=Object.keys(extra).length>0;mark();list();$('resultBox').hidden=true};a.append(b);$('details').append(a)
- }
+ $('total').textContent='8 hazır + '+records.length+' kişisel';
+ $('count').textContent=records.length+' kayıt';
+ $('jump').textContent='Kaynaklarım ('+records.length+') ↓';
+ $('notice').textContent=warning||(records.length?'Kayıtların bu tarayıcıda saklanıyor.':'İlk kaynağını eklediğinde burada göreceksin.');
+ $('notice').classList.toggle('warn',Boolean(warning));
+ $('export').disabled=!records.length;
+ $('details').replaceChildren();
+ records.forEach((record,i)=>{
+  const a=document.createElement('article');
+  item(a,'user'+i);
+  const prompt=document.createElement('p');prompt.className='example';prompt.textContent=record.question;a.append(prompt);
+  const buttons=document.createElement('div');buttons.className='entrytools';
+  const use=document.createElement('button');use.className='quiet';use.textContent='Soruyu dene ↑';
+  use.onclick=()=>{$('question').value=record.question;search();$('resultBox').scrollIntoView({block:'center'})};
+  const del=document.createElement('button');del.dataset.remove='';del.textContent='Kaydı sil';
+  del.onclick=()=>{
+   if(!confirm('“'+record.name+'” kaydını silmek istiyor musun?'))return;
+   if(!applyRecords(records.filter(r=>r!==record),true)){
+    $('backupStatus').textContent='Silme işlemi gerçekleşmedi. Kayıtları kontrol et.';return;
+   }
+   $('backupStatus').textContent='Kayıt silindi.';$('msg').textContent='';
+  };
+  buttons.append(use,del);a.append(buttons);$('details').prepend(a)
+ });
 }
-document.querySelectorAll('[data-step]').forEach((b,i)=>b.onclick=()=>{go(i);window.scrollTo(0,0)});go(0);
+function route(){go(location.hash==='#kaynaklar'?2:location.hash==='#ayet'?1:0)}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{go(Number(b.dataset.step));window.scrollTo(0,0)});
+window.addEventListener('hashchange',route);
+syncRecords();
+route();
