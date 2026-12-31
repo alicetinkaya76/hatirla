@@ -423,7 +423,7 @@ function list(){
  $('total').textContent='8 hazır + '+records.length+' kişisel';
  $('count').textContent=records.length+' kayıt';
  $('jump').textContent='Kaynaklarım ('+records.length+') ↓';
- $('notice').textContent=warning||(records.length?'Kayıtların bu tarayıcıda saklanıyor.':'İlk kaynağını eklediğinde burada göreceksin.');
+ $('notice').textContent=warning||(records.length?'Kayıtların bu tarayıcıda saklanıyor. Arkadaşlarının görmesini istediğin kayıtta “Kütüphanede paylaş”a dokun.':'İlk kaynağını eklediğinde burada göreceksin.');
  $('notice').classList.toggle('warn',Boolean(warning));
  $('export').disabled=!records.length;
  $('details').replaceChildren();
@@ -442,7 +442,12 @@ function list(){
    }
    $('backupStatus').textContent='Kayıt silindi.';$('msg').textContent='';
   };
-  buttons.append(use,del);a.append(buttons);$('details').prepend(a)
+  const share=document.createElement('button');share.className='quiet';share.textContent='Kütüphanede paylaş';
+  share.onclick=()=>{
+   try{sessionStorage.setItem('hendek.paylas',record.question)}catch{}
+   location.href='../kutuphane/#ekle'
+  };
+  buttons.append(use,share,del);a.append(buttons);$('details').prepend(a)
  });
 }
 function route(){go(location.hash==='#kaynaklar'?2:location.hash==='#ayet'?1:0)}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102f47">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://nurul-uyun-ortak-kutuphane.aurora-flute-3467.chatgpt.site; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ortak Kütüphane · Nûru’l-uyûn</title>
+<meta name="description" content="Bedir, Uhud ve Hendek üzerine soruları ve kaynakları birlikte inceleyelim. Kendi çalışmanı sınıfla paylaş.">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alicetinkaya76.github.io/hatirla/kutuphane/">
+<meta property="og:title" content="Ortak Kütüphane · Nûru’l-uyûn">
+<meta property="og:description" content="Birlikte okuyalım. Arkadaşlarının bulduğu kaynakları incele, kendi çalışmanı ekle.">
+<meta property="og:image" content="https://alicetinkaya76.github.io/hatirla/kutuphane/kitaplik.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="../bir-satir/muhur.svg">
+<link rel="stylesheet" href="stil.css">
+<script src="kitap.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#liste">Kaynaklara geç</a>
+<header><div class="shell bar">
+<a href="./" class="logo"><img src="../bir-satir/muhur.svg" width="47" height="47" alt=""><div>Nûru’l-uyûn<small>Genç Ensar Konya</small></div></a>
+<nav aria-label="Kütüphane">
+<button data-view="all" aria-pressed="true"><i data-i="library"></i>Keşfet</button>
+<button data-view="saved"><i data-i="bookmark"></i>Kaydettiklerim</button>
+<button data-view="mine"><i data-i="send"></i>Paylaştıklarım</button>
+</nav>
+<button class="primary" id="add"><i data-i="plus"></i>Kaynak paylaş</button>
+</div></header>
+<main>
+<section class="hero"><div class="shell welcome">
+<div class="intro">
+<h1>Ortak <em>Kütüphane</em></h1>
+<p>Arkadaşlarının bulduğu kaynakları keşfet, kendi çalışmanı paylaş.</p>
+<div class="search"><i data-i="search"></i><input id="query" type="search" aria-label="Kütüphanede ara" placeholder="Bir soru, konu veya eser ara" maxlength="200" autocomplete="off" enterkeyhint="search"><button id="clear" aria-label="Aramayı temizle" hidden><i data-i="x"></i></button></div>
+</div>
+<img class="scene" src="raf.svg" alt="" width="600" height="300" fetchpriority="high">
+</div></section>
+<div class="shell browse">
+<div class="selectors">
+<div id="topics" role="group" aria-label="Konular"></div>
+<div class="helpers"><button id="game"><i data-i="cards"></i><span>Kendini sına</span></button><button id="refresh" title="Güncelle" aria-label="Kaynakları yenile"><i data-i="refresh"></i></button></div>
+</div>
+<div class="line"><div><h2 id="heading">Tüm kaynaklar</h2><span id="count" aria-live="polite"></span></div>
+<button id="help"><i data-i="help"></i>Nasıl kullanılır?</button></div>
+<div id="network" role="status" hidden></div>
+<button id="personal" hidden><i data-i="book"></i><span></span><b>Seç ve paylaş →</b></button>
+<div class="grid" id="liste"></div>
+<button id="more" hidden>Daha fazla göster</button>
+<noscript>Ortak kaynakları görmek için tarayıcınızda JavaScript’i etkinleştirin.</noscript>
+</div>
+</main>
+<footer><div class="shell"><span>Nûru’l-uyûn · Genç Ensar Konya</span><a href="../hendek/#kaynaklar">Kişisel kaynaklarım</a><a href="../bir-satir/">Kanıt Avı</a><a href="../bes-uygulama/">Beş uygulama</a></div></footer>
+<dialog id="panel" aria-labelledby="dialogTitle"><div class="top"><h2 tabindex="-1" id="dialogTitle"></h2><button data-close aria-label="Kapat"><i data-i="x"></i></button></div><div id="panelBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
