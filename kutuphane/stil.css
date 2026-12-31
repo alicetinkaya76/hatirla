@@ -119,3 +119,11 @@ footer a{font-size:.875rem}
 @media(max-width:700px){#personal{font-size:.875rem;padding:10px 13px;gap:6px}#personal svg{display:none}.scene{width:53%;right:-5%}}
 @media(max-width:365px){#topics button{padding-inline:11px;font-size:.85rem}.scene{width:50%;right:-4%}}
 @media(min-width:701px) and (max-width:1050px){#topics{flex-wrap:wrap}.helpers{flex:none}.selectors{flex-wrap:nowrap}}
+#unpublished{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;color:#76430b;background:#fae4b8;border-radius:20px;font-size:.75rem;line-height:1;font-weight:720}
+.tag .status{font-size:.78rem;padding:5px 8px;font-weight:650;gap:4px}
+.tag .verified{color:#095750;background:#e8f4ef}.verified svg{width:14px;height:14px;stroke-width:2.6}
+.tag .pending{color:#774709;background:#fdf0cd}.tag .hidden{color:#7e3824;background:#fae7df}
+#panelBody #submissionNotice:first-child{margin-top:0}
+#game:disabled{cursor:default;opacity:.55}
+@media(max-width:455px){nav:has(#unpublished:not([hidden])) svg{display:none}}
+@media(max-width:365px){nav:has(#unpublished:not([hidden])) button{font-size:.78rem;gap:3px}#unpublished{min-width:18px;padding:0 4px;height:18px;font-size:.7rem}}

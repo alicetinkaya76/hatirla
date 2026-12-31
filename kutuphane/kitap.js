@@ -96,7 +96,7 @@ function device(create){
  if(!put(key+'.device',token))throw Error('Paylaşımı daha sonra yönetebilmek için bu tarayıcıda site verilerini saklamaya izin ver.');
  return token
 }
-let cards=examples,view='all',topic='',limit=12,loaded=false,fetching=0,busy=false,lastKey='',toastHandle;
+let mode=null,cards=examples,view='all',topic='',limit=12,loaded=false,fetching=0,busy=false,lastKey='',toastHandle;
 const setFromStorage=name=>{try{return new Set(JSON.parse(get(key+name)||'[]').filter(s=>typeof s==='string'))}catch{return new Set()}};
 let saved=setFromStorage('.saved'),blocked=setFromStorage('.hidden');
 function toast(m){
@@ -121,13 +121,15 @@ async function refresh(manual=false){
  const id=++fetching;
  if(manual)$('refresh').classList.add('turn');
  try{
-  const rows=[];let before;
+  const rows=[];let before,nextMode;
   do{
-   const r=await request('list',{before});
+   const r=await request('list',{before,includeOwn:true});
    if(id!==fetching)return;
+   nextMode=r.mode||'open';
    rows.push(...r.rows);before=r.more
   }while(before);
-  cards=[...rows,...examples];loaded=true;
+  cards=[...rows,...examples];loaded=true;mode=nextMode;
+  if(dialog.open)updateSubmissionNotice();
   $('network').hidden=true;
   render();
   if(manual)toast('Kütüphane güncellendi.');
@@ -139,10 +141,18 @@ async function refresh(manual=false){
  }finally{if(id===fetching)$('refresh').classList.remove('turn')}
 }
 const wordsToSkip=new Set(['ve','mi','mu','ne','icin','bir','ile','hangi','kim','nasil','de','da','bu','neden','kac','nedir','nerede','miydi','neden','kimdir']);
+function published(r){
+ return r.sample||r.status==='published'||r.status===undefined
+}
+function visible(r){
+ if(blocked.has(r.id))return false;
+ if(view==='mine')return Boolean(r.mine);
+ return published(r)&&(view==='all'||saved.has(r.id))
+}
 function filtered(){
  const raw=flat($('query').value);
  let words=raw.split(' ').filter(w=>w.length>1&&!wordsToSkip.has(w));if(!words.length&&raw)words=[raw];
- const rows=cards.filter(r=>!blocked.has(r.id)&&(!topic||r.topic===topic)&&(view==='all'||(view==='saved'?saved.has(r.id):r.mine)));
+ const rows=cards.filter(r=>visible(r)&&(!topic||r.topic===topic));
  if(!words.length)return rows;
  return rows.map(r=>{
   const head=flat(r.question+' '+r.topic+' '+r.place),rest=flat(r.summary+' '+r.name+' '+r.kind);
@@ -155,23 +165,35 @@ function filtered(){
   return {r,n,score}
  }).filter(x=>x.n>=Math.ceil(words.length*.6)).sort((a,b)=>b.score-a.score).map(x=>x.r)
 }
+function statusBadge(r){
+ if(r.status==='pending')return '<span class="status pending">Onay bekliyor</span>';
+ if(r.status==='hidden')return '<span class="status hidden">Gizlendi</span>';
+ if(r.verified===1||r.verified===true)return '<span class="status verified">'+icon('check')+'Yönetici onaylı</span>';
+ return ''
+}
 function badges(r){
- return '<div class="tag"><span data-tone="'+esc(r.topic)+'">'+esc(r.topic)+'</span><small>'+esc(r.kind)+'</small></div>'
+ return '<div class="tag"><span data-tone="'+esc(r.topic)+'">'+esc(r.topic)+'</span><small>'+esc(r.kind)+'</small>'+statusBadge(r)+'</div>'
 }
 function card(r){
  const name=r.name;
  const mark=saved.has(r.id);
- return '<article class="card" data-id="'+esc(r.id)+'"><div class="cardtop">'+badges(r)+'<button class="mark" aria-label="'+(mark?'Kaydedilenlerden çıkar':'Kaydet')+'" aria-pressed="'+mark+'">'+icon('bookmark')+'</button></div>'+
+ const marker=published(r)?'<button class="mark" aria-label="'+(mark?'Kaydedilenlerden çıkar':'Kaydet')+'" aria-pressed="'+mark+'">'+icon('bookmark')+'</button>':'';
+ return '<article class="card" data-id="'+esc(r.id)+'"><div class="cardtop">'+badges(r)+marker+'</div>'+
  '<h3><button>'+esc(r.question)+'</button></h3><p dir="auto">'+esc(r.summary)+'</p>'+
  '<div class="author">'+icon(r.sample?'book':'team')+'<div><strong>'+esc(name)+' · '+esc(r.place)+'</strong><small>'+(r.sample?'Atölye örneği':(r.mine?'Senin paylaşımın':'Katılımcı paylaşımı')+' · '+new Date(r.created).toLocaleDateString('tr-TR',{day:'numeric',month:'short'}))+'</small></div></div></article>'
 }
 let previousMarkup='';
 function render(){
- const base=cards.filter(r=>!blocked.has(r.id)),cols=['',...topics.filter(t=>t===topic||base.some(r=>r.topic===t))];
+ const privateCount=cards.filter(r=>r.mine&&!published(r)).length;
+ $('unpublished').hidden=!privateCount;
+ $('unpublished').textContent=String(privateCount);
+ $('unpublished').setAttribute('aria-label',privateCount+' bekleyen veya gizli paylaşım');
+ const base=cards.filter(visible),cols=['',...topics.filter(t=>t===topic||base.some(r=>r.topic===t))];
  const group=cols.map(t=>'<button data-topic="'+t+'" aria-pressed="'+(t===topic)+'">'+(t||'Tümü')+'</button>').join('');
  if($('topics').dataset.code!==group){$('topics').innerHTML=group;$('topics').dataset.code=group}
  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
  const arr=filtered(),query=$('query').value.trim();
+ $('game').disabled=!arr.some(published);
  const pending=readLocal().filter(x=>!cards.some(y=>y.mine&&x.question===y.question&&x.name===y.name&&x.place===y.place));
  $('personal').hidden=!pending.length||view!=='all'||!!topic||!!query;
  $('personal').querySelector('span').textContent='Bu tarayıcıda '+pending.length+' kişisel kaynağın var.';
@@ -183,6 +205,7 @@ function render(){
 }
 function reset(next='all'){view=next;topic='';$('query').value='';limit=12;render()}
 function saveCard(r){
+ if(!published(r))return;
  const set=new Set(saved);if(set.has(r.id))set.delete(r.id);else set.add(r.id);
  if(!put(key+'.saved',JSON.stringify([...set]))){toast('Bu tarayıcıda kaydedilemedi.');return}
  saved=set;render();if(dialog.open)detail(r);toast(saved.has(r.id)?'Kaydettiklerine eklendi.':'Kaydettiklerinden çıkarıldı.')
@@ -206,12 +229,17 @@ function bodyOf(r){
 }
 function detail(r){
  const own=r.mine;
+ const info=r.status==='pending'?'Kaydın yönetici onayını bekliyor. Onaylanınca herkes görebilecek.':
+  r.status==='hidden'?'Bu kayıt ortak listeden kaldırıldı. Yalnızca sen ve yönetici görebilirsiniz.':
+  r.sample?'Okuma alıştırması için hazırlanan bir özettir.':'Katılımcı özeti. Bilgileri kullanmadan önce eserle karşılaştır.';
  modal(r.sample?'Atölye örneği':own?'Paylaşımım':'Katılımcı paylaşımı',bodyOf(r)+
- '<p class="minor">'+(r.sample?'Okuma alıştırması için hazırlanan bir özettir.':'Katılımcı özeti. Bilgileri kullanmadan önce eserle karşılaştır.')+'</p>'+
- '<div class="buttons">'+button('saveCard',icon(saved.has(r.id)?'check':'bookmark')+(saved.has(r.id)?'Kaydedildi':'Kaydet'),'primary')+button('copy',icon('link')+'Bağlantıyı kopyala')+'</div>'+
+ '<p class="minor">'+info+'</p>'+
+ (published(r)?'<div class="buttons">'+button('saveCard',icon(saved.has(r.id)?'check':'bookmark')+(saved.has(r.id)?'Kaydedildi':'Kaydet'),'primary')+button('copy',icon('link')+'Bağlantıyı kopyala')+'</div>':'')+
  (own?'<div class="row">'+button('edit','Düzenle','small')+button('remove','Paylaşımı kaldır','small danger')+'</div>':r.sample?'':button('flag','Sorun bildir','small danger')));
- $('saveCard').onclick=()=>saveCard(r);
- $('copy').onclick=()=>copyLink(r);
+ if(published(r)){
+  $('saveCard').onclick=()=>saveCard(r);
+  $('copy').onclick=()=>copyLink(r)
+ }
  if(own){
   $('edit').onclick=()=>form({...r},r.id);
   $('remove').onclick=()=>confirmAction(r,true)
@@ -261,16 +289,38 @@ function start(){
 function fromPersonal(original){
  const r=classify(original);
  const match=cards.find(c=>c.mine&&c.name===r.name&&c.question===r.question&&c.place===r.place);
- if(match){detail(match);return}
+ if(match){if(!published(match))reset('mine');detail(match);return}
  if(r.url&&!cleanUrl(r.url)){form(r);$('error').textContent='Önce kaynak bağlantısını kontrol et veya boş bırak.';return}
  preview(r)
 }
 function select(id,label,opts,value){
  return '<label class="select">'+label+'<select id="'+id+'">'+opts.map(t=>'<option'+(value===t?' selected':'')+'>'+t+'</option>').join('')+'</select>'+icon('down')+'</label>'
 }
+function updateSubmissionNotice(){
+ const notice=$('submissionNotice');
+ if(!notice||busy)return;
+ const editing=notice.dataset.editing,previous=editing&&cards.find(r=>r.id===editing);
+ const previewing=Boolean($('publish'));
+ const hidden=previous?.status==='hidden',awaiting=previous?.status==='pending'||mode==='review';
+ const info=[];
+ if(hidden)info.push('Düzenlesen de kaydın gizli kalır.');
+ else if(awaiting)info.push(editing?'Kaydın yönetici onayına sunulur. Onaylanana kadar ortak listede görünmez.':'Kaydın önce yöneticiye gider. Onaylanınca herkes görebilir.');
+ else if(!mode)info.push('Yönetici onayı gerekebilir.');
+ if(previous?.verified)info.push('Düzenlediğinde yönetici onayı rozeti kaldırılır.');
+ if(previewing){
+  if(!hidden&&!awaiting)info.push('Yayımlandığında bu kaydı bağlantıyı açan herkes görebilir.');
+  info.push('Paylaşımını bu tarayıcıdan yönetebilirsin. Site verilerini silme.');
+  $('publish').textContent=hidden?'Güncelle':awaiting?'Onaya gönder':editing?'Güncelle':'Kütüphanede paylaş';
+ }
+ notice.hidden=!info.length;
+ notice.textContent=info.join(' ')
+}
+function submissionNotice(editing){
+ return '<p class="notice" id="submissionNotice" role="status" data-editing="'+esc(editing||'')+'"></p>'
+}
 function form(r={},editing=''){
  const topicValue=r.topic||(topic||'Diğer');
- modal(editing?'Kaynağı düzenle':'Kaynak paylaş',
+ modal(editing?'Kaynağı düzenle':'Kaynak paylaş',submissionNotice(editing)+
  (!editing&&!readLocal().length?'<details class="where"><summary>Önceki kayıtlarımı nasıl bulurum?</summary><p class="minor">Bu bağlantıyı kaynağı eklediğin telefonda, aynı tarayıcıyla aç. “Kaynak paylaş”a dokunduğunda kayıtların listelenir. Yedeğin varsa <a href="../hendek/#kaynaklar">Kişisel kaynaklarım</a> bölümünden yükleyebilirsin.</p></details>':'')+
  '<form id="editor"><label>Soru<input id="question" required minlength="4" maxlength="220" placeholder="Örn. Uhud’da okçular nerede görev aldı?"></label>'+
  '<label>Kısa özet<textarea id="summary" required rows="3" minlength="8" maxlength="500" placeholder="Kaynakta ne buldun? Kendi cümlelerinle yaz."></textarea></label>'+
@@ -280,6 +330,7 @@ function form(r={},editing=''){
  '<label>Kaynak bağlantısı <span>· isteğe bağlı</span><input type="url" maxlength="700" id="url" placeholder="https://"></label>'+
  '<p class="minor">Ad, e-posta veya telefon bilgisi yazma. Paylaşmadan önce bir önizleme göreceksin.</p>'+
  '<div class="buttons">'+button('return','Geri')+'<button type="submit" class="primary" id="preview">Önizle</button></div></form>');
+ updateSubmissionNotice();
  const fields=['name','place','summary','question','url'];
  for(const k of fields)$(k).value=r[k]||'';
  $('return').onclick=()=>editing?detail(cards.find(c=>c.id===editing)||r):readLocal().length?start():closePanel();
@@ -301,15 +352,20 @@ function form(r={},editing=''){
 }
 function preview(r,editing){
  modal('Paylaşım önizlemesi',bodyOf(r)+
- '<p class="notice">Bağlantıyı açan herkes bu kaydı görebilir. Bu tarayıcıdaki site verilerini koruduğun sürece paylaşımını düzenleyip kaldırabilirsin.</p>'+
+ submissionNotice(editing)+
  '<div class="buttons">'+button('change','Düzenle')+button('publish',editing?'Güncelle':'Kütüphanede paylaş','primary')+'</div>');
+ updateSubmissionNotice();
  $('change').onclick=()=>form(r,editing);
  $('publish').onclick=()=>runMutation('publish',async()=>{
   const {topic,kind,name,place,question,summary,url}=r;
-  const a=await request(editing?'edit':'publish',{topic,kind,name,place,question,summary,url,id:editing,consent:true});
-  const row={...r,mine:1,id:a.id,created:cards.find(c=>c.id===a.id)?.created||Date.now()};
-  fetching++;cards=[row,...cards.filter(c=>c.id!==a.id)];dialog.close();reset();
-  window.scrollTo(0,0);toast(editing?'Paylaşımın güncellendi.':'Paylaşıldı. Artık herkes bu kaydı görebilir.');refresh()
+  const a=await request(editing?'edit':'publish',{topic,kind,name,place,question,summary,url,id:editing,consent:true,expectedMode:mode});
+  mode=a.mode||mode;
+  const row={...r,mine:1,id:a.id,status:a.status||'published',verified:0,created:cards.find(c=>c.id===a.id)?.created||Date.now()};
+  fetching++;cards=[row,...cards.filter(c=>c.id!==a.id)];dialog.close();reset(published(row)?'all':'mine');
+  window.scrollTo(0,0);
+  toast(row.status==='pending'?'Kaydın yöneticiye gönderildi. Durumunu Paylaştıklarım’da görebilirsin.':
+   row.status==='hidden'?'Güncellendi. Kaydın gizli kalacak.':editing?'Paylaşımın güncellendi.':'Paylaşıldı. Artık herkes bu kaydı görebilir.');
+  refresh()
  })
 }
 function openLink(){
@@ -317,10 +373,10 @@ function openLink(){
  const id=location.hash.slice(8),r=cards.find(x=>x.id===id);
  if(!r&&!loaded)return;
  lastKey=location.hash;
- if(r&&!blocked.has(r.id))detail(r);else toast('Bu kayıt artık kütüphanede görünmüyor.')
+ if(r&&published(r)&&!blocked.has(r.id))detail(r);else toast('Bu kayıt artık kütüphanede görünmüyor.')
 }
 function quiz(){
- const deck=filtered().slice();
+ const deck=filtered().filter(published);
  if(!deck.length){toast('Önce çalışmak istediğin kaynakları seç.');return}
  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
  const batch=deck.slice(0,5);let index=0;const again=[];
@@ -340,7 +396,7 @@ function quiz(){
 }
 $('game').onclick=quiz;
 $('help').onclick=()=>{
- modal('Nasıl kullanılır?', '<div class="steps"><p><b>Kaynak keşfet</b>Bir konu seç veya sorunu arama kutusuna yaz. Karta dokunup özeti oku ve bağlantı varsa asıl kaynağa git.</p><p><b>Kendi çalışmanı paylaş</b>“Kaynak paylaş”a dokun. Bu tarayıcıda Hendek çalışmasına eklediğin bir kayıt varsa seçebilirsin. Önizlemeyi kontrol edip paylaş. Paylaşmadığın kayıtlar cihazında kalır.</p><p><b>Arkadaşının çalışmasını gör</b>Paylaşımlar kendiliğinden güncellenir. Hemen görmek için yenile simgesine dokun. Yer imiyle kaydettiğin kartlar bu tarayıcıda görünür.</p><p><b>Sonra tekrar et</b>“Kendini sına” açık listedeki kaynakları sorulara dönüştürür. Paylaşımlarını aynı tarayıcıdan düzenleyebilir veya kaldırabilirsin.</p></div>'+button('ok','Anladım','primary full'));
+ modal('Nasıl kullanılır?', '<div class="steps"><p><b>Kaynak keşfet</b>Bir konu seç veya sorunu arama kutusuna yaz. Karta dokunup özeti oku ve bağlantı varsa asıl kaynağa git.</p><p><b>Kendi çalışmanı paylaş</b>“Kaynak paylaş”a dokun. Bu tarayıcıda Hendek çalışmasına eklediğin bir kayıt varsa seçebilirsin. Önizlemeyi kontrol edip paylaş. Paylaşmadığın kayıtlar cihazında kalır.</p><p><b>Paylaşımını takip et</b>Serbest paylaşımda kaydın hemen yayımlanır. Onaylı paylaşımda yönetici önce kaydını inceler. Onay bekleyen ve gizlenen kayıtlarını yalnızca “Paylaştıklarım” bölümünde görebilirsin. Yanındaki sayı bu kayıtların toplamıdır.</p><p><b>Arkadaşının çalışmasını gör</b>Paylaşımlar kendiliğinden güncellenir. Hemen görmek için yenile simgesine dokun. Yer imiyle kaydettiğin kartlar bu tarayıcıda görünür.</p><p><b>Sonra tekrar et</b>“Kendini sına” listedeki yayımlanmış kaynakları sorulara dönüştürür. Paylaşımlarını aynı tarayıcıdan düzenleyebilir veya kaldırabilirsin.</p></div>'+button('ok','Anladım','primary full'));
  $('ok').onclick=closePanel;
 };
 $('topics').onclick=e=>{const b=e.target.closest('[data-topic]');if(!b)return;topic=b.dataset.topic;limit=12;render();const selected=document.querySelector('#topics [aria-pressed=true]');selected.focus({preventScroll:true});selected.scrollIntoView({block:'nearest',inline:'nearest'})};
@@ -360,7 +416,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)ref
 window.addEventListener('storage',e=>{if(e.key===localKey)render();if(e.key===key+'.saved'){saved=setFromStorage('.saved');render()}});
 window.addEventListener('hashchange',openLink);
 render();refresh();
-setInterval(()=>{if(!document.hidden&&!busy&&!dialog.open)refresh()},20000);
+setInterval(()=>{if(!document.hidden&&!busy&&(!dialog.open||$('submissionNotice')))refresh()},20000);
 if(location.hash==='#ekle'){
  history.replaceState(null,'',location.pathname);
  let chosen=null;
