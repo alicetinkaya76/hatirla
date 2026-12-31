@@ -227,3 +227,15 @@ progress::-webkit-progress-value{background:var(--teal)}progress::-webkit-progre
 @media(max-width:440px){.vista p{max-width:71%;text-shadow:0 1px 4px #072238}.homerow .tabs{gap:5px}.homerow .tabs button{padding-inline:10px;flex:1}.vista:before{background:linear-gradient(90deg,#051b32f0 0%,#071d33b0 44%,#0b223609 89%),linear-gradient(0deg,#07193485,transparent 52%)}}
 @media(max-width:375px){.homerow .tabs button{padding-inline:8px;font-size:.8rem}.homerow .tabs{flex-wrap:wrap}.homerow .headingN{gap:5px}.headingN .link-n{font-size:.77rem}.headingN .link-n svg{width:15px}}
 @media(max-width:340px){.homerow .tabs button{padding-inline:5px;font-size:.78rem}.homerow .tabs{gap:4px}.vista .toolbar{gap:7px}}
+
+/* Keep inline citations accessible outside the clamped library previews. */
+.refLinkN{color:var(--teal);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.refLinkN:hover{color:var(--amber)}
+.refDomainN{font-size:.85em;font-weight:500}
+.refListN{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px;pointer-events:none}
+.refListN .refLinkN{position:relative;z-index:1;pointer-events:auto;max-width:100%;min-width:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;border:1px solid #bfd9ce;border-radius:10px;background:#edf6f1;font-size:.88rem;line-height:1.35;padding:6px 10px;text-decoration:none}
+.refListN .refLinkN bdi{min-width:0;overflow-wrap:anywhere}
+.refListN .refLinkN:hover{background:#deeee8;color:#0a5148}
+.refListN>span{font-size:.85rem;align-self:center;color:var(--muted)}
+
+.addRefN{padding:8px 12px;border-radius:12px;background:#ecf3ef}.addRefN summary{padding:6px 0;color:var(--teal);font-weight:650;cursor:pointer}.addRefN[open] label{display:block;margin-top:9px}.addRefN button{margin-top:10px}

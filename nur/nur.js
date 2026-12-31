@@ -1,9 +1,10 @@
+import {linkedSummary,cardSummary} from './linkler.js';
 import {examples} from './kaynak.js';
 import {mountQuests,quests} from './gorev.js';
 import {mountGraph} from './ag.js';
 import {mountReader} from './oku.js';
 import {mountBook} from './kitap.js';
-import {mountAssistant} from './asistan.js';
+import {mountAssistant} from './asistan.js?v=cevap2';
 const art={
  book:'M12 6Q7 3 2 4v15q6-1 10 2 4-3 10-2V4q-5-1-10 2v15',
  library:'M3 4h4v16H3zM7 5h4v15H7zM13 5l4-1 4 15-4 1zM3 8h8M3 16h8',
@@ -96,7 +97,7 @@ function complete(id){
  if(workshop)pulse(true).catch(()=>{});
  return fresh?(id==='hata'?40:10):0
 }
-function bindings(){return {topic:param,target:param,go,find,icon,toast,getRows:sync,rows:rows.filter(r=>!hidden().has(r.id)),samples:examples,visit,complete,done:[...done],prompt:ask}}
+function bindings(){return {topic:param,target:param,go,find,icon,toast,getRows:sync,rows:rows.filter(r=>!hidden().has(r.id)),samples:examples,visit,complete,done:[...done],prompt:ask,shareDraft:d=>add('',d),linkedSummary}}
 function ask(t){
  modal('Yapay zekâ ile dene',`<p>İstemi kopyala ve kullandığın yapay zekâya yapıştır. Hazır bir cevap beklemeden önce kendi tahminini yaz.</p>
  <textarea id="promptText" rows="7" aria-label="Yapay zekâya gönderilecek istem">${esc(t)}</textarea>
@@ -212,7 +213,7 @@ function listSources(){
  $('listN').innerHTML=`<div class="stackline resultN"><b>${data.length} kaynak</b><div class="toolbar">${online?'':'<span class="smallnote">Güncel liste alınamadı.</span>'}${btn('sync','Yenile','history','link-n')}</div></div>`+
  (scope==='mine'?'<p class="smallnote">Burada yalnızca yayındaki kaynakların var. <a class="link-n" href="../kutuphane/#benim">Bekleyenleri gör ve paylaşımlarını yönet →</a></p>':'')+
  (data.length?`<div class="sourceGrid">${data.slice(0,max).map(r=>`<article class="sourceN"><div class="stackline"><span class="pill">${esc(r.topic)} · ${esc(r.kind)}</span><button class="saveN" data-action="save" aria-label="${keep.has(r.id)?'Kaydı çıkar':'Kaydet'}" aria-pressed="${keep.has(r.id)}" data-val="${esc(r.id)}">${icon('bookmark')}</button></div>
- <h3>${btn('detail',esc(r.question),'','sourceTitle',r.id)}</h3><p dir="auto">${esc(r.summary)}</p>
+ <h3>${btn('detail',esc(r.question),'','sourceTitle',r.id)}</h3>${cardSummary(r.summary)}
  <small>${esc(r.name)} · ${esc(r.place)}<br><b>${label(r)}</b></small></article>`).join('')}</div>${data.length>max?btn('more','Daha fazla göster','plus','tool fill'):''}`:
  `<div class="panelN emptyN"><h3>Bu listede henüz kaynak yok.</h3>${btn('all','Tüm kaynakları gör','layers','link-n')}</div>`);
 }
@@ -230,7 +231,7 @@ function detail(id){
  const r=getCard(id);if(!r){toast('Bu kayıt şu anda görünmüyor.');return}
  const others=allRows().filter(x=>x.id===r.related||x.related===r.id);
  visit('kaynak-'+id);
- modal(label(r),`<span class="pill">${esc(r.topic)} · ${esc(r.kind)}</span><h3 dir="auto">${esc(r.question)}</h3><p dir="auto">${esc(r.summary)}</p>${citation(r)}
+ modal(label(r),`<span class="pill">${esc(r.topic)} · ${esc(r.kind)}</span><h3 dir="auto">${esc(r.question)}</h3><p dir="auto">${linkedSummary(r.summary)}</p>${citation(r)}
  <p class="smallnote">${r.sample?'Okuma için hazırlanmış bir özettir.':'Bilgiyi asıl eseri açarak kontrol et.'}</p>
  ${others.map(x=>btn('detail','Bağlı katkı · '+esc(x.question),'link','link-n',x.id)).join('')}
  <div class="toolbar">${btn('save',saved().has(id)?'Kaydedildi':'Kaydet','bookmark','tool',id)}
@@ -248,7 +249,7 @@ function pair(id){
  <p class="smallnote" id="pairInfo"></p>${btn('tie','Defterime kaydet','link','cta fill')}</div>`);
  const compare=()=>{
  const x=getCard($('firstN').value),y=getCard($('secondN').value);if(!x||!y){toast('Kaynak listesi değişti. Yeniden seç.');return}
- for(const [block,r] of [['aa',x],['bb',y]])$(block).innerHTML=`<div class="excerpt"><p>${esc(r.summary)}</p>${linkTo(r)}</div>`;
+ for(const [block,r] of [['aa',x],['bb',y]])$(block).innerHTML=`<div class="excerpt"><p>${linkedSummary(r.summary)}</p>${linkTo(r)}</div>`;
  const existing=pairs.find(p=>[p.a,p.b].includes(x.id)&&[p.a,p.b].includes(y.id));
  $('insight').value=x===y?'':existing?.note||'';
  $('tieN').disabled=x===y;
@@ -271,13 +272,29 @@ function add(parent='',state=null){
  modal(ref?'Kaynağa katkı sun':'Kaynak paylaş',`${ref?`<p class="smallnote">${esc(ref.question)}<br>Bu soruyu başka bir kaynakla genişlet.</p>`:''}
  <form class="formN" id="formN">
  <label>Araştırma sorusu<input name="question" required maxlength="220" minlength="4" placeholder="Hangi sorunun izini sürdün?"></label>
- <label>Kısa özet<textarea name="summary" maxlength="500" minlength="8" rows="3" required placeholder="Bulgunu kendi cümlelerinle yaz."></textarea></label>
+ <label>Kısa özet<textarea name="summary" aria-describedby="summaryHelpN" maxlength="500" minlength="8" rows="3" required placeholder="Bulgunu kendi cümlelerinle yaz."></textarea></label>
+ <p class="smallnote" id="summaryHelpN">Özete bir HTTPS adresi yapıştırabilir veya aşağıdan birden fazla kitabı adıyla bağlayabilirsin.</p>
+ <details class="addRefN"><summary>Özete kitap bağlantısı ekle</summary>
+ <label>Kitap adı ve sayfa<input id="bookLabelN" maxlength="100" placeholder="Örn. el-Muhtasar, 1/128"></label>
+ <label>Sayfanın adresi<input id="bookHrefN" inputmode="url" autocapitalize="off" maxlength="460" placeholder="https://shamela.ws/book/…"></label>
+ <button type="button" class="tool" id="addRefN">Özete yerleştir</button><p role="status" class="smallnote" id="refStatusN"></p></details>
  <div><label>Konu<select name="topic">${types(topics,val.topic)}</select></label><label>Alan<select name="kind">${types(kinds,val.kind)}</select></label></div>
  <label>Eser veya kurum<input name="name" required maxlength="120" placeholder="Örn. TDV İslâm Ansiklopedisi"></label>
  <label>Sayfa, âyet veya madde<input name="place" required maxlength="100" placeholder="Örn. Uhud Gazvesi"></label>
  <label>Bağlantı · isteğe bağlı<input type="url" name="url" maxlength="700" placeholder="https://"></label>
  <p class="smallnote">Kişisel bilgi ekleme. Önizlemeyi onaylamadan paylaşılmaz.</p><button class="cta fill" type="submit">Önizle ${arrow}</button></form>`);
  const form=$('formN');if(state)for(const [k,v] of Object.entries(state)){const f=form.elements.namedItem(k);if(f)f.value=v}
+ $('addRefN').onclick=()=>{
+  const label=$('bookLabelN').value.trim(),href=$('bookHrefN').value.trim(),summary=form.elements.summary,msg=$('refStatusN');
+  let url;try{url=new URL(href)}catch{}
+  if(!label||/[\[\]]/.test(label)||!url||url.protocol!=='https:'||url.username||url.password||!/^https:\/\//i.test(href)){
+   msg.textContent='Kitap adını ve https:// ile başlayan bir adresi gir.';return
+  }
+  const citation='['+label+']('+url.href.replaceAll('(','%28').replaceAll(')','%29').replaceAll("'",'%27')+')';
+  const result=[summary.value.trim(),citation].filter(Boolean).join(' ');
+  if(result.length>summary.maxLength){msg.textContent='Özet bağlantıyla birlikte 500 karakteri geçiyor. Metni kısalt veya ayrı bir kaynak ekle.';return}
+  summary.value=result;$('bookLabelN').value=$('bookHrefN').value='';msg.textContent='Eklendi. Başka bir eser ekleyebilir veya Önizle ile deneyebilirsin.';
+ };
  let auto=!ref&&!filter&&!state;
  form.elements.topic.onchange=()=>auto=false;
  form.elements.question.oninput=e=>{if(auto)form.elements.topic.value=topics.find(t=>normalize(e.target.value).includes(normalize(t)))||'Diğer'};
@@ -285,7 +302,7 @@ function add(parent='',state=null){
   e.preventDefault();const data=Object.fromEntries(new FormData(form));
   if(data.url&&!linkTo(data)){toast('Geçerli bir https adresi kullan.');return}
   const policy=mode;
-  modal('Paylaşım önizlemesi',`<span class="pill">${esc(data.topic+' · '+data.kind)}</span><h3>${esc(data.question)}</h3><p>${esc(data.summary)}</p>${citation(data)}
+  modal('Paylaşım önizlemesi',`<span class="pill">${esc(data.topic+' · '+data.kind)}</span><h3>${esc(data.question)}</h3><p>${linkedSummary(data.summary)}</p>${citation(data)}
   <p class="smallnote">${policy==='review'?'Yönetici onayladıktan sonra':'Paylaştığında'} bağlantıyı açan herkes bu kaydı görebilir. Düzenlemek veya silmek için aynı tarayıcıyı ve site verilerini koru.</p>
   <div class="toolbar"><button class="tool" id="revise">Düzenle</button><button class="cta" id="sendN">${policy==='review'?'Onaya gönder':'Kütüphanede paylaş'}</button></div><div role="alert" id="serverError"></div>`);
   $('revise').onclick=()=>add(parent,data);
@@ -374,7 +391,7 @@ function about(){return `<article class="panelN aboutN"><h1>Bu atölye hakkında
  <h3>Harita ve manzara</h3><p>Bağlantılar konulara göre kurulur. Manzara yapay zekâyla üretilmiş temsili bir çizimdir. Şemalar tarihî sınır veya kesin güzergâh göstermez.</p>
  <h3>Veriler ve katkılar</h3><p>Görev ilerlemen, defterin ve öğrettiğin sorular tarayıcında kalır. Katılmayı seçersen günlük görev sayacı anonim olarak çalışır. Onaylayıp gönderdiğin kaynak ortak veritabanına gider. Adını ve iletişim bilgilerini ekleme. Kendi kaydını aynı tarayıcıdan yönetebilirsin. Gizli sekme kapanınca veya site verisi silinince bu imkân kaybolabilir.</p>
  <a class="link-n" href="./rehber.html">Seminer rehberi ${arrow}</a></article>`}
-function assistant(){modal('Kaynak asistanı','<div id="localAI"></div>');mountAssistant($('localAI'),bindings())}
+function assistant(){modal('Kaynak asistanı','<div id="localAI"></div>');mountAssistant($('localAI'),{...bindings(),manualStart:page==='asistan'&&param==='ekle'})}
 function render(){
  dismiss();sheet.classList.remove('wideSheet');
  const [route,value]=location.hash.slice(1).split('/');
@@ -416,7 +433,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-action]');if(b&&Object.hasOwn(ops,b.dataset.action))ops[b.dataset.action](b.dataset.val);
  const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.hash!=='#main'){e.preventDefault();render()}
 });
-sheet.addEventListener('close',()=>{graph=null;sheet.classList.remove('wideSheet');if(page==='asistan'&&location.hash==='#asistan'){history.replaceState(null,'','#harita');page='harita'}});
+sheet.addEventListener('close',()=>{graph=null;sheet.classList.remove('wideSheet');if(page==='asistan'&&['#asistan','#asistan/ekle'].includes(location.hash)){history.replaceState(null,'','#harita');page='harita'}});
 window.addEventListener('hashchange',render);
 function beat(){
  if(document.hidden)return;
