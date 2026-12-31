@@ -369,6 +369,7 @@ function preview(r,editing){
  })
 }
 function openLink(){
+ if(location.hash==='#benim'){reset('mine');return}
  if(!location.hash.startsWith('#kaynak-'))return;
  const id=location.hash.slice(8),r=cards.find(x=>x.id===id);
  if(!r&&!loaded)return;
@@ -415,7 +416,8 @@ $('liste').onclick=e=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)refresh()});
 window.addEventListener('storage',e=>{if(e.key===localKey)render();if(e.key===key+'.saved'){saved=setFromStorage('.saved');render()}});
 window.addEventListener('hashchange',openLink);
-render();refresh();
+if(location.hash==='#benim')reset('mine');else render();
+refresh();
 setInterval(()=>{if(!document.hidden&&!busy&&(!dialog.open||$('submissionNotice')))refresh()},20000);
 if(location.hash==='#ekle'){
  history.replaceState(null,'',location.pathname);

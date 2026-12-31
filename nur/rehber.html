@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#112f46">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'sha256-oIA0Auha67vIE3vmVck1TVVyNK5oAn+iOLUgjQCDY/Y='; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>NÛR · Eğitmen rehberi</title>
+<link rel="icon" href="../bir-satir/muhur.svg">
+<link rel="stylesheet" href="rehber.css">
+</head>
+<body>
+<header class="wrap"><a href="./" class="brand"><img src="../bir-satir/muhur.svg" alt="" width="42" height="42"><span>NÛR<small>Genç Ensar Konya</small></span></a>
+<div class="skip"><a href="#hazirlik">Davet</a><button id="print" class="tool">Yazdır</button></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div><span class="meta">Eğitmen rehberi · Google Meet</span>
+<h1>Bir eser, <em>yüz keşif</em></h1>
+<p>Öğrenci bir iddiayı kaynağında kontrol etsin, dayanağını göstersin ve kendi cümlesiyle bir katkı hazırlasın.</p></div>
+<a class="qr" href="./katil.png" target="_blank" rel="noreferrer noopener"><img src="katil.png" alt="Öğrencilerin NÛR’a katılması için QR kodu büyüt" width="166" height="166"></a>
+</div></div>
+<div class="wrap layout">
+<aside id="hazirlik">
+<div class="invite">
+<h2>Öğrenci bağlantısı</h2>
+<a href="./" target="_blank" rel="noreferrer noopener" id="share">https://alicetinkaya76.github.io/hatirla/nur/</a>
+<button id="copy">Davet metnini kopyala</button>
+<p id="notice" role="status"></p><a class="back" href="#akis">Ders akışına dön ↑</a><textarea id="fallback" aria-label="Kopyalanacak davet" rows="6" readonly hidden></textarea>
+</div>
+<div class="prep">
+<h2>Ders öncesi</h2>
+<ul><li>Başvuru formunda “Yapay zekâya ne yaptıralım?” diye sorun. Bir öneri seçin ve kaynağını hazırlayın.</li>
+<li>Katılımcıların adını ve kişisel bilgilerini paylaşmayın. Kayıtları yayımlamadan önce metinle karşılaştırın.</li>
+<li>Yönetim panelini ayrı bir pencerede tutun. Meet’te yalnızca öğrenciye göstereceğiniz sekmeyi paylaşın.</li></ul>
+<div class="links"><a href="../yonetim/" target="_blank" rel="noreferrer noopener">Yönetici girişi ↗</a><a href="../kutuphane/" target="_blank" rel="noreferrer noopener">Ortak Kütüphane ↗</a></div>
+</div>
+<div class="prep"><h2>Yedek plan</h2>
+<p>QR kodu okutamayanlar için bağlantıyı Meet sohbetine gönderin. Harici yapay zekâ hesabı gerekmiyor. Kaynak asistanı cihazda çalışır.</p>
+<p>Bağlantı kesilirse önceden indirdiğiniz PDF’den bir örnek okuyun. Öğrenciler notlarını telefonlarına yazıp bağlantı gelince ekleyebilir.</p>
+</div>
+</aside>
+<section class="flow" id="akis">
+<div class="controls">
+<label>Süre <select id="duration"><option value="0">90 dk</option><option value="1" selected>105 dk</option><option value="2">120 dk</option></select></label>
+<output id="time" role="timer" aria-label="Geçen süre">00:00</output>
+<button id="run">Başlat</button><button class="tool" id="reset" disabled>Sıfırla</button>
+<div id="step" role="status">Bağlantılar yeni sekmede açılır. Süreyi ilk adımda başlatın.</div>
+<progress id="elapsed" value="0" max="6300" aria-label="Ders ilerlemesi"></progress></div>
+<h2 id="flowTitle">105 dakikalık akış</h2>
+<ol id="plan">
+<li data-d="8,8,8"><time>00–08</time><div><h3>Ortak ekranı açın</h3><p>QR kodu gösterin. İsteyenler ad yazmadan canlı etkinliğe katılsın. Katılımı tercih etmeyenler de görevleri çözebilir.</p>
+<div class="links"><a href="./#canli">Canlı ders</a><a href="./#katil">Katılım ekranı</a></div></div></li>
+<li data-d="10,12,13"><time>08–20</time><div><h3>Bir kelimenin peşine düşün</h3><p>Hendek adına dokunun. “Bu ad Ahzâb 33/9’da da geçiyor mu?” diye sorun. Herkes önce tahminini yazsın.</p><div class="links"><a href="./#oku/Hendek">Arapça satır</a></div></div></li>
+<li data-d="10,12,14"><time>20–32</time><div><h3>İki kaynağı yan yana okuyun</h3><p>Haritada Hendek’i seçin. Âyetin anlattığı rüzgârı ve tefsirin kurduğu tarihî bağlantıyı ayırın. İlk tahminleri yeniden değerlendirin.</p>
+<div class="links"><a href="./#harita">Bilgi haritası</a></div></div></li>
+<li data-d="13,15,18"><time>32–47</time><div><h3>Yapay zekânın hatasını bulun</h3><p>Alıştırmadaki dört iddiayı tek tek sınıflandırın. “Bu bilgi kaynakta yok” ile “Bu bilgi kaynakla çelişiyor” arasındaki farkı bir örnekle açıklatın.</p><div class="links"><a href="./#gorev/hata">Hatayı bul</a></div></div></li>
+<li data-d="12,15,18"><time>47–62</time><div><h3>Bir araştırma görevi seçin</h3><p>Herkes ilgi duyduğu alanda bir görev çözsün. Bir gönüllü hangi kanıtı kullandığını anlatsın. Son iki dakikada ekran molası verin.</p>
+<div class="links"><a href="./#gorev">Yedi görev</a></div></div></li>
+<li data-d="8,10,12"><time>62–72</time><div><h3>Öğrencinin fikrini deneyin</h3><p>Formdan seçtiğiniz öneriyi uygulayın. Örneğin aynı soruyu iki farklı biçimde yazın. Asistan hangi kaynağı öneriyor? Sonucu kaynaktan kontrol edin.</p><div class="links"><a href="./#asistan">Kaynak asistanı</a></div></div></li>
+<li data-d="18,20,22"><time>72–92</time><div><h3>Ortak kütüphaneye katkı verin</h3><p>Bir soru, kısa özet ve tam kaynak yeri hazırlatın. İsteyenler paylaşsın. Başka bir katkıyla karşılaştırıp bağ kurun. Ekran paylaşımı dışında bekleyen kayıtları inceleyin ve dayanağını kontrol ettiklerinizi doğrulayın.</p>
+<div class="links"><a href="./#kitaplik">Kütüphanem</a><a href="./#canli">Canlı gelişmeler</a></div></div></li>
+<li data-d="11,13,15"><time>92–105</time><div><h3>Kitabı açın, keşfi anlatın</h3><p>Atölye örnekleriyle doğrulanmış katkıları gösterin. Kitabı PDF olarak indirin. Öğrenciler rozetlerini incelesin ve “Önce … sandım. … kaynağını açınca … fark ettim.” cümlelerini tamamlasın.</p>
+<div class="links"><a href="./#kitap">Ortak kitap</a><a href="./#profil">Rozetler</a></div></div></li>
+</ol>
+</section>
+</div></main>
+<footer class="wrap"><p><b>Yayın ayarı</b> · Serbest paylaşımda yeni kaynaklar hemen görünür. Onaylı paylaşımda önce siz incelersiniz. Kitaba girecek bir katkı için ayrıca doğrulama işaretini kullanın.</p></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), rows=Array.from(document.querySelectorAll('#plan li'));
+document.querySelectorAll('#plan a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+let running=false,base=0,start=0,total=0,range=[],current=-1;
+const pad=n=>String(n).padStart(2,'0');
+function plan(){
+ let minute=0;
+ range=rows.map(r=>{
+  const begins=minute;
+  minute+=Number(r.dataset.d.split(',')[Number($('duration').value)]);
+  r.querySelector('time').textContent=pad(begins)+'–'+pad(minute);
+  return minute*60
+ });
+ total=minute*60;
+ $('elapsed').max=total;$('flowTitle').textContent=minute+' dakikalık akış';
+ current=-1;tick()
+}
+function tick(){
+ const secs=Math.min(total,Math.floor((base+(running?Math.max(0,Date.now()-start):0))/1000));
+ $('elapsed').value=secs;
+ $('time').textContent=pad(Math.floor(secs/60))+':'+pad(secs%60);
+ const n=range.findIndex(end=>end>secs);
+ if(secs>=total){
+  running=false;base=total*1000;
+  $('run').disabled=true;$('run').textContent='Bitti'
+ }
+ const active=(running||base>0)&&n>=0?n:-1;
+ if(current!==active||active===-1){
+  current=active;
+  rows.forEach((r,i)=>{if(i===active)r.setAttribute('aria-current','step');else r.removeAttribute('aria-current')});
+  const label=active>=0?(active+1)+'. adım · '+rows[active].querySelector('h3').textContent:secs===total?'Süre tamamlandı.':'Bağlantılar yeni sekmede açılır. Süreyi ilk adımda başlatın.';
+  if($('step').textContent!==label)$('step').textContent=label
+ }
+}
+$('duration').onchange=plan;
+$('run').onclick=()=>{
+ if(running){base+=Math.max(0,Date.now()-start);running=false}
+ else{running=true;start=Date.now()}
+ $('duration').disabled=true;$('reset').disabled=false;
+ $('run').textContent=running?'Duraklat':'Sürdür';tick()
+};
+$('reset').onclick=()=>{
+ if(!confirm('Ders sayacı sıfırlansın mı?'))return;
+ base=0;running=false;$('duration').disabled=false;$('reset').disabled=true;$('run').disabled=false;$('run').textContent='Başlat';tick()
+};
+$('print').onclick=()=>window.print();
+$('copy').onclick=async()=>{
+ const text='Selamün aleyküm 🌿 NÛR · Bir eser, yüz keşif atölyemizde bir iddiayı kaynaklardan kontrol edip birlikte bir kitap hazırlayacağız. Telefonunuzdan bu bağlantıyı açabilirsiniz. Yapay zekâ hesabı gerekmiyor.\n\n'+$('share').href;
+ try{await navigator.clipboard.writeText(text);$('notice').textContent='Davet metni kopyalandı.'}
+ catch{$('fallback').value=text;$('fallback').hidden=false;$('fallback').select();$('notice').textContent='Metni seçip kopyalayın.'}
+};
+plan();setInterval(()=>{if(running)tick()},500);document.addEventListener('visibilitychange',tick);
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+.ax-wrap{line-height:1.52;color:var(--ink);overflow-wrap:anywhere}
+.ax-wrap p{color:var(--muted);font-size:.94rem;line-height:1.54;margin:0 0 13px}
+.ax-wrap button,.ax-wrap a{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--teal);font-size:.92rem;min-height:43px;font-weight:670;border-radius:10px;cursor:pointer}
+.ax-wrap svg{height:18px;width:18px}
+.ax-wrap label{display:block;font-size:.9rem;font-weight:660;margin:10px 0;min-width:0}
+.ax-wrap input,.ax-wrap select{appearance:auto;display:block;background:#fff;color:var(--ink);margin:5px 0 0;padding:11px;width:100%;min-width:0;max-width:100%;border:1px solid #bdcdca;border-radius:9px;font:400 1rem/1.4 var(--sans)}
+.ax-wrap button[type=submit]{background:var(--teal);color:white;width:100%;min-height:45px;font-size:1rem}
+.ax-chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
+.ax-chips button{background:#e9f3ee;border-radius:20px;font-weight:560;padding:7px 12px;min-height:36px;font-size:.86rem;text-align:left}
+.ax-wrap button:hover,.ax-wrap a:hover{text-decoration:underline;text-underline-offset:3px}
+.ax-wrap small{display:block;font-size:.83rem;font-weight:640;color:var(--teal)}
+.ax-card,.ax-preview:not(:empty){padding:18px 16px 14px;margin:12px 0 16px;border-radius:13px;background:#f3efe4}
+.ax-wrap h3{font:610 1.22rem/1.25 var(--ser);margin:9px 0 12px;letter-spacing:-.02em}
+.ax-card p,.ax-preview p{color:#364e60;margin-bottom:6px;font-size:1rem}
+.ax-card .ax-evidence{border-top:1px solid #dcd6c7;padding-top:10px;margin:5px 0 9px;font-size:.9rem}
+.ax-card .ax-ai{border:1px solid #aec4b8;width:100%;margin-top:7px;padding:8px 12px}
+.ax-wrap details{border-top:1px solid var(--line)}
+.ax-wrap summary{color:var(--teal);padding:13px 0;cursor:pointer;font-weight:665;font-size:.94rem}
+.ax-wrap .ax-message{margin:8px 0;font-size:.9rem;color:var(--teal)}
+.ax-list>div{display:flex;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;font-size:.9rem}
+.ax-list button{flex:none;color:#8a462a}
+.ax-list small{font-size:.8rem;display:block;font-weight:500;margin-top:3px;color:var(--muted)}
