@@ -1,3 +1,4 @@
+import {illustration,credits} from './dergi.js?v=1';
 import {workshopPage} from './atolye.js?v=uyun1';
 import {mountSina} from './sina.js?v=uyun1';
 import {linkedSummary,cardSummary} from './linkler.js';
@@ -39,8 +40,8 @@ function secret(k){let s=readStr(k);if(!/^[a-f0-9]{64}$/.test(s)){
  try{localStorage.setItem(k,s)}catch{throw Error('Bu özellik için tarayıcıda site verilerine izin ver.')}
 }return s}
 const btn=(at,txt,ic='',cl='tool',val='')=>`<button type="button" data-action="${at}" data-val="${esc(val)}" class="${cl}">${ic?icon(ic):''}${txt}</button>`;
-const arrow=icon('arrow'),nav=[['oku','Oku','book'],['harita','Keşfet','compass'],['gorev','Görevlerim','target'],['kitaplik','Kütüphanem','library']];
-$('nav').innerHTML=nav.map(([id,label,ic])=>`<a href="#${id}" id="n-${id}">${icon(ic)}${label}</a>`).join('');
+const arrow=icon('arrow'),nav=[['harita','Keşfet','compass'],['oku','Oku','book'],['lab','Laboratuvar','layers'],['gorev','Görevlerim','target'],['kitaplik','Kütüphanem','library']];
+$('nav').innerHTML=nav.map(([id,label,ic])=>`<a href="#${id}" id="n-${id}" aria-label="${label}">${icon(ic)}<span>${label}</span><b>${({gorev:'Görevler',kitaplik:'Kitaplık',lab:'Atölye'})[id]||label}</b></a>`).join('');
 const targetHost=['127.0.0.1','localhost'].includes(location.hostname)?'http://127.0.0.1:8797':'https://nurul-uyun-ortak-kutuphane.aurora-flute-3467.chatgpt.site';
 async function call(endpoint,payload){
  const c=new AbortController(),t=setTimeout(()=>c.abort(),13000);
@@ -140,13 +141,29 @@ function network(){
 }
 function topicButtons(){return Object.keys(atlas).map(topic=>`<button data-action="topic" data-val="${topic}" aria-pressed="${chosen===topic}">${topic}</button>`).join('')}
 function home(){
- return `<div class="vista"><div class="wide"><div class="eyebrow">Genç Ensar Konya · Yapay zekâ atölyesi</div>
- <h1>Bir eser, <em>yüz keşif.</em></h1>
- <p>Yapay zekâya sor, cevabı kitapla karşılaştır. Kendi keşfini ortak kitaba ekle.</p>
- <div class="toolbar"><a href="#oku" class="cta">${icon('book')} Okumaya başla</a>${btn('assistant','Kaynağa sor','spark')}</div></div><span class="artcaption">Temsilî Hicaz manzarası</span></div>
- <div class="wide sn-home"><a class="wk-home lb-home" href="#lab">${icon("layers")}<span>Yapay zekâ laboratuvarı<small>İki yanıtı sına, hatayı bul ve üret</small></span>${icon("chevron")}</a>
- <a class="wk-home" href="#atolye">${icon("spark")}<span>Öğrenci atölyesi<small>Bir yanıtı kaynakla sına · 4 adım</small></span>${icon("chevron")}</a>
- <a class="wk-home" href="#birlikte">${icon("user")}<span>Birlikte Sına<small>Bir arkadaşınla veya halkayla</small></span>${icon("chevron")}</a></div>
+ return `<div class="wide issue-front vista">
+ <article class="lead-story">
+ ${illustration('mekke',true)}
+ <div class="byline">Uygulamalı yapay zekâ atölyesi</div>
+ <h1>Yapay zekâ bir metni<br class="mobile-break"> <em>nasıl okur?</em></h1>
+ <p>Bir soruya verilen iki cevabı karşılaştır. Hangisinin kaynağa sadık kaldığını metnin içinden göster.</p>
+ <div class="story-links"><a class="cta lb-home" href="#lab">Yapay zekâ laboratuvarı ${arrow}</a><a class="plain" href="#oku">Metni oku</a></div>
+ </article>
+ <aside class="left-column">
+ <div class="editor-note"><h2>Okuduğumuz eser</h2>
+ <p>İbn Seyyidinnâs’ın <i>Nûru’l-uyûn</i> adlı eserinden üç kısa bölüm okuyacağız. Bir kelime seçip köküne bakabilir, bir olayın izini başka kaynaklarda sürebilirsin.</p>
+ <a class="ed-link" href="#hakkinda">Eser ve kaynaklar ↗</a></div>
+ <a href="#oku/Hicret" class="margin-quote"><span class="folio-label">Metinden · s. 40</span>
+ <span dir="rtl" lang="ar">هَاجَرَ مِنْ مَكَّةَ إِلَى الْمَدِينَةِ</span>
+ <i>“Mekke’den Medine’ye hicret etti.”</i>
+ <span class="ed-link">Kelimeleri incele →</span></a>
+ </aside>
+ <aside class="right-column">
+ <h2 class="rule-heading">Çalışma masası</h2>
+ <a href="#atolye" class="side-story">${illustration('medine')}<div><small>Öğrenci atölyesi</small><h3>Hendek adı nerede geçiyor?</h3><p>Âyet ile tefsir arasındaki farkı bir örnekle incele.</p></div></a>
+ <a href="#birlikte" class="side-story"><div><small>İki kişiyle</small><h3>Birlikte Sına</h3><p>Arkadaşınla aynı cevabı incele. Hangi cümle için ek kanıt gerekiyor?</p></div></a>
+ </aside>
+ </div>
  <div class="wide homerow">
  <section><div class="stackline headingN"><h2 class="section-title">Bilgi haritası</h2>${btn('graph','Bağlantı ağı','layers','link-n')}</div>
  <div class="tabs" id="topicsN">${topicButtons()}</div>
@@ -394,7 +411,7 @@ function renderLiveData(){
 function about(){return `<article class="panelN aboutN"><h1>Bu atölye hakkında</h1>
  <h3>Okunan eser</h3><p><strong>Nûru’l-uyûn fî telhîsi sîreti’l-emîni’l-me’mûn</strong></p><p class="eser-ar" lang="ar" dir="rtl">نور العيون في تلخيص سيرة الأمين المأمون</p><p>İbn Seyyidinnâs’ın bu eserinden üç kısa seçki kullanıldı. <a class="link-n" href="https://alminhaj.com/rAApmvp" rel="noopener noreferrer" target="_blank">Yayınevi kataloğu ↗</a></p><p> Sayfa numaraları, paylaşılan Etkileşimli Siyer PDF’sinde görülen Dârü’l-Minhâc, 2. baskı, 1427/2006 nüshasındaki 40, 41 ve 82. sayfalara aittir.</p>
  <h3>Kanıtı izle</h3><p>Türkçe karşılıklar ve dil açıklamaları atölye notlarıdır. Âyet, hadis, tefsir ve siyer için ilgili kaynağı açıp metni karşılaştır. Fıkıh notları karşılaştırmalı okuma içindir. Hata oyunundaki yapay zekâ cevapları eğitim için kurgulanmıştır.</p>
- <h3>Harita ve manzara</h3><p>Bağlantılar konulara göre kurulur. Manzara yapay zekâyla üretilmiş temsili bir çizimdir. Şemalar tarihî sınır veya kesin güzergâh göstermez.</p>
+ ${credits()}
  <h3>Veriler ve katkılar</h3><p>Görev ilerlemen, defterin ve öğrettiğin sorular tarayıcında kalır. Katılmayı seçersen günlük görev sayacı anonim olarak çalışır. Onaylayıp gönderdiğin kaynak ortak veritabanına gider. Eşli deneyde soru, metin, yanıtlar ve kararlar sunucuya kaydedilir. İkiniz de karar verince gerekçeler birbirinize açılır. Adını ve iletişim bilgilerini ekleme. Kendi kaydını aynı tarayıcıdan yönetebilirsin. Gizli sekme kapanınca veya site verisi silinince bu imkân kaybolabilir.</p>
  <a class="link-n" href="./rehber.html">Seminer rehberi ${arrow}</a></article>`}
 function assistant(){modal('Kaynak asistanı','<div id="localAI"></div>');mountAssistant($('localAI'),{...bindings(),currentRows:()=>bindings().rows,trialStart:page==='asistan'&&param==='dene',manualStart:page==='asistan'&&param==='ekle'})}
@@ -407,7 +424,8 @@ function render(){
  if(page==='harita'&&Object.hasOwn(atlas,param))chosen=param;
  if(page==='atolye')returnTo=['model','incele','cikis'].includes(param)?param:'basla';
  if(['canli','harita','profil'].includes(page))returnTo='';
- const selected=({kitap:'kitaplik',profil:'gorev',asistan:'harita',birlikte:'harita',lab:'harita'})[page]||page;
+ document.body.dataset.view=page;
+ const selected=({kitap:'kitaplik',profil:'gorev',asistan:'harita',birlikte:'lab',atolye:'lab'})[page]||page;
  for(const [id] of nav){if(id===selected)$('n-'+id).setAttribute('aria-current','page');else $('n-'+id).removeAttribute('aria-current')}
  app.innerHTML='<section class="wide area" id="zone"></section>';
  window.scrollTo(0,0);badge();
@@ -416,7 +434,7 @@ function render(){
   case 'lab':{
    el.innerHTML='<p class="loading">Laboratuvar açılıyor…</p>';
    const target=param;
-   import('./lab.js?v=uyun1').then(({mountLab})=>{
+   import('./lab.js?v=dergi1').then(({mountLab})=>{
     if(el.isConnected)return mountLab(el,{target,read,write,go,copy,icon,esc,toast,
      api:(op,body={})=>call('library',{...body,action:'sina-'+op,token:secret(shared+'device')})})
    }).catch(()=>{if(el.isConnected)el.innerHTML='<p class="loading">Bu bölüm yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</p><a class="tool" href="#harita">Keşfet’e dön</a>'});
@@ -441,7 +459,7 @@ function render(){
  if(returnTo&&['oku','gorev','kitaplik'].includes(page))el.insertAdjacentHTML('beforebegin','<div class="wide wk-resume"><a href="#atolye'+(returnTo==='basla'?'':'/'+returnTo)+'">'+icon('book')+'Atölyeye dön</a><a href="#atolye/'+(page==='oku'?'model':'cikis')+'">'+(page==='oku'?'Modelle dene':'Son tur')+'</a></div>')
 }
 const ops={
- share:()=>copy('https://alicetinkaya76.github.io/hatirla/nur/'+(page==='lab'?'#lab':'')),topic:choose,read:t=>go('oku',t),place:locationInfo,quest:t=>go('gorev',t),graph:openGraph,detail,
+ share:()=>copy(page==='lab'&&param==='urun'?location.href:'https://alicetinkaya76.github.io/hatirla/nur/'+(page==='lab'?'#lab':'')),topic:choose,read:t=>go('oku',t),place:locationInfo,quest:t=>go('gorev',t),graph:openGraph,detail,
  contributors:t=>find(t),assistant,copyPrompt:()=>copy($('promptText').value),
  pair,tie,forget:i=>{if(confirm('Bu kişisel notu silmek istiyor musun?')){pairs.splice(+i,1);write('pairs',pairs);badge();profile()}},
  save:saveCard,add:()=>add(),respond:id=>add(id),

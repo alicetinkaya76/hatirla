@@ -48,6 +48,102 @@ function readProduct(kind,answer){
  }
  return {raw,rows}
 }
+// A shared product is a snapshot in the URL fragment, never a studio draft.
+// The allowlist below intentionally excludes the source, task, notes and audience.
+const maxPayload=1800,maxFinal=8000;
+const pack=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function productLink(d){
+ const p=readProduct(d.kind,d.final);
+ if(!p.raw||p.error||p.raw.length>maxFinal)return '';
+ const rows=p.rows.map(row=>row.join('|')).join('\n');
+ let data=new TextEncoder().encode(JSON.stringify([d.kind,d.sample===true,rows]));
+ let mode='p';
+ // Small products also work in older mobile browsers without CompressionStream.
+ if(data.length>760&&typeof CompressionStream==='function'&&typeof DecompressionStream==='function'){
+  try{
+   const stream=new Blob([data]).stream().pipeThrough(new CompressionStream('deflate'));
+   const zip=new Uint8Array(await new Response(stream).arrayBuffer());
+   if(zip.length<data.length){data=zip;mode='z'}
+  }catch{/* Fall back to plain UTF-8 when possible. */}
+ }
+ if(data.length>maxPayload)return '';
+ const payload='1'+mode+pack(data)+'.1';
+ return payload.length<=maxPayload?location.origin+location.pathname+'#lab/urun/'+payload:''
+}
+async function unpack(payload){
+ if(typeof payload!=='string'||payload.length>maxPayload||!/^1[pz][a-zA-Z0-9_-]+\.1$/.test(payload))return;
+ const bytes=Uint8Array.from(atob(payload.slice(2,-2).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ let data=bytes;
+ if(payload[1]==='z'){
+  if(typeof DecompressionStream!=='function')return {unsupported:true};
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+  const reader=stream.getReader(),buf=new Uint8Array(32768);
+  let size=0;
+  while(true){
+   const {value,done}=await reader.read();
+   if(done)break;
+   if(size+value.length>buf.length){await reader.cancel();return}
+   buf.set(value,size);size+=value.length
+  }
+  data=buf.subarray(0,size)
+ }
+ const item=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data));
+ if(!Array.isArray(item)||item.length!==3)return;
+ const [kind,sample,answer]=item;
+ if((kind!==0&&kind!==1)||typeof sample!=='boolean'||typeof answer!=='string'||answer.length>maxFinal)return;
+ const p=readProduct(kind,answer);
+ if(!p.raw||p.error||!p.rows?.length)return;
+ return {kind,sample,p}
+}
+export async function mountShared(root,ctx,payload){
+ const info=await unpack(payload).catch(()=>null);
+ if(!info||info.unsupported){
+  const msg=info?.unsupported?'Bu bağlantıyı güncel bir tarayıcıda açmayı dene.':'Bağlantı eksik veya geçersiz. Gönderen kişiden bağlantıyı yeniden kopyalamasını iste.';
+  root.innerHTML='<section class="ur-studio"><h3>Ürün açılamadı</h3><p role="alert">'+msg+'</p><a class="tool fill" href="#lab">Laboratuvara dön</a></section>';
+  return
+ }
+ const {kind,sample,p}=info;
+ root.innerHTML='<section class="ur-studio" aria-label="'+formats[kind].name+'">'+(sample?'<div class="ur-step">Hazır örnekten uyarlandı</div>':'')+
+  '<div class="ur-preview"></div>'+
+  '<small>'+(kind===0?'Cevaplarını yalnızca sen görürsün.':'Bu sunumu açtığında kendi çalışman değişmez.')+'</small>'+
+  '<a class="tool fill" href="#lab/uret">Üretim atölyesine git '+ctx.icon('arrow')+'</a></section>';
+ mountPreview(root.querySelector('.ur-preview'),kind,p,ctx)
+}
+function mountPreview(box,kind,p,{esc,icon}){
+ let index=0,attempts=[];
+ const button=(op,title,pic,css)=>'<button type="button" data-ur="'+op+'" class="'+css+'">'+(pic?icon(pic):'')+title+'</button>';
+ function draw(){
+  if(p.error||!p.raw){
+   box.innerHTML='<p class="ur-hint">'+esc(p.error||'Önizleme için metin ekle.')+'</p>';return
+  }
+  const row=p.rows?.[index],size=p.rows?.length;
+  if(!row){box.innerHTML='<div class="ur-sheet"><small>'+esc(formats[kind].name)+'</small><p class="ur-plain" dir="auto">'+esc(p.raw)+'</p></div>';return}
+  const picked=attempts[index],end=index===size-1;
+  const score=attempts.filter((x,i)=>x===p.rows[i][3]).length;
+  const step='<div class="ur-top"><small>'+formats[kind].name+' · '+(index+1)+' / '+size+'</small>'+
+   (kind===0?'<small>Doğru · '+score+'</small>':'')+'</div>';
+  const advance=end?button('restart',kind===0?'Yeniden oyna':'Başa dön','history','ur-next'):button('next','Sıradaki','arrow','ur-next');
+  const quiz=()=>['A','B'].map((letter,i)=>'<button class="ur-choice" data-ur="guess" data-letter="'+letter+'" type="button"'+
+   (picked?' disabled':'')+'><b>'+letter+'</b><span dir="auto">'+esc(row[i+1])+'</span></button>').join('')+
+   (picked?'<div class="ur-feedback" role="status"><b>'+(row[3]===picked?'Doğru.':'Cevap anahtarına göre '+row[3]+'.')+'</b> '+esc(row[4])+
+   (end?'<br><strong>Tur bitti · '+size+' soruda '+score+' doğru</strong>':'')+'</div>'+advance:'');
+  box.innerHTML='<div class="ur-sheet" tabindex="-1">'+step+'<h4 dir="auto">'+esc(row[0])+'</h4>'+
+   (kind===0?quiz():'<p dir="auto">'+esc(row[1])+'</p><div class="ur-top">'+(index?button('prev','Önceki','','ur-next'):'<span></span>')+advance+'</div>')+
+   '</div>'+(kind===0?'<small>Oyun, hazırlayanın cevap anahtarını kullanır. Doğruluğunu kaynaktan kontrol et.</small>':'')
+ }
+ box.onclick=e=>{
+  const control=e.target.closest('[data-ur]');
+  if(!control||!box.contains(control))return;
+  const op=control.dataset.ur;
+  if(op==='guess')attempts[index]=control.dataset.letter;
+  else if(op==='next')index++;
+  else if(op==='prev')index--;
+  else if(op==='restart'){index=0;attempts=[]}
+  else return;
+  draw();box.querySelector('.ur-sheet')?.focus({preventScroll:true})
+ };
+ draw()
+}
 export function mountStudio(root,{read,write,esc,icon,copy,toast,seed}){
  const current=asSeed(seed),restore=(value)=>{
   if(!value||!Number.isInteger(value.kind)||!formats[value.kind]||!Number.isInteger(value.stage)||value.stage<0||value.stage>3)return null;
@@ -57,7 +153,7 @@ export function mountStudio(root,{read,write,esc,icon,copy,toast,seed}){
  };
  let last=restore(read(keys[1])),d=restore(read(keys[0]))||last||start(current);
  if(d.stage===3)d={...d};
- let index=0,attempts=[],stored=true;
+ let stored=true;
  const get=s=>root.querySelector(s);
  const f=()=>formats[d.kind];
  const button=(op,title,pic='',css='tool')=>'<button type="button" data-ur="'+op+'" class="'+css+'">'+(pic?icon(pic):'')+title+'</button>';
@@ -118,28 +214,25 @@ export function mountStudio(root,{read,write,esc,icon,copy,toast,seed}){
  function output(){
   return '<p class="ur-hint">'+icon('check')+' '+(d.sample?'Hazır örneği düzenledin. ':'')+esc(f().name)+' · '+esc(d.audience)+'</p><div class="ur-preview"></div>'+
    '<details><summary>Kaynak ve kararım</summary>'+source()+'<p class="ur-plain" dir="auto">'+esc(d.reason)+'</p></details>'+
-   '<div class="ur-actions">'+button('result','Kopyala','copy')+button('download','İndir (.txt)','download')+'</div>'+
+   (d.kind<2?'<div class="ur-share"><small>Bağlantıyı alan herkes '+(d.kind===0?'oyunu oynayabilir.':'slaytları görebilir.')+' Son üründe kişisel bilgi bırakma. Taslak ve karar notun sende kalır.</small>'+
+    button('share','Paylaşım bağlantısını kopyala','link','cta fill')+'</div>':'')+
+   '<div class="ur-actions">'+button('result','Metni kopyala','copy')+button('download','İndir (.txt)','download')+'</div>'+
    '<a class="cta fill" href="#lab">Atölyeye dön '+icon('arrow')+'</a>'+button('new','Yeni ürün oluştur','plus','link-n')
  }
- function preview(){
-  const box=get('.ur-preview'),p=readProduct(d.kind,d.final);
-  if(p.error||!p.raw){
-   box.innerHTML='<p class="ur-hint">'+esc(p.error||'Önizleme için metin ekle.')+'</p>';return
-  }
-  const row=p.rows?.[index],size=p.rows?.length;
-  if(!row){box.innerHTML='<div class="ur-sheet"><small>'+esc(f().name)+'</small><p class="ur-plain" dir="auto">'+esc(p.raw)+'</p></div>';return}
-  const picked=attempts[index],end=index===size-1;
-  const score=attempts.filter((x,i)=>x===p.rows[i][3]).length;
-  const step='<div class="ur-top"><small>'+f().name+' · '+(index+1)+' / '+size+'</small>'+
-   (d.kind===0?'<small>Doğru · '+score+'</small>':'')+'</div>';
-  const advance=end?button('restart',d.kind===0?'Yeniden oyna':'Başa dön','history','ur-next'):button('next','Sıradaki','arrow','ur-next');
-  const quiz=()=>['A','B'].map((letter,i)=>'<button class="ur-choice" data-ur="guess" data-letter="'+letter+'" type="button"'+
-   (picked?' disabled':'')+'><b>'+letter+'</b><span dir="auto">'+esc(row[i+1])+'</span></button>').join('')+
-   (picked?'<div class="ur-feedback" role="status"><b>'+(row[3]===picked?'Doğru.':'Cevap anahtarına göre '+row[3]+'.')+'</b> '+esc(row[4])+
-   (end?'<br><strong>Tur bitti · '+size+' soruda '+score+' doğru</strong>':'')+'</div>'+advance:'');
-  box.innerHTML='<div class="ur-sheet" tabindex="-1">'+step+'<h4 dir="auto">'+esc(row[0])+'</h4>'+
-   (d.kind===0?quiz():'<p dir="auto">'+esc(row[1])+'</p><div class="ur-top">'+(index?button('prev','Önceki','','ur-next'):'<span></span>')+advance+'</div>')+
-   '</div>'+(d.kind===0?'<small>Oyun, taslaktaki cevap anahtarını kullanır. Doğruluğunu kaynaktan kontrol et.</small>':'')
+ function preview(){mountPreview(get('.ur-preview'),d.kind,readProduct(d.kind,d.final),{esc,icon})}
+ function prepareSharing(){
+  const host=get('.ur-share');
+  if(!host)return;
+  const share=host.querySelector('button');
+  share.disabled=true;
+  // Prepare ahead of the tap so clipboard access retains its user gesture on iOS.
+  productLink(d).catch(()=>'').then(link=>{
+   if(!host.isConnected)return;
+   if(!link){
+    host.textContent='Bu bağlantı için metin fazla uzun. Düzenle ile kısaltabilir veya metni aşağıdan indirebilirsin.';return
+   }
+   share.disabled=false;share.onclick=()=>copy(link)
+  })
  }
  function render(jump=true){
   const titles=['Ne üreteceksin?','Modelle dene','Denetle ve düzelt','Ürünün hazır'];
@@ -154,10 +247,11 @@ export function mountStudio(root,{read,write,esc,icon,copy,toast,seed}){
    (d.stage<3&&last?button('last','Kayıtlı ürünü gör','bookmark','link-n'):'')+
    '</section>';
   if(get('.ur-preview'))preview();
+  if(d.stage===3)prepareSharing();
   if(jump){get('.ur-studio h3').focus({preventScroll:true});get('.ur-studio').scrollIntoView({block:'start'})}
  }
  function move(stage){
-  d.stage=stage;index=0;attempts=[];persist();render()
+  d.stage=stage;persist();render()
  }
  function resetAllowed(){return !d.reply&&!d.final||confirm('Bu tarayıcıdaki açık taslak değişecek. Devam edilsin mi?')}
  function clearResponse(){Object.assign(d,{reply:'',reason:'',final:'',checked:false,sample:false})}
@@ -173,7 +267,7 @@ export function mountStudio(root,{read,write,esc,icon,copy,toast,seed}){
   }
   d[k]=k==='checked'?el.checked:el.value;
   if(k==='final'){
-   index=0;attempts=[];d.checked=false;get('[name="checked"]').checked=false;
+   d.checked=false;get('[name="checked"]').checked=false;
    get('.ur-preview').innerHTML='<small>Metin değişti. “Son hâlini dene” ile önizlemeyi yenile.</small>'
   }
   get('.ur-alert').hidden=true;persist()
@@ -214,14 +308,8 @@ export function mountStudio(root,{read,write,esc,icon,copy,toast,seed}){
     stored=false;get('.ur-store').textContent=storage();return error('Ürün kaydedilemedi. Kapatmadan önce metni kopyala.','final')
    }
    last=ready;write('lab.studio.done',true);move(3)
-  }else if(['guess','restart','next','prev','preview'].includes(op)){
-   if(op==='guess')attempts[index]=b.dataset.letter;
-   else if(op==='next')index++;
-   else if(op==='prev')index--;
-   else {attempts=[];index=0}
-   preview();
-   const sheet=get('.ur-sheet');if(sheet)sheet.focus({preventScroll:true});
-   if(op==='preview')get('.ur-preview').scrollIntoView({block:'center'})
+  }else if(op==='preview'){
+   preview();get('.ur-preview').scrollIntoView({block:'center'})
   }else if(op==='result')copy(product());
   else if(op==='download'){
    const url=URL.createObjectURL(new Blob(['\ufeff',product()],{type:'text/plain;charset=utf-8'}));

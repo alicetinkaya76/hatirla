@@ -1,3 +1,4 @@
+import {illustration} from './dergi.js?v=1';
 // Shared lesson state is deliberately distinct from personal, unsent drafts.
 const hendek={
  question:'Hendek adı âyetin özetinde mi, tefsirin özetinde mi geçiyor?',
@@ -28,10 +29,6 @@ const reminder='Aynı cihaz ve tarayıcıdan geri dön. Gizli sekme kapanırsa v
 const base=location.origin+location.pathname;
 const asSeed=c=>({question:c.question,ref:c.ref,source:c.source,url:c.url,text:c.own?.conclusion||''});
 const external='<a class="lb-link" href="https://claude.ai/" rel="noreferrer noopener" target="_blank">Claude’u aç ↗</a>';
-const motif='<svg class="lb-motif" viewBox="0 0 280 254" aria-hidden="true">'+
- '<g stroke="#ddc48c" fill="none" opacity=".35"><circle cx="144" cy="127" r="110"/><circle cx="144" cy="127" r="103" stroke-dasharray="2 5"/><path d="M144 7v240M24 127h240M60 43l168 168M60 211 228 43"/></g>'+
- '<g transform="rotate(-15 96 120)"><rect x="48" y="48" width="110" height="145" rx="9" fill="#f9edcd"/><path d="M68 137h70m-70 14h46m-46 14h55" stroke="#b5996b" stroke-width="4" stroke-linecap="round"/><text x="66" y="115" fill="#765324" font-family="Georgia,serif" font-size="54">A</text></g>'+
- '<g transform="rotate(12 178 135)"><rect x="123" y="68" width="110" height="145" rx="9" fill="#abddcc" stroke="#163945" stroke-width="3"/><path d="M142 157h70m-70 14h46m-46 14h55" stroke="#477c76" stroke-width="4" stroke-linecap="round"/><text x="139" y="136" fill="#135653" font-family="Georgia,serif" font-size="54">B</text></g><path d="M212 21q2 21 21 22-19 1-21 22-1-21-20-22 19-1 20-22" fill="#ffd57d"/></svg>';
 let stop=()=>{};
 export async function mountLab(root,ctx){
  stop();
@@ -58,18 +55,33 @@ export async function mountLab(root,ctx){
   if(scroll)window.scrollTo(0,0)
  }
  const title=(label,name,intro='')=>'<div class="lb-title"><div class="lb-over">'+label+'</div><h1>'+name+'</h1>'+(intro?'<p>'+intro+'</p>':'')+'</div>';
- const actionCard=(key,kind,head,desc,time,pic)=>'<a class="lb-tile" href="#lab/'+key+'"><span class="lb-stamp">'+icon(pic)+'</span><div><small>'+time+(read('lab.'+kind+'.done')?' · Tamamlandı':'')+'</small><h2>'+head+'</h2><p>'+desc+'</p></div>'+icon('chevron')+'</a>';
+ const article=(key,kind,head,desc,time,id)=>'<a class="side-story lb-tile" href="#lab/'+key+'">'+illustration(id)+'<div><small>'+time+(read('lab.'+kind+'.done')?' · Tamamlandı':'')+'</small><h2>'+head+'</h2><p>'+desc+'</p></div></a>';
  function home(){
   const draft=read(draftKey),inProgress=read(soloKey);
-  shell('<section class="lb-intro"><div class="lb-over">Genç Ensar Konya</div>'+motif+'<h1>Yapay zekâ<br><em>laboratuvarı</em></h1><p>Bir talimatı değiştir. İki yanıtı kaynakla sına. Kendi ürününü oluştur.</p><div class="lb-hero-actions">'+
-   link('lab/dene',draft?'Deneye dön':'İki yanıtı karşılaştır','layers')+link('birlikte/katil','Kodla katıl','lock','tool')+'</div></section>'+
-   '<div class="lb-shortcuts">'+link('lab/deneyler','Deneylerim','user','lb-link')+link('lab/ornek','Hazır örnekle dene','spark','lb-link')+'</div>'+
-   '<div class="lb-section"><h2>Sırada ne var?</h2><span>İstediğin yerden başla</span></div><div class="lb-tiles">'+
-   actionCard('ogret','teach','Sen öğret','Dört tür kaynak hatasını bul. Düzeltmeni modele anlat.','4 dk · Hata avı','target')+
-   actionCard('uret','studio','Üretim atölyesi','Kaynaktan oyun, sunum veya sesli anlatım hazırla.','8 dk · Tasarla','spark')+'</div>'+
-   '<details class="lb-help"><summary>İki telefondan nasıl deneriz?</summary><ol><li>İlk okur iki yanıtı hazırlar ve “Eşli dene”yi seçer. İsterse hazır örnekle başlar.</li><li>Yalnızca özel daveti diğer okura verir. Nûru’l-uyûn yanıt sırasını karıştırır. İkinci okur ek talimatı kararlar açıklanınca görür.</li><li>İki okur da bağımsız karar verir. Sonra gerekçeleri ve istemleri karşılaştırır, yanıtı iyileştirir.</li></ol>'+note(reminder)+'</details>'+
-   '<div class="lb-shortcuts">'+link('birlikte','Birlikte Sına','user','lb-link')+link('atolye','Öğrenci atölyesi','book','lb-link')+'</div>',
-   {home:true,top:inProgress?link('lab/tek','Tekli deneyim','bookmark','lb-link'):'<span class="lb-note">Tek başına veya eşli</span>'})
+  shell(`<div class="issue-front lab-front">
+  <section class="lb-intro lead-story">
+  ${illustration('medine',true)}
+  <div class="byline">İstem deneyi · Tek başına veya eşli</div>
+  <h1>Yapay zekâ <em>laboratuvarı</em></h1>
+  <p>Aynı soruyu iki kez sor. Sadece bir talimatı değiştir. Hangi cevap metne daha sadık?</p>
+  <div class="story-links lb-hero-actions">${link('lab/dene',draft?'Deneye dön':'İki yanıtı karşılaştır','arrow','cta')}${link('lab/ornek','Hazır örnekle dene','','plain')}</div>
+  </section>
+  <aside class="left-column">
+  <div class="editor-note"><h2>Birlikte deneyin</h2><p>İki cevabı hazırlayınca <b>Eşli dene</b>’yi seç ve daveti arkadaşına gönder. İkiniz de karar verince gerekçelerinizi karşılaştırın.</p>
+  ${link('birlikte/katil','Kodla katıl','lock','ed-link')}</div>
+  <div class="reader-index"><h2 class="rule-heading">Çalışmalarım</h2>
+  ${link('lab/deneyler','Deneylerim','history','plain')}
+  ${inProgress?link('lab/tek','Tekli deneyim','bookmark','plain'):''}
+  ${link('birlikte','Birlikte Sına','user','plain')}
+  ${link('atolye','Öğrenci atölyesi','book','plain')}</div>
+  </aside>
+  <aside class="right-column">
+  <h2 class="rule-heading">Diğer uygulamalar</h2>
+  ${article('ogret','teach','Sen öğret','Hatalı cümleyi bul, modele hangi satıra bakacağını söyle.','4 dk · Kaynak kontrolü','mekke')}
+  ${article('uret','studio','Üretim atölyesi','Oyun ya da sunum hazırla, arkadaşınla paylaş.','8 dk · Uygulama','harita')}
+  </aside>
+  </div>
+  <details class="lb-help"><summary>İki telefondan nasıl deneriz?</summary><ol><li>İlk okur iki yanıtı hazırlar veya hazır örneği açar. “Eşli dene”ye dokunur.</li><li>Özel daveti ikinci okura verir. Yanıtların sırası karışır. İkinci okur ek talimatı kararlar açıklanınca görür.</li><li>İki okur da bağımsız karar verir. Sonra gerekçeleri ve istemleri karşılaştırıp yanıtı iyileştirir.</li><li>Üretim atölyesinde biriniz “Mini oyun”, diğeriniz “Üç slayt” seçin. Her biriniz “Ürünü kaydet” ve “Paylaşım bağlantısını kopyala”ya dokunup bağlantıyı birbirinize gönderin. Bağlantıdaki son ürünü açan herkes görebilir.</li></ol>${note(reminder)}</details><div class="lab-more"><a href="#birlikte">Birlikte Sına →</a><a href="#atolye">Öğrenci atölyesi →</a></div>`,{home:true})
  }
  function summary(c){
   const state=c.ready?'Kararları karşılaştır':!c.voted?'Kararını ver':!c.paired?'Davet bekliyor':'Diğer karar bekleniyor';
@@ -272,11 +284,18 @@ export async function mountLab(root,ctx){
   write(lastKey(target),null);save('lab.production',asSeed({...card,own:{...card.own,conclusion}}));
   if(active()){await load();toast('Son metnin kaydedildi. Üretim için hazır.')}
  }
+ if(target==='urun'){
+  const payload=location.hash.slice('#lab/urun/'.length);
+  shell(title('Üretim atölyesi','Paylaşılan çalışma')+'<div id="lbModule">Çalışma açılıyor…</div>');
+  const {mountShared}=await import('./uretim.js?v=dergi1');
+  if(active())await mountShared(q('#lbModule'),ctx,payload);
+  return
+ }
  if(target==='ogret'||target==='uret'){
   const produce=target==='uret';
   shell(title('Yapay zekâ laboratuvarı',produce?'Üretim atölyesi':'Sen öğret')+'<div id="lbModule">Etkinlik açılıyor…</div>');
   const sub=q('#lbModule'),options={...ctx,seed:read('lab.production')||asSeed(hendek)};
-  const mount=produce?(await import('./uretim.js?v=uyun1')).mountStudio:(await import('./ogret.js?v=1')).mountTeach;
+  const mount=produce?(await import('./uretim.js?v=dergi1')).mountStudio:(await import('./ogret.js?v=1')).mountTeach;
   if(active())mount(sub,options);return
  }
  root.addEventListener('input',e=>{

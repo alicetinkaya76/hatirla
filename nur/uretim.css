@@ -53,21 +53,21 @@
 .ur-actions>*{flex:1 0 124px}
 .ur-preview{display:grid;gap:9px}
 .ur-sheet{
- display:grid;gap:13px;background:radial-gradient(ellipse at 110% -50%,#376e6b,transparent 72%),#102f46;
- border-radius:18px;color:#fffaf0;padding:clamp(17px,4vw,28px);box-shadow:var(--shade)
+ display:grid;gap:13px;background:var(--wash);border-left:2px solid var(--blue);
+ border-radius:0;color:var(--ink);padding:clamp(17px,4vw,28px);box-shadow:var(--shade)
 }
-.ur-sheet .ur-top small{color:#ffe0a8;font-weight:650}
-.ur-sheet>small{color:#ffe0a8;font-weight:650}
-.ur-sheet h4{font:600 clamp(1.28rem,4.5vw,1.66rem)/1.26 var(--ser)}
+.ur-sheet .ur-top small{color:var(--teal);font-weight:650}
+.ur-sheet>small{color:var(--teal);font-weight:650}
+.ur-sheet h4{font:630 clamp(1.5rem,5vw,1.85rem)/1.26 var(--ser)}
 .ur-sheet button.ur-choice{
  display:flex;align-items:center;text-align:start;gap:10px;border-radius:12px;
- color:var(--ink);background:#fffefa;padding:12px 14px;font-weight:590;height:auto
+ color:var(--ink);background:white;border:1px solid #c8d7de;padding:12px 14px;font-weight:590;height:auto
 }
 .ur-sheet button.ur-choice:disabled{opacity:.85}
-.ur-choice b{flex:none;display:grid;place-content:center;border-radius:50%;width:26px;height:26px;background:#e0f2eb;font-weight:700;font-size:.91rem;color:var(--teal)}
-.ur-feedback{padding:13px;border-radius:11px;background:#e7f2ee;color:#173a3d;font-size:.96rem;line-height:1.5}
+.ur-choice b{flex:none;display:grid;place-content:center;border-radius:50%;width:26px;height:26px;background:var(--wash);font-weight:700;font-size:.91rem;color:var(--teal)}
+.ur-feedback{padding:13px;border-radius:1px;background:var(--teal);color:#fff;font-size:.96rem;line-height:1.5}
 .ur-feedback strong{display:inline-block;margin-top:7px}
-.ur-next{display:inline-flex;align-items:center;justify-content:center;gap:7px;justify-self:end;font-weight:680;color:#ffdfab}
+.ur-next{display:inline-flex;align-items:center;justify-content:center;gap:7px;justify-self:end;font-weight:680;color:var(--teal)}
 .ur-store{border-top:1px solid var(--line);padding-top:13px}
 @media(max-width:360px){
  .ur-studio{gap:13px;padding:13px}
@@ -79,6 +79,8 @@
 }
 @media(hover:hover){
  .ur-options button:hover{border-color:var(--teal)}
- .ur-sheet button.ur-choice:hover:not(:disabled){background:#ffebbf}
+ .ur-sheet button.ur-choice:hover:not(:disabled){background:#e6f0f7}
  .ur-next:hover{text-decoration:underline}
 }
+.ur-share{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:15px}
+.ur-share .cta{white-space:normal;text-wrap:balance}
