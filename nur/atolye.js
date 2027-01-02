@@ -76,7 +76,7 @@ export function workshopPage(root,{target,read,write,go,copy,icon,esc,toast,join
   '<div class="wk-nav" aria-label="Atölye adımları">'+scenes.map((s,i)=>'<a href="'+link(i)+'" '+(n===i?'aria-current="step"':'')+'>'+labels[i]+'</a>').join('')+'</div>'+
   '<div class="wk-card wk-stack">'+[opening,generation,inspect,end][n]()+'</div>'+
   '<div class="wk-bottom"><span id="wkStatus" role="status">'+(backup?'Geçici taslak. Kapatmadan önce kopyala.':'Notların bu tarayıcıda kalır.')+'</span><button type="button" id="wkClear">Atölye notlarını temizle</button></div>'+
-  '<div class="wk-links"><a href="#katil">'+icon('user')+(joined?'Katılımımı yönet':'Canlı sayaca katıl · İsteğe bağlı')+'</a><a href="#harita">'+icon('compass')+'Serbest keşif</a></div></div>';
+  '<div class="wk-links"><a href="#lab">'+icon('layers')+'Yapay zekâ laboratuvarı</a><a href="#katil">'+icon('user')+(joined?'Katılımımı yönet':'Canlı sayaca katıl · İsteğe bağlı')+'</a><a href="#harita">'+icon('compass')+'Serbest keşif</a></div></div>';
  const get=id=>root.querySelector('#'+id),on=(id,fn)=>{const t=get(id);if(t)t.onclick=fn};
  root.oninput=e=>{const t=e.target;if(t.name){d[t.name]=t.value;save()}};
  const direct=(k)=>root.querySelector('[name="'+k+'"]');

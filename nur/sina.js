@@ -62,6 +62,7 @@ export function mountSina(root,ctx){
    '<p>Yapay zekânın yanıtını bir arkadaşınla ya da halkayla incele. Hangi iddiayı kaynak destekliyor?</p>'+
    '<div class="sn-actions"><a class="sn-btn" href="#birlikte/yeni">'+icon(resume?'bookmark':'plus')+(resume?'Taslağı sürdür':'Yeni çalışma')+'</a>'+
    '<a class="sn-btn sn-ghost" href="#birlikte/katil">'+icon('lock')+'Kodla katıl</a></div></section>'+
+   '<a class="sn-link" href="#lab">'+icon('layers')+'İki yanıtı kör değerlendirmeyle karşılaştır</a>'+
    '<details class="sn-how"><summary>İki telefonda nasıl deneriz?</summary>'+
    '<ol><li><b>İlk okur</b> “Yeni çalışma”da Hendek sorusunu seçer. Soruyu Claude’a sorup cevabı buraya yapıştırır. İddiaları ve kaynağı kontrol eder.</li>'+
    '<li><b>Eşli çalışma</b> seçerse davet bağlantısını yalnızca arkadaşına iletir. <b>Halkaya aç</b> ile yayımlananları sayfayı açan herkes görür.</li>'+
@@ -118,14 +119,14 @@ export function mountSina(root,ctx){
   view(back()+'<form class="sn-panel sn-join" id="snJoin"><div class="sn-label">'+icon('lock')+' Eşli çalışma</div>'+
    '<h1>'+ (code?'Davetin hazır':'Kodla katıl')+'</h1><p>Daveti ilk kullanan kişi çalışmaya katılır. Erişimini korumak için bağlantıyı her zaman kullandığın tarayıcıda aç.</p>'+
    '<label>Davet kodu<input name="code" value="'+formatCode(code)+'" maxlength="26" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX XXXX XXXX"></label>'+
-   '<button type="submit" class="sn-btn">Çalışmaya katıl '+icon('arrow')+'</button>'+status+'<small>Daha önce katıldıysan kodu tekrar girmen gerekmez. <a href="#birlikte/benim">Çalışmalarım</a></small></form>');
+   '<button type="submit" class="sn-btn">Çalışmaya katıl '+icon('arrow')+'</button>'+status+'<small>Daha önce katıldıysan kodu tekrar girmen gerekmez. <a href="#birlikte/benim">Çalışmalarım</a> · <a href="#lab/deneyler">İstem deneylerim</a></small></form>');
   find('#snJoin').onsubmit=async e=>{
    e.preventDefault();
    if(busy)return;
    const input=find('[name=code]'),v=cleanCode(input.value);
    if(!/^[A-Z2-9]{12}$/.test(v)){message('Davet kodu 12 harf veya rakamdan oluşur.');input.focus();return}
    busy=true;const button=find('[type=submit]');button.disabled=true;message('Davet kontrol ediliyor…');
-   try{const res=await api('join',{code:v});if(connected())go('birlikte',res.id)}
+   try{const res=await api('join',{code:v});if(connected())go(res.lab?'lab':'birlikte',res.id)}
    catch(err){if(connected())message(err.message)}
    finally{busy=false;button.disabled=false}
   }

@@ -1,5 +1,5 @@
-import {workshopPage} from './atolye.js?v=2';
-import {mountSina} from './sina.js?v=1';
+import {workshopPage} from './atolye.js?v=lab1';
+import {mountSina} from './sina.js?v=lab1';
 import {linkedSummary,cardSummary} from './linkler.js';
 import {examples} from './kaynak.js';
 import {mountQuests,quests} from './gorev.js?v=5';
@@ -144,7 +144,8 @@ function home(){
  <h1>Bir eser, <em>yüz keşif.</em></h1>
  <p>Arapça metne dokun, kaynakların izini sür. Keşiflerinle ortak bir kitap yaz.</p>
  <div class="toolbar"><a href="#oku" class="cta">${icon('book')} Okumaya başla</a>${btn('assistant','Kaynağa sor','spark')}</div></div><span class="artcaption">Temsilî Hicaz manzarası</span></div>
- <div class="wide sn-home"><a class="wk-home" href="#atolye">${icon("spark")}<span>Öğrenci atölyesi<small>Bir yanıtı kaynakla sına · 4 adım</small></span>${icon("chevron")}</a>
+ <div class="wide sn-home"><a class="wk-home lb-home" href="#lab">${icon("layers")}<span>Yapay zekâ laboratuvarı<small>İki yanıtı sına, hatayı bul ve üret</small></span>${icon("chevron")}</a>
+ <a class="wk-home" href="#atolye">${icon("spark")}<span>Öğrenci atölyesi<small>Bir yanıtı kaynakla sına · 4 adım</small></span>${icon("chevron")}</a>
  <a class="wk-home" href="#birlikte">${icon("user")}<span>Birlikte Sına<small>Bir arkadaşınla veya halkayla</small></span>${icon("chevron")}</a></div>
  <div class="wide homerow">
  <section><div class="stackline headingN"><h2 class="section-title">Bilgi haritası</h2>${btn('graph','Bağlantı ağı','layers','link-n')}</div>
@@ -402,16 +403,25 @@ function render(){
  dismiss();sheet.classList.remove('wideSheet');
  const [route,value]=location.hash.slice(1).split('/');
  page=route||'harita';try{param=decodeURIComponent(value||'')}catch{param=''}
- if(!['harita','oku','gorev','kitaplik','kitap','profil','canli','katil','hakkinda','asistan','atolye','birlikte'].includes(page))page='harita';
+ if(!['harita','oku','gorev','kitaplik','kitap','profil','canli','katil','hakkinda','asistan','atolye','birlikte','lab'].includes(page))page='harita';
  if(page==='harita'&&Object.hasOwn(atlas,param))chosen=param;
  if(page==='atolye')returnTo=['model','incele','cikis'].includes(param)?param:'basla';
  if(['canli','harita','profil'].includes(page))returnTo='';
- const selected=({kitap:'kitaplik',profil:'gorev',asistan:'harita',birlikte:'harita'})[page]||page;
+ const selected=({kitap:'kitaplik',profil:'gorev',asistan:'harita',birlikte:'harita',lab:'harita'})[page]||page;
  for(const [id] of nav){if(id===selected)$('n-'+id).setAttribute('aria-current','page');else $('n-'+id).removeAttribute('aria-current')}
  app.innerHTML='<section class="wide area" id="zone"></section>';
  window.scrollTo(0,0);badge();
  const el=$('zone');
  switch(page){
+  case 'lab':{
+   el.innerHTML='<p class="loading">Laboratuvar açılıyor…</p>';
+   const target=param;
+   import('./lab.js?v=1').then(({mountLab})=>{
+    if(el.isConnected)return mountLab(el,{target,read,write,go,copy,icon,esc,toast,
+     api:(op,body={})=>call('library',{...body,action:'sina-'+op,token:secret(shared+'device')})})
+   }).catch(()=>{if(el.isConnected)el.innerHTML='<p class="loading">Bu bölüm yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</p><a class="tool" href="#harita">Keşfet’e dön</a>'});
+   break
+  }
   case 'birlikte':mountSina(el,{target:param,read,write,go,copy,icon,esc,toast,
    api:(op,body={})=>call('library',{...body,action:'sina-'+op,token:secret(shared+'device')})});break;
   case 'atolye':workshopPage(el,{target:param,read,write,go,copy,icon,esc,toast,joined:workshop});break;
@@ -431,7 +441,7 @@ function render(){
  if(returnTo&&['oku','gorev','kitaplik'].includes(page))el.insertAdjacentHTML('beforebegin','<div class="wide wk-resume"><a href="#atolye'+(returnTo==='basla'?'':'/'+returnTo)+'">'+icon('book')+'Atölyeye dön</a><a href="#atolye/'+(page==='oku'?'model':'cikis')+'">'+(page==='oku'?'Modelle dene':'Son tur')+'</a></div>')
 }
 const ops={
- share:()=>copy('https://alicetinkaya76.github.io/hatirla/nur/'),topic:choose,read:t=>go('oku',t),place:locationInfo,quest:t=>go('gorev',t),graph:openGraph,detail,
+ share:()=>copy('https://alicetinkaya76.github.io/hatirla/nur/'+(page==='lab'?'#lab':'')),topic:choose,read:t=>go('oku',t),place:locationInfo,quest:t=>go('gorev',t),graph:openGraph,detail,
  contributors:t=>find(t),assistant,copyPrompt:()=>copy($('promptText').value),
  pair,tie,forget:i=>{if(confirm('Bu kişisel notu silmek istiyor musun?')){pairs.splice(+i,1);write('pairs',pairs);badge();profile()}},
  save:saveCard,add:()=>add(),respond:id=>add(id),
