@@ -9,7 +9,7 @@
 .bk-cover:before,.bk-cover:after{content:"";position:absolute;z-index:-1;inset:4% 5% 4% 9%;border:1px solid #f6ca7e94;border-radius:2px}
 .bk-cover:after{inset:0;opacity:.09;border:0;background:url(../bir-satir/desen.svg) center/80%}
 .bk-cover img{width:37%;display:block;margin:0 0 4% 4%}
-.bk-cover b{font-size:2rem;line-height:1;letter-spacing:.1em;margin-left:7%}
+.bk-cover b{font-size:1.42rem;line-height:1.1;letter-spacing:-.035em;margin-left:4%;white-space:nowrap}
 .bk-cover em{font-size:1.32rem;color:#f8d28f;font-weight:530;line-height:1.2;margin-left:4%}
 .bk-cover span{margin:8% 0 0 4%;font:650 .55rem/1.1 var(--sans);letter-spacing:.12em}
 .bk-copy h1{margin:7px 0;font-size:clamp(1.9rem,3vw,2.5rem)}
@@ -37,12 +37,12 @@
 @media(max-width:900px){
 .bk-wrap{grid-template-columns:1fr;gap:20px}
 .bk-intro{display:grid;position:static;grid-template-columns:140px 1fr;align-items:center;gap:30px;padding:20px 28px;text-align:left}
-.bk-cover{margin:0}.bk-cover b{font-size:1.6rem}.bk-cover em{font-size:1.1rem}.bk-cover span{font-size:.47rem}
+.bk-cover{margin:0}.bk-cover b{font-size:1.1rem}.bk-cover em{font-size:1.1rem}.bk-cover span{font-size:.47rem}
 }
 @media(max-width:540px){
 .bk-intro{grid-template-columns:32% 1fr;padding:18px 15px;gap:16px;border-radius:16px}
 .bk-copy small{font-size:.72rem}.bk-copy h1{font-size:1.54rem}.bk-copy p{font-size:.86rem;line-height:1.46;margin:6px 0}.bk-wrap .bk-download{min-height:44px;margin-top:5px;font-size:.93rem}
-.bk-cover b{font-size:1.1rem}.bk-cover em{font-size:.79rem}.bk-cover span{font-size:.32rem}
+.bk-cover b{font-size:clamp(.68rem,3.1vw,1rem)}.bk-cover em{font-size:clamp(.63rem,2.8vw,.79rem)}.bk-cover span{font-size:.32rem}
 .bk-tabs{padding:8px;gap:2px;flex-wrap:wrap}.bk-tabs button{font-size:.83rem;padding:6px 9px;min-height:40px}
 .bk-family{grid-template-columns:19% 38% 43%}.bk-family div{font-size:.79rem}.bk-family b{font-size:1.36rem}.bk-family div:first-child b{font-size:1rem}
 .bk-foot{padding:10px 15px}.bk-foot button{font-size:.86rem}.bk-reader{border-radius:16px}.bk-page{padding:16px}

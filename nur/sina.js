@@ -58,7 +58,7 @@ export function mountSina(root,ctx){
  function home(){
   const resume=read('sina.draft.create');
   view('<div class="sn-line">'+back('Keşfet','harita')+'</div>'+
-   '<section class="sn-intro"><div class="sn-label">NÛR · Kaynak atölyesi</div><h1>Birlikte <em>Sına</em></h1>'+
+   '<section class="sn-intro"><div class="sn-label">Nûru’l-uyûn · Kaynak atölyesi</div><h1>Birlikte <em>Sına</em></h1>'+
    '<p>Yapay zekânın yanıtını bir arkadaşınla ya da halkayla incele. Hangi iddiayı kaynak destekliyor?</p>'+
    '<div class="sn-actions"><a class="sn-btn" href="#birlikte/yeni">'+icon(resume?'bookmark':'plus')+(resume?'Taslağı sürdür':'Yeni çalışma')+'</a>'+
    '<a class="sn-btn sn-ghost" href="#birlikte/katil">'+icon('lock')+'Kodla katıl</a></div></section>'+

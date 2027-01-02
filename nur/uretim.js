@@ -97,7 +97,7 @@ export function mountStudio(root,{read,write,esc,icon,copy,toast,seed}){
   return '<p>İstemi kopyala, Claude veya kullandığın başka bir modele gönder. Cevabı buraya yapıştır.</p>'+
    '<details><summary>İstemi ve kaynağı incele</summary><p class="ur-plain" dir="auto">'+esc(prompt())+'</p></details>'+
    button('copy','İstemi kopyala','copy','cta fill')+
-   '<small>Sadece paylaşma iznin olan kısa metinleri kopyala. NÛR kendiliğinden bir modele veri göndermez.</small>'+
+   '<small>Sadece paylaşma iznin olan kısa metinleri kopyala. Nûru’l-uyûn kendiliğinden bir modele veri göndermez.</small>'+
    field('reply','Modelin cevabı',6,8000,'Cevabı buraya yapıştır…')+
    button('check','Kaynakla denetle','shield','cta fill')
  }
@@ -162,7 +162,7 @@ export function mountStudio(root,{read,write,esc,icon,copy,toast,seed}){
  function resetAllowed(){return !d.reply&&!d.final||confirm('Bu tarayıcıdaki açık taslak değişecek. Devam edilsin mi?')}
  function clearResponse(){Object.assign(d,{reply:'',reason:'',final:'',checked:false,sample:false})}
  function product(){
-  return ['NÛR · '+f().name+' · '+d.audience.trim(),d.sample?'Hazır alıştırmadan uyarlama':'Yapay zekâ destekli öğrenci çalışması',d.final.trim(),
+  return ['Nûru’l-uyûn fî telhîsi sîreti’l-emîni’l-me’mûn · '+f().name+' · '+d.audience.trim(),d.sample?'Hazır alıştırmadan uyarlama':'Yapay zekâ destekli öğrenci çalışması',d.final.trim(),
    'Kaynak\n'+[d.seed.ref,d.seed.url,d.seed.source].filter(Boolean).join('\n'),'Kararım\n'+d.reason.trim()].join('\n\n')
  }
  function input(e){
@@ -225,7 +225,7 @@ export function mountStudio(root,{read,write,esc,icon,copy,toast,seed}){
   }else if(op==='result')copy(product());
   else if(op==='download'){
    const url=URL.createObjectURL(new Blob(['\ufeff',product()],{type:'text/plain;charset=utf-8'}));
-   const a=document.createElement('a');a.href=url;a.download='NUR-urun.txt';root.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+   const a=document.createElement('a');a.href=url;a.download='Nurul-uyun-urun.txt';root.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
   }else if(op==='new'){
    if(d.stage!==3&&!resetAllowed())return;
    d=start(current);move(0)

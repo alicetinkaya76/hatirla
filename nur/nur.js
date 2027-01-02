@@ -1,11 +1,11 @@
-import {workshopPage} from './atolye.js?v=lab1';
-import {mountSina} from './sina.js?v=lab1';
+import {workshopPage} from './atolye.js?v=uyun1';
+import {mountSina} from './sina.js?v=uyun1';
 import {linkedSummary,cardSummary} from './linkler.js';
 import {examples} from './kaynak.js';
-import {mountQuests,quests} from './gorev.js?v=5';
+import {mountQuests,quests} from './gorev.js?v=uyun1';
 import {mountGraph} from './ag.js';
 import {mountReader} from './oku.js';
-import {mountBook} from './kitap.js';
+import {mountBook} from './kitap.js?v=uyun1';
 import {mountAssistant} from './asistan.js?v=4';
 const art={
  book:'M12 6Q7 3 2 4v15q6-1 10 2 4-3 10-2V4q-5-1-10 2v15',
@@ -140,9 +140,9 @@ function network(){
 }
 function topicButtons(){return Object.keys(atlas).map(topic=>`<button data-action="topic" data-val="${topic}" aria-pressed="${chosen===topic}">${topic}</button>`).join('')}
 function home(){
- return `<div class="vista"><div class="wide"><div class="eyebrow">Nûru’l-uyûn · Siyer atölyesi</div>
+ return `<div class="vista"><div class="wide"><div class="eyebrow">Genç Ensar Konya · Yapay zekâ atölyesi</div>
  <h1>Bir eser, <em>yüz keşif.</em></h1>
- <p>Arapça metne dokun, kaynakların izini sür. Keşiflerinle ortak bir kitap yaz.</p>
+ <p>Yapay zekâya sor, cevabı kitapla karşılaştır. Kendi keşfini ortak kitaba ekle.</p>
  <div class="toolbar"><a href="#oku" class="cta">${icon('book')} Okumaya başla</a>${btn('assistant','Kaynağa sor','spark')}</div></div><span class="artcaption">Temsilî Hicaz manzarası</span></div>
  <div class="wide sn-home"><a class="wk-home lb-home" href="#lab">${icon("layers")}<span>Yapay zekâ laboratuvarı<small>İki yanıtı sına, hatayı bul ve üret</small></span>${icon("chevron")}</a>
  <a class="wk-home" href="#atolye">${icon("spark")}<span>Öğrenci atölyesi<small>Bir yanıtı kaynakla sına · 4 adım</small></span>${icon("chevron")}</a>
@@ -345,7 +345,7 @@ function profile(){
  <div class="stackline subN"><h2 class="section-title">Derse katılım</h2><a class="link-n" href="#katil">${workshop?'Katılımı yönet':'Canlı derse katıl'} ${arrow}</a></div>`
 }
 function workshopButtons(){
- return `<div class="panelN joinN"><span class="eyebrow">Genç Ensar Konya · NÛR</span>
+ return `<div class="panelN joinN"><span class="eyebrow">Genç Ensar Konya · Nûru’l-uyûn</span>
  <h1>${workshop?'Derse katıldın':'Canlı derse katıl'}</h1>
  <p>Bugünkü katılımın ve tamamladığın görevler toplu sayaçlara eklenir. Ekranda adın, kişisel notların veya cevapların yer almaz.</p>
  <p class="smallnote">Her tarayıcı için günlük rastgele bir kimlik kullanılır. Ayrılınca aktif sayısından düşersin. Günün toplamına katkın korunur.</p>
@@ -392,10 +392,10 @@ function renderLiveData(){
  $('news').innerHTML=[...posts,...events].sort((a,b)=>b.at-a.at).slice(0,5).map(e=>`<div class="eventN"><span class="stampN">${icon(e.ic)}</span><div>${e.text}<small>${new Date(e.at).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'})}</small></div></div>`).join('')||'<p class="subtle">İlk kaynak veya tamamlanan görev burada görünecek.</p>'
 }
 function about(){return `<article class="panelN aboutN"><h1>Bu atölye hakkında</h1>
- <h3>Okunan eser</h3><p>İbn Seyyidinnâs’ın Nûru’l-uyûn’undan üç kısa seçki kullanıldı. Sayfa numaraları, paylaşılan Etkileşimli Siyer PDF’sinde görülen Dârü’l-Minhâc, 2. baskı, 1427/2006 nüshasındaki 40, 41 ve 82. sayfalara aittir.</p>
+ <h3>Okunan eser</h3><p><strong>Nûru’l-uyûn fî telhîsi sîreti’l-emîni’l-me’mûn</strong></p><p class="eser-ar" lang="ar" dir="rtl">نور العيون في تلخيص سيرة الأمين المأمون</p><p>İbn Seyyidinnâs’ın bu eserinden üç kısa seçki kullanıldı. <a class="link-n" href="https://alminhaj.com/rAApmvp" rel="noopener noreferrer" target="_blank">Yayınevi kataloğu ↗</a></p><p> Sayfa numaraları, paylaşılan Etkileşimli Siyer PDF’sinde görülen Dârü’l-Minhâc, 2. baskı, 1427/2006 nüshasındaki 40, 41 ve 82. sayfalara aittir.</p>
  <h3>Kanıtı izle</h3><p>Türkçe karşılıklar ve dil açıklamaları atölye notlarıdır. Âyet, hadis, tefsir ve siyer için ilgili kaynağı açıp metni karşılaştır. Fıkıh notları karşılaştırmalı okuma içindir. Hata oyunundaki yapay zekâ cevapları eğitim için kurgulanmıştır.</p>
  <h3>Harita ve manzara</h3><p>Bağlantılar konulara göre kurulur. Manzara yapay zekâyla üretilmiş temsili bir çizimdir. Şemalar tarihî sınır veya kesin güzergâh göstermez.</p>
- <h3>Veriler ve katkılar</h3><p>Görev ilerlemen, defterin ve öğrettiğin sorular tarayıcında kalır. Katılmayı seçersen günlük görev sayacı anonim olarak çalışır. Onaylayıp gönderdiğin kaynak ortak veritabanına gider. Adını ve iletişim bilgilerini ekleme. Kendi kaydını aynı tarayıcıdan yönetebilirsin. Gizli sekme kapanınca veya site verisi silinince bu imkân kaybolabilir.</p>
+ <h3>Veriler ve katkılar</h3><p>Görev ilerlemen, defterin ve öğrettiğin sorular tarayıcında kalır. Katılmayı seçersen günlük görev sayacı anonim olarak çalışır. Onaylayıp gönderdiğin kaynak ortak veritabanına gider. Eşli deneyde soru, metin, yanıtlar ve kararlar sunucuya kaydedilir. İkiniz de karar verince gerekçeler birbirinize açılır. Adını ve iletişim bilgilerini ekleme. Kendi kaydını aynı tarayıcıdan yönetebilirsin. Gizli sekme kapanınca veya site verisi silinince bu imkân kaybolabilir.</p>
  <a class="link-n" href="./rehber.html">Seminer rehberi ${arrow}</a></article>`}
 function assistant(){modal('Kaynak asistanı','<div id="localAI"></div>');mountAssistant($('localAI'),{...bindings(),currentRows:()=>bindings().rows,trialStart:page==='asistan'&&param==='dene',manualStart:page==='asistan'&&param==='ekle'})}
 let returnTo='';
@@ -416,7 +416,7 @@ function render(){
   case 'lab':{
    el.innerHTML='<p class="loading">Laboratuvar açılıyor…</p>';
    const target=param;
-   import('./lab.js?v=1').then(({mountLab})=>{
+   import('./lab.js?v=uyun1').then(({mountLab})=>{
     if(el.isConnected)return mountLab(el,{target,read,write,go,copy,icon,esc,toast,
      api:(op,body={})=>call('library',{...body,action:'sina-'+op,token:secret(shared+'device')})})
    }).catch(()=>{if(el.isConnected)el.innerHTML='<p class="loading">Bu bölüm yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</p><a class="tool" href="#harita">Keşfet’e dön</a>'});

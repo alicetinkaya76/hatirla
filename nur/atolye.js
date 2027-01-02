@@ -72,7 +72,7 @@ export function workshopPage(root,{target,read,write,go,copy,icon,esc,toast,join
    rows.map(([q,k,why],i)=>'<fieldset class="wk-case" '+(final?'disabled':'')+'><legend>'+esc(q)+'</legend>'+choices('c'+i,verdicts)+(final?'<p class="wk-tip"><strong>'+verdicts[k]+'</strong> · '+why+'</p>':'')+'</fieldset>').join('')+
    (final?'<p>Bir arkadaşına kararlarından birini hangi satıra dayanarak verdiğini anlat.</p><a class="tool fill" href="#profil">'+icon('award')+'Keşif defterim</a><a class="tool fill" href="#kitap">Ortak kitabı aç</a><button id="wkRetry" type="button" class="link-n">Yalnız son turu tekrarla</button>':'<button id="wkFinish" class="cta fill" type="button">Kararlarımı kontrol et</button>')
  }
- root.innerHTML='<div class="wk"><div class="wk-cover"><div><div class="wk-kicker">NÛR · Öğrenci atölyesi</div><h1>Bir kelimenin <em>izinde</em></h1></div><span>'+(n+1)+' / 4</span></div>'+
+ root.innerHTML='<div class="wk"><div class="wk-cover"><div><div class="wk-kicker">Nûru’l-uyûn · Öğrenci atölyesi</div><h1>Bir kelimenin <em>izinde</em></h1></div><span>'+(n+1)+' / 4</span></div>'+
   '<div class="wk-nav" aria-label="Atölye adımları">'+scenes.map((s,i)=>'<a href="'+link(i)+'" '+(n===i?'aria-current="step"':'')+'>'+labels[i]+'</a>').join('')+'</div>'+
   '<div class="wk-card wk-stack">'+[opening,generation,inspect,end][n]()+'</div>'+
   '<div class="wk-bottom"><span id="wkStatus" role="status">'+(backup?'Geçici taslak. Kapatmadan önce kopyala.':'Notların bu tarayıcıda kalır.')+'</span><button type="button" id="wkClear">Atölye notlarını temizle</button></div>'+
@@ -90,7 +90,7 @@ export function workshopPage(root,{target,read,write,go,copy,icon,esc,toast,join
  on('wkNote',()=>{
   if(!d.sentence?.trim()){go('atolye','model');return}
   if(!required('judgment','Kararını seç.')||!required('reason','Kaynak ve gerekçeni yaz.')||!required('after','Son cümleni ekle.'))return;
-  copy(['NÛR · Kaynak denetimi',d.guess?'İlk tahminim · Hendek adı âyette geçiyor mu? '+['Geçiyor','Geçmiyor','Emin değilim'][d.guess]:'','İncelediğim cümle · '+d.sentence,'Kararım · '+['Korurum','Düzeltirim','Bekletirim'][d.judgment],'Dayanağım · '+d.reason,d.peer?'İtiraz veya soru · '+d.peer:'','Şimdi · '+d.after,'Diyanet · Ahzâb 33/9–11 · '+url].filter(Boolean).join('\n'))
+  copy(['Nûru’l-uyûn fî telhîsi sîreti’l-emîni’l-me’mûn · Kaynak denetimi',d.guess?'İlk tahminim · Hendek adı âyette geçiyor mu? '+['Geçiyor','Geçmiyor','Emin değilim'][d.guess]:'','İncelediğim cümle · '+d.sentence,'Kararım · '+['Korurum','Düzeltirim','Bekletirim'][d.judgment],'Dayanağım · '+d.reason,d.peer?'İtiraz veya soru · '+d.peer:'','Şimdi · '+d.after,'Diyanet · Ahzâb 33/9–11 · '+url].filter(Boolean).join('\n'))
  });
  on('wkFinish',()=>{for(let i=0;i<3;i++)if(!required('c'+i,'Üç yargı için de karar ver.'))return;d.finished=true;save();go('atolye','cikis')});
  on('wkRetry',()=>{if(!confirm('Yalnızca son turdaki üç karar silinsin mi?'))return;for(let i=0;i<3;i++)delete d['c'+i];delete d.finished;save();go('atolye','cikis')});

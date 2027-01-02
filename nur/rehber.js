@@ -59,7 +59,7 @@ async function copyText(value,notice,area,success){
 }
 const shareLink=$('share').href;
 $('copyLink').onclick=()=>copyText(shareLink,$('notice'),$('fallback'),'Öğrenci bağlantısı kopyalandı.');
-$('copy').onclick=()=>copyText('NÛR · Bir eser, yüz keşif\n\nTelefonunuzdan atölyeyi açın. Bir yapay zekâ yanıtını birlikte kaynaklardan kontrol edeceğiz. Atölye için hesap gerekmiyor. Dışarıdaki üretken modeli kullanmak isteğe bağlı.\n\n'+shareLink,$('notice'),$('fallback'),'Davet metni kopyalandı.');
+$('copy').onclick=()=>copyText('Nûru’l-uyûn fî telhîsi sîreti’l-emîni’l-me’mûn\nYapay zekâ atölyesi · Genç Ensar Konya\n\nTelefonunuzdan atölyeyi açın. Bir yapay zekâ yanıtını birlikte kaynaklardan kontrol edeceğiz. Atölye için hesap gerekmiyor. Dışarıdaki üretken modeli kullanmak isteğe bağlı.\n\n'+shareLink,$('notice'),$('fallback'),'Davet metni kopyalandı.');
 
 const pilot=$('pilotForm'),fields=[...pilot.querySelectorAll('select,input')];
 for(const field of fields){
@@ -86,7 +86,7 @@ function observation(){
  $('pilotReset').disabled=!error&&!lines.length;
  $('pilotNotice').textContent='';
  $('pilotFallback').hidden=true;$('pilotFallback').value='';
- return ['NÛR · 6 kişilik prova',...lines,...guide].join('\n')
+ return ['Nûru’l-uyûn fî telhîsi sîreti’l-emîni’l-me’mûn · 6 kişilik prova',...lines,...guide].join('\n')
 }
 pilot.onsubmit=e=>e.preventDefault();
 pilot.oninput=observation;

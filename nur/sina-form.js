@@ -1,4 +1,4 @@
-// NÛR · working drafts never go to the server until the reader confirms a preview.
+// Nûru’l-uyûn · working drafts never go to the server until the reader confirms a preview.
 const hendek={
  question:'Ahzâb 33/9’da Hendek adı geçiyor mu? Tefsir hangi bilgiyi ekliyor?',
  ref:'Diyanet · Kur’an Yolu, Ahzâb 33/9–11, meal ve tefsir',

@@ -61,13 +61,13 @@ export async function mountLab(root,ctx){
  const actionCard=(key,kind,head,desc,time,pic)=>'<a class="lb-tile" href="#lab/'+key+'"><span class="lb-stamp">'+icon(pic)+'</span><div><small>'+time+(read('lab.'+kind+'.done')?' · Tamamlandı':'')+'</small><h2>'+head+'</h2><p>'+desc+'</p></div>'+icon('chevron')+'</a>';
  function home(){
   const draft=read(draftKey),inProgress=read(soloKey);
-  shell('<section class="lb-intro"><div class="lb-over">NÛR · Uygulamalı atölye</div>'+motif+'<h1>Yapay zekâ<br><em>laboratuvarı</em></h1><p>Bir talimatı değiştir. İki yanıtı kaynakla sına. Kendi ürününü oluştur.</p><div class="lb-hero-actions">'+
+  shell('<section class="lb-intro"><div class="lb-over">Genç Ensar Konya</div>'+motif+'<h1>Yapay zekâ<br><em>laboratuvarı</em></h1><p>Bir talimatı değiştir. İki yanıtı kaynakla sına. Kendi ürününü oluştur.</p><div class="lb-hero-actions">'+
    link('lab/dene',draft?'Deneye dön':'İki yanıtı karşılaştır','layers')+link('birlikte/katil','Kodla katıl','lock','tool')+'</div></section>'+
    '<div class="lb-shortcuts">'+link('lab/deneyler','Deneylerim','user','lb-link')+link('lab/ornek','Hazır örnekle dene','spark','lb-link')+'</div>'+
    '<div class="lb-section"><h2>Sırada ne var?</h2><span>İstediğin yerden başla</span></div><div class="lb-tiles">'+
    actionCard('ogret','teach','Sen öğret','Dört tür kaynak hatasını bul. Düzeltmeni modele anlat.','4 dk · Hata avı','target')+
    actionCard('uret','studio','Üretim atölyesi','Kaynaktan oyun, sunum veya sesli anlatım hazırla.','8 dk · Tasarla','spark')+'</div>'+
-   '<details class="lb-help"><summary>İki telefondan nasıl deneriz?</summary><ol><li>İlk okur iki yanıtı hazırlar ve “Eşli dene”yi seçer. İsterse hazır örnekle başlar.</li><li>Yalnızca özel daveti diğer okura verir. NÛR yanıt sırasını karıştırır. İkinci okur ek talimatı kararlar açıklanınca görür.</li><li>İki okur da bağımsız karar verir. Sonra gerekçeleri ve istemleri karşılaştırır, yanıtı iyileştirir.</li></ol>'+note(reminder)+'</details>'+
+   '<details class="lb-help"><summary>İki telefondan nasıl deneriz?</summary><ol><li>İlk okur iki yanıtı hazırlar ve “Eşli dene”yi seçer. İsterse hazır örnekle başlar.</li><li>Yalnızca özel daveti diğer okura verir. Nûru’l-uyûn yanıt sırasını karıştırır. İkinci okur ek talimatı kararlar açıklanınca görür.</li><li>İki okur da bağımsız karar verir. Sonra gerekçeleri ve istemleri karşılaştırır, yanıtı iyileştirir.</li></ol>'+note(reminder)+'</details>'+
    '<div class="lb-shortcuts">'+link('birlikte','Birlikte Sına','user','lb-link')+link('atolye','Öğrenci atölyesi','book','lb-link')+'</div>',
    {home:true,top:inProgress?link('lab/tek','Tekli deneyim','bookmark','lb-link'):'<span class="lb-note">Tek başına veya eşli</span>'})
  }
@@ -113,11 +113,11 @@ export async function mountLab(root,ctx){
     (tab?warning('<b>Eklenen tek kural</b> · '+esc(d.rule)):'')+
     '<div class="lb-copy">'+launch('prompt','İstemi kopyala','copy','tool')+external+'</div>'+
     field('answer',(tab+1)+'. yanıt',d.answers[tab],1300,5,'Yalnızca yanıtı yapıştır…')+
-    launch('step',tab?'İki yanıtı incele':'İkinci isteme geç')+note('Erişebildiğin bir yapay zekâ aracını kullanabilirsin. NÛR harici bir modele kendiliğinden veri göndermez.')+'</div>'
+    launch('step',tab?'İki yanıtı incele':'İkinci isteme geç')+note('Erişebildiğin bir yapay zekâ aracını kullanabilirsin. Nûru’l-uyûn harici bir modele kendiliğinden veri göndermez.')+'</div>'
   }else{
    html=title(d.sample?'Alıştırma · Hazır yanıtlar':'Yalnızca önizleme','Nasıl deneyeceksin?',d.sample?'Bu iki örnek öğrenme amacıyla yazıldı. Canlı model yanıtı içermez.':'Karşılaştırmada yanıtların sırası rastgele belirlenecek.')+
     '<div class="lb-box"><h2 dir="auto">'+esc(d.question)+'</h2><details class="lb-prompt"><summary>Kaynağı ve iki yanıtı incele</summary>'+source(d)+d.answers.map((v,i)=>'<b>'+(i+1)+'. yanıt</b><p dir="auto">'+esc(v)+'</p>').join('')+'<b>Ek kural</b><p>'+esc(d.rule)+'</p></details>'+
-    warning('Eşli denemede kaynak, soru ve yanıtlar NÛR’a kaydedilir. Yalnız ikiniz görürsünüz. İkiniz de karar verdikten sonra ek kural ve gerekçeler açılır.')+
+    warning('Eşli denemede kaynak, soru ve yanıtlar atölyenin sunucusuna kaydedilir. Yalnız ikiniz görürsünüz. İkiniz de karar verdikten sonra ek kural ve gerekçeler açılır.')+
     launch('pair','Eşli dene','user')+launch('solo','Tek başıma dene','user','tool fill')+note('Tekli deney bu tarayıcıda kalır. Eşli davet tek kullanımlıktır ve 24 saat geçerlidir.')+'</div>'
   }
   shell(line+html,{top:phase?launch('prev','Önceki adım','','lb-link'):read(draftKey)?launch('clear','Taslağı temizle','','lb-link'):''})
@@ -276,7 +276,7 @@ export async function mountLab(root,ctx){
   const produce=target==='uret';
   shell(title('Yapay zekâ laboratuvarı',produce?'Üretim atölyesi':'Sen öğret')+'<div id="lbModule">Etkinlik açılıyor…</div>');
   const sub=q('#lbModule'),options={...ctx,seed:read('lab.production')||asSeed(hendek)};
-  const mount=produce?(await import('./uretim.js?v=1')).mountStudio:(await import('./ogret.js?v=1')).mountTeach;
+  const mount=produce?(await import('./uretim.js?v=uyun1')).mountStudio:(await import('./ogret.js?v=1')).mountTeach;
   if(active())mount(sub,options);return
  }
  root.addEventListener('input',e=>{

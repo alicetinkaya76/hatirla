@@ -235,7 +235,7 @@ function mountDecision(box,api){
   }
  }
  function note(){
-  return ['NÛR · Kanıt notum','İlk yargı — '+claims[d.claim][0],'İlk kararım — '+labels[d.answers[d.claim]],
+  return ['Nûru’l-uyûn fî telhîsi sîreti’l-emîni’l-me’mûn · Kanıt notum','İlk yargı — '+claims[d.claim][0],'İlk kararım — '+labels[d.answers[d.claim]],
    'Dayanağım — '+(d.line+1)+'. satır · '+passage[d.line],'Cümlem — '+d.sentence,'Gerekçem — '+d.reason,
    'Kaynak — '+refs.yol[0]+' · Atölye özeti',refs.yol[2]].join('\n\n')
  }

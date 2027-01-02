@@ -41,7 +41,7 @@ export function mountBook(el,api){
   ...examples.map(([t,items])=>[t,items.map(card).join('')]),
   ['Katkılar',shared.length?groups(shared).map(([t,items])=>'<h3 class="bk-topic">'+esc(t)+'</h3>'+items.map(card).join('')).join(''):'<p>Yönetici bir katılımcı kaynağını doğruladığında burada yerini alır. İlk araştırmanı sen paylaşabilirsin.</p><button class="bk-jump" type="button">'+icon('book')+' Kütüphaneyi aç</button>']
  ];
- el.innerHTML='<div class="bk-wrap"><section class="bk-intro"><div class="bk-cover" aria-hidden="true"><img src="../bir-satir/muhur.svg" alt=""><b>NÛR</b><em>Keşif Defteri</em><span>GENÇ ENSAR KONYA</span></div><div class="bk-copy"><small>'+esc(date)+' · Ortak kitap</small><h1>Keşif Defteri</h1><p>'+total+' atölye örneği'+(shared.length?' ve '+shared.length+' doğrulanmış katılımcı kaynağı':'')+'. Kitabı buradan oku veya telefonuna indir.</p><button class="bk-download" type="button">'+icon('download')+' PDF indir</button><p class="bk-status" role="status"></p></div></section>'+
+ el.innerHTML='<div class="bk-wrap"><section class="bk-intro"><div class="bk-cover" aria-hidden="true"><img src="../bir-satir/muhur.svg" alt=""><b>Nûru’l-uyûn</b><em>Keşif Defteri</em><span>GENÇ ENSAR KONYA</span></div><div class="bk-copy"><small>'+esc(date)+' · Ortak kitap</small><h1>Keşif Defteri</h1><p>'+total+' atölye örneği'+(shared.length?' ve '+shared.length+' doğrulanmış katılımcı kaynağı':'')+'. Kitabı buradan oku veya telefonuna indir.</p><button class="bk-download" type="button">'+icon('download')+' PDF indir</button><p class="bk-status" role="status"></p></div></section>'+
  '<section class="bk-reader"><div class="bk-tabs" role="group" aria-label="Kitap bölümleri">'+sections.map(([t],i)=>'<button type="button" data-bk="'+i+'">'+esc(t)+'</button>').join('')+'</div><article class="bk-page"></article><div class="bk-foot"><button type="button" class="bk-map">'+icon('map')+' Haritayı aç</button><button type="button" class="bk-next"></button></div></section></div>';
  const one=s=>el.querySelector('.bk-'+s);
  const tabs=Array.from(el.querySelectorAll('[data-bk]'));
@@ -71,7 +71,7 @@ export function mountBook(el,api){
    catch{status.textContent='Doğrulanan kayıtlar kontrol edilemedi. Bağlantını kontrol edip yeniden dene.';return}
    const data=snapshot({rows:fresh,samples:api.samples});
    const blob=await makeBook(data,n=>{status.textContent=n+'. sayfa hazırlanıyor…'});
-   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NUR-Kesif-Defteri.pdf';
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Nurul-uyun-Kesif-Defteri.pdf';
    document.body.appendChild(a);a.click();a.remove();
    status.textContent='PDF hazır. ';
    const retry=document.createElement('a');retry.href=a.href;retry.target='_blank';retry.rel='noopener';retry.textContent='Dosyayı aç';status.append(retry);
@@ -123,7 +123,7 @@ async function makeBook({shared,examples,total,date},progress){
  const [seal,books]=await Promise.all(['../bir-satir/muhur.svg','../kutuphane/raf.svg'].map(src=>new Promise(ok=>{
   const img=new Image();img.onload=()=>ok(img);img.onerror=()=>ok(null);img.src=src;
  })));
- await Promise.allSettled([['400 16px dm-sans','Şçğİ Nûr'],['600 16px dm-sans','İğşç abc'],['600 16px source-serif-4','Şçğİ Nûr'],['italic 16px source-serif-4','İşçğ abc'],['30px amiri','جَمْعُ']].map(([f,s])=>document.fonts.load(f,s)));
+ await Promise.allSettled([['400 16px dm-sans','Şçğİ Nûru’l-uyûn'],['600 16px dm-sans','İğşç abc'],['600 16px source-serif-4','Şçğİ Nûru’l-uyûn'],['italic 16px source-serif-4','İşçğ abc'],['30px amiri','جَمْعُ']].map(([f,s])=>document.fonts.load(f,s)));
  const pages=[];let links=[];
  function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
  function line(x,y,r,b,col='#d0d6ce',size=.75){c.strokeStyle=col;c.lineWidth=size;c.beginPath();c.moveTo(x,y);c.lineTo(r,b);c.stroke()}
@@ -155,7 +155,7 @@ async function makeBook({shared,examples,total,date},progress){
  function heading(label,title){
   rect(0,0,W,H,cream);
   if(seal)c.drawImage(seal,32,19,22,22);
-  write('NÛR   /   KEŞİF DEFTERİ',62,34,9.5,teal,sans,700);
+  write('Nûru’l-uyûn   /   KEŞİF DEFTERİ',62,34,9.5,teal,sans,700);
   write(label,416,34,10,muted,sans,550,'right');
   line(34,51,416,51);write(title,34,90,27,ink,ser,600);
   line(34,593,416,593);
@@ -179,9 +179,10 @@ async function makeBook({shared,examples,total,date},progress){
  }
  c.strokeStyle=gold;c.lineWidth=.7;c.strokeRect(14,14,422,608);
  if(seal)c.drawImage(seal,198,45,54,54);
- center('N Û R',134,21,gold,ser,650);
- center('Nûru’l-uyûn',211,48,cream,ser,600);
- center('Keşif Defteri',266,47,gold,ser,'italic');
+ center('İbn Seyyidinnâs',132,16,gold,ser,570);
+ center('Nûru’l-uyûn',188,47,cream,ser,600);
+ center('fî telhîsi sîreti’l-emîni’l-me’mûn',216,17,cream,ser,530);
+ center('Keşif Defteri',271,42,gold,ser,'italic');
  center('Bir Eser, Yüz Keşif',306,14,cream,sans,500);
  if(books)c.drawImage(books,40,327,370,185);
  line(128,531,322,531,gold);
