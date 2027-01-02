@@ -1,4 +1,4 @@
-'use strict';
+import {linkedSummary} from '../nur/linkler.js';
 const examples=[
   {
     "name": "Diyanet · Kur’an Yolu",
@@ -225,7 +225,7 @@ function citation(r){
  return '<div class="citation"><strong>'+esc(r.name)+'</strong><div>'+esc(r.place)+'</div>'+(u?'<a rel="noopener noreferrer" target="_blank" href="'+esc(u.href)+'">'+icon('link')+' Kaynağı aç · '+esc(u.hostname.replace('www.',''))+'</a>':'')+'</div>'
 }
 function bodyOf(r){
- return badges(r)+'<h3>'+esc(r.question)+'</h3><p dir="auto">'+esc(r.summary)+'</p>'+citation(r)
+ return badges(r)+'<h3>'+esc(r.question)+'</h3><p dir="auto">'+linkedSummary(r.summary)+'</p>'+citation(r)
 }
 function detail(r){
  const own=r.mine;
@@ -323,7 +323,7 @@ function form(r={},editing=''){
  modal(editing?'Kaynağı düzenle':'Kaynak paylaş',submissionNotice(editing)+
  (!editing&&!readLocal().length?'<details class="where"><summary>Önceki kayıtlarımı nasıl bulurum?</summary><p class="minor">Bu bağlantıyı kaynağı eklediğin telefonda, aynı tarayıcıyla aç. “Kaynak paylaş”a dokunduğunda kayıtların listelenir. Yedeğin varsa <a href="../hendek/#kaynaklar">Kişisel kaynaklarım</a> bölümünden yükleyebilirsin.</p></details>':'')+
  '<form id="editor"><label>Soru<input id="question" required minlength="4" maxlength="220" placeholder="Örn. Uhud’da okçular nerede görev aldı?"></label>'+
- '<label>Kısa özet<textarea id="summary" required rows="3" minlength="8" maxlength="500" placeholder="Kaynakta ne buldun? Kendi cümlelerinle yaz."></textarea></label>'+
+ '<label>Kısa özet<textarea id="summary" required rows="3" minlength="8" maxlength="500" placeholder="Bulgunu yaz. Birden fazla https:// bağlantısını aralarında boşluk bırakarak ekleyebilirsin."></textarea></label>'+
  '<div class="row">'+select('topic','Konu',topics,topicValue)+select('kind','Tür',kinds,r.kind||'Siyer')+'</div>'+
  '<label>Eser veya kurum<input id="name" required maxlength="120" placeholder="Örn. TDV İslâm Ansiklopedisi"></label>'+
  '<label>Sayfa, madde veya âyet<input id="place" required maxlength="100" placeholder="Örn. Uhud Gazvesi"></label>'+

@@ -4,7 +4,7 @@ import {mountQuests,quests} from './gorev.js';
 import {mountGraph} from './ag.js';
 import {mountReader} from './oku.js';
 import {mountBook} from './kitap.js';
-import {mountAssistant} from './asistan.js?v=cevap2';
+import {mountAssistant} from './asistan.js?v=kaynak3';
 const art={
  book:'M12 6Q7 3 2 4v15q6-1 10 2 4-3 10-2V4q-5-1-10 2v15',
  library:'M3 4h4v16H3zM7 5h4v15H7zM13 5l4-1 4 15-4 1zM3 8h8M3 16h8',
@@ -273,7 +273,7 @@ function add(parent='',state=null){
  <form class="formN" id="formN">
  <label>Araştırma sorusu<input name="question" required maxlength="220" minlength="4" placeholder="Hangi sorunun izini sürdün?"></label>
  <label>Kısa özet<textarea name="summary" aria-describedby="summaryHelpN" maxlength="500" minlength="8" rows="3" required placeholder="Bulgunu kendi cümlelerinle yaz."></textarea></label>
- <p class="smallnote" id="summaryHelpN">Özete bir HTTPS adresi yapıştırabilir veya aşağıdan birden fazla kitabı adıyla bağlayabilirsin.</p>
+ <p class="smallnote" id="summaryHelpN">Özete birden fazla https:// bağlantısı yapıştırabilirsin. Adreslerin arasına boşluk koy.</p>
  <details class="addRefN"><summary>Özete kitap bağlantısı ekle</summary>
  <label>Kitap adı ve sayfa<input id="bookLabelN" maxlength="100" placeholder="Örn. el-Muhtasar, 1/128"></label>
  <label>Sayfanın adresi<input id="bookHrefN" inputmode="url" autocapitalize="off" maxlength="460" placeholder="https://shamela.ws/book/…"></label>
@@ -391,7 +391,7 @@ function about(){return `<article class="panelN aboutN"><h1>Bu atölye hakkında
  <h3>Harita ve manzara</h3><p>Bağlantılar konulara göre kurulur. Manzara yapay zekâyla üretilmiş temsili bir çizimdir. Şemalar tarihî sınır veya kesin güzergâh göstermez.</p>
  <h3>Veriler ve katkılar</h3><p>Görev ilerlemen, defterin ve öğrettiğin sorular tarayıcında kalır. Katılmayı seçersen günlük görev sayacı anonim olarak çalışır. Onaylayıp gönderdiğin kaynak ortak veritabanına gider. Adını ve iletişim bilgilerini ekleme. Kendi kaydını aynı tarayıcıdan yönetebilirsin. Gizli sekme kapanınca veya site verisi silinince bu imkân kaybolabilir.</p>
  <a class="link-n" href="./rehber.html">Seminer rehberi ${arrow}</a></article>`}
-function assistant(){modal('Kaynak asistanı','<div id="localAI"></div>');mountAssistant($('localAI'),{...bindings(),manualStart:page==='asistan'&&param==='ekle'})}
+function assistant(){modal('Kaynak asistanı','<div id="localAI"></div>');mountAssistant($('localAI'),{...bindings(),currentRows:()=>bindings().rows,manualStart:page==='asistan'&&param==='ekle'})}
 function render(){
  dismiss();sheet.classList.remove('wideSheet');
  const [route,value]=location.hash.slice(1).split('/');

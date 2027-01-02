@@ -127,3 +127,5 @@ footer a{font-size:.875rem}
 #game:disabled{cursor:default;opacity:.55}
 @media(max-width:455px){nav:has(#unpublished:not([hidden])) svg{display:none}}
 @media(max-width:365px){nav:has(#unpublished:not([hidden])) button{font-size:.78rem;gap:3px}#unpublished{min-width:18px;padding:0 4px;height:18px;font-size:.7rem}}
+
+.refLinkN{overflow-wrap:anywhere;color:#006359;text-underline-offset:.17em;font-weight:650;text-decoration:underline}.refDomainN{font-size:.9em;font-weight:400}
