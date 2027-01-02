@@ -1,10 +1,11 @@
+import {workshopPage} from './atolye.js?v=1';
 import {linkedSummary,cardSummary} from './linkler.js';
 import {examples} from './kaynak.js';
-import {mountQuests,quests} from './gorev.js';
+import {mountQuests,quests} from './gorev.js?v=5';
 import {mountGraph} from './ag.js';
 import {mountReader} from './oku.js';
 import {mountBook} from './kitap.js';
-import {mountAssistant} from './asistan.js?v=kaynak3';
+import {mountAssistant} from './asistan.js?v=4';
 const art={
  book:'M12 6Q7 3 2 4v15q6-1 10 2 4-3 10-2V4q-5-1-10 2v15',
  library:'M3 4h4v16H3zM7 5h4v15H7zM13 5l4-1 4 15-4 1zM3 8h8M3 16h8',
@@ -142,6 +143,7 @@ function home(){
  <h1>Bir eser, <em>yüz keşif.</em></h1>
  <p>Arapça metne dokun, kaynakların izini sür. Keşiflerinle ortak bir kitap yaz.</p>
  <div class="toolbar"><a href="#oku" class="cta">${icon('book')} Okumaya başla</a>${btn('assistant','Kaynağa sor','spark')}</div></div><span class="artcaption">Temsilî Hicaz manzarası</span></div>
+ <a class="wide wk-home" href="#atolye">${icon("spark")}<span>Öğrenci atölyesi<small>Bir yanıtı kaynakla sına · 4 adım</small></span>${icon("chevron")}</a>
  <div class="wide homerow">
  <section><div class="stackline headingN"><h2 class="section-title">Bilgi haritası</h2>${btn('graph','Bağlantı ağı','layers','link-n')}</div>
  <div class="tabs" id="topicsN">${topicButtons()}</div>
@@ -325,7 +327,7 @@ function profile(){
  ['library','Kaynak Araştırmacısı','Bir kaynak paylaş ve yayımlansın.',c.own.length>0],
  ['book','Kök Avcısı','Kayıp kelime görevini çöz.',done.has('kok')],
  ['history','Tarih Kâşifi','Tarih ve mekân görevlerini tamamla.',done.has('tarih')&&done.has('mekan')],
- ['shield','Bilgi Doğrulayıcısı','Yapay zekânın hatasını kanıtla.',done.has('hata')],
+ ['shield','Bilgi Doğrulayıcısı','Hata oyunundaki 5 adımı tamamla.',done.has('hata')],
  ['layers','Disiplinler Arası Araştırmacı','İki farklı alandan kaynağı bağla.',c.valid.some(p=>getCard(p.a).kind!==getCard(p.b).kind)]
  ];
  $('zone').innerHTML=`<div class="stackline introN"><div><h1>Keşif defterim</h1><p class="subtle">Kişisel ilerlemen bu tarayıcıda saklanır.</p></div><a class="cta" href="#gorev">Görevlerim ${arrow}</a></div>
@@ -334,6 +336,7 @@ function profile(){
  <details class="panelN points"><summary>Puanlar nasıl hesaplanır?</summary>
  <p>İlk altı görevin her biri 10, yapay zekâdaki hatayı bulmak 40 puan. Tekrarlar ek puan getirmez.</p>
  <p>Yayımlanan her kaynağın 15, yönetici tarafından doğrulananlar ayrıca 30 puan. Başkasının kartına verdiğin katkı doğrulandığında 20 puan daha kazanırsın. Farklı iki kaynağı notla bağlamak 25 puan.</p><p>Paylaşım ve bağlantı puanları, hâlen erişebildiğin yayındaki kaynaklardan hesaplanır. Tarayıcı verilerini silersen ilerlemen ve kayıt yönetim anahtarın kaybolabilir.</p></details>
+ <div class="wk-links"><a href="#atolye/incele">Atölye notum</a><a href="#gorev/karar">Kanıt notum</a><a href="#atolye/cikis">Son tur</a></div>
  <div class="stackline subN"><h2 class="section-title">Kurduğum bağlar</h2>${btn('pair','Kaynakları bağla','link')}</div>
  ${pairs.length?pairs.map((p,i)=>`<article class="panelN memo"><p dir="auto">${esc(p.note)}</p><div class="toolbar">${[p.a,p.b].map(id=>getCard(id)?btn('detail',esc(getCard(id).question),'link','link-n',id):'<small>Kaynak artık erişilebilir değil.</small>').join('')}</div>${btn('forget','Notu sil','','link-n',i)}</article>`).join(''):'<p class="subtle">İki kaynağı karşılaştırıp yazdığın ilk not burada görünecek.</p>'}
  <div class="stackline subN"><h2 class="section-title">Derse katılım</h2><a class="link-n" href="#katil">${workshop?'Katılımı yönet':'Canlı derse katıl'} ${arrow}</a></div>`
@@ -343,7 +346,7 @@ function workshopButtons(){
  <h1>${workshop?'Derse katıldın':'Canlı derse katıl'}</h1>
  <p>Bugünkü katılımın ve tamamladığın görevler toplu sayaçlara eklenir. Ekranda adın, kişisel notların veya cevapların yer almaz.</p>
  <p class="smallnote">Her tarayıcı için günlük rastgele bir kimlik kullanılır. Ayrılınca aktif sayısından düşersin. Günün toplamına katkın korunur.</p>
- ${workshop?'<a class="cta fill" href="#gorev">Görevlere git '+arrow+'</a>'+btn('leave','Canlı dersten ayrıl','','link-n fill'):btn('join','Katıl ve başla','check','cta fill')+'<a class="link-n fill" href="#harita">Katılmadan keşfet</a>'}
+ ${workshop?'<a class="cta fill" href="#atolye">Atölyeye dön '+arrow+'</a>'+btn('leave','Canlı dersten ayrıl','','link-n fill'):btn('join','Katıl ve başla','check','cta fill')+'<a class="link-n fill" href="#atolye">Sayaçsız devam et</a>'}
  <div role="alert" id="joinError"></div></div>`
 }
 async function attend(join){
@@ -353,7 +356,7 @@ async function attend(join){
    secret(storage+'browser');if(!write('joined',dateId()))throw Error('Bu tarayıcıda site verilerine izin ver.');
    workshop=true;await pulse(true);
    if(errorFeed){workshop=false;write('joined',null);throw Error('Katılım doğrulanamadı. Tekrar dene.')}
-   go('gorev');toast('Katıldın. İlk görevini seç!')
+   go('atolye');toast('Katıldın. İlk tahminini yaz.')
   }else{
    await call('nur',{action:'leave',key:secret(storage+'browser')});workshop=false;write('joined',null);
    go('harita');toast('Canlı dersten ayrıldın.')
@@ -365,8 +368,8 @@ function live(){
  $('zone').innerHTML=`<div class="stackline introN"><div><span class="eyebrow">Seminer ekranı</span><h1>Canlı keşifler</h1></div><div class="toolbar"><a href="#katil" class="cta">${workshop?'Katılımım':'Derse katıl'}</a>${btn('full','Tam ekran','focus')}<a class="link-n" href="./rehber.html">Rehber ${arrow}</a></div></div>
  <div class="liveGrid">
  <div id="liveSummary"><p>Veriler alınıyor…</p></div>
- <aside class="panelN qrN"><img src="katil.png" alt="Canlı derse katılım QR kodu"><h3>Telefonunla katıl</h3>
- <p class="smallnote">Kodu okut ve “Katıl ve başla”ya dokun.</p>
+ <aside class="panelN qrN"><img src="atolye-qr.png" alt="Canlı derse katılım QR kodu"><h3>Telefonunla katıl</h3>
+ <p class="smallnote">Kodu okut veya bağlantıyı aç. Canlı sayaç isteğe bağlı.</p>
  ${btn('copyJoin','Katılım linkini kopyala','link','link-n fill')}</aside></div>
  <p class="smallnote" id="asof"></p><div class="homerow"><div><div class="stackline headingN"><h2 class="section-title">Bilgi haritası</h2>${btn('graph','Bağlantı ağı','layers','link-n')}</div>
  <div class="tabs" id="topicsN">${topicButtons()}</div><div id="tree">${network()}</div></div>
@@ -391,19 +394,23 @@ function about(){return `<article class="panelN aboutN"><h1>Bu atölye hakkında
  <h3>Harita ve manzara</h3><p>Bağlantılar konulara göre kurulur. Manzara yapay zekâyla üretilmiş temsili bir çizimdir. Şemalar tarihî sınır veya kesin güzergâh göstermez.</p>
  <h3>Veriler ve katkılar</h3><p>Görev ilerlemen, defterin ve öğrettiğin sorular tarayıcında kalır. Katılmayı seçersen günlük görev sayacı anonim olarak çalışır. Onaylayıp gönderdiğin kaynak ortak veritabanına gider. Adını ve iletişim bilgilerini ekleme. Kendi kaydını aynı tarayıcıdan yönetebilirsin. Gizli sekme kapanınca veya site verisi silinince bu imkân kaybolabilir.</p>
  <a class="link-n" href="./rehber.html">Seminer rehberi ${arrow}</a></article>`}
-function assistant(){modal('Kaynak asistanı','<div id="localAI"></div>');mountAssistant($('localAI'),{...bindings(),currentRows:()=>bindings().rows,manualStart:page==='asistan'&&param==='ekle'})}
+function assistant(){modal('Kaynak asistanı','<div id="localAI"></div>');mountAssistant($('localAI'),{...bindings(),currentRows:()=>bindings().rows,trialStart:page==='asistan'&&param==='dene',manualStart:page==='asistan'&&param==='ekle'})}
+let returnTo='';
 function render(){
  dismiss();sheet.classList.remove('wideSheet');
  const [route,value]=location.hash.slice(1).split('/');
  page=route||'harita';try{param=decodeURIComponent(value||'')}catch{param=''}
- if(!['harita','oku','gorev','kitaplik','kitap','profil','canli','katil','hakkinda','asistan'].includes(page))page='harita';
+ if(!['harita','oku','gorev','kitaplik','kitap','profil','canli','katil','hakkinda','asistan','atolye'].includes(page))page='harita';
  if(page==='harita'&&Object.hasOwn(atlas,param))chosen=param;
+ if(page==='atolye')returnTo=['model','incele','cikis'].includes(param)?param:'basla';
+ if(['canli','harita','profil'].includes(page))returnTo='';
  const selected=({kitap:'kitaplik',profil:'gorev',asistan:'harita'})[page]||page;
  for(const [id] of nav){if(id===selected)$('n-'+id).setAttribute('aria-current','page');else $('n-'+id).removeAttribute('aria-current')}
  app.innerHTML='<section class="wide area" id="zone"></section>';
  window.scrollTo(0,0);badge();
  const el=$('zone');
  switch(page){
+  case 'atolye':workshopPage(el,{target:param,read,write,go,copy,icon,esc,toast,joined:workshop});break;
   case 'oku':mountReader(el,bindings());break;
   case 'gorev':mountQuests(el,bindings());break;
   case 'kitaplik':library();break;
@@ -417,6 +424,7 @@ function render(){
   case 'hakkinda':el.innerHTML=about();break;
   default:app.innerHTML=home();if(page==='asistan')assistant()
  }
+ if(returnTo&&['oku','gorev','kitaplik'].includes(page))el.insertAdjacentHTML('beforebegin','<div class="wide wk-resume"><a href="#atolye'+(returnTo==='basla'?'':'/'+returnTo)+'">'+icon('book')+'Atölyeye dön</a><a href="#atolye/'+(page==='oku'?'model':'cikis')+'">'+(page==='oku'?'Modelle dene':'Son tur')+'</a></div>')
 }
 const ops={
  share:()=>copy('https://alicetinkaya76.github.io/hatirla/nur/'),topic:choose,read:t=>go('oku',t),place:locationInfo,quest:t=>go('gorev',t),graph:openGraph,detail,
@@ -426,14 +434,14 @@ const ops={
  scope:k=>{scope=k;max=12;listSources()},filter:k=>{filter=k;max=12;listSources()},
  all:()=>go('kitaplik'),more:()=>{max+=12;listSources()},
  sync:async()=>{try{await sync();if(page==='canli')await pulse();toast('Liste yenilendi.')}catch(e){toast(e.message)}},
- join:()=>attend(true),leave:()=>attend(false),copyJoin:()=>copy('https://alicetinkaya76.github.io/hatirla/nur/#katil'),
+ join:()=>attend(true),leave:()=>attend(false),copyJoin:()=>copy('https://alicetinkaya76.github.io/hatirla/nur/#atolye'),
  full:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('Tam ekran için tarayıcının menüsünü kullanabilirsin.')}}
 };
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-action]');if(b&&Object.hasOwn(ops,b.dataset.action))ops[b.dataset.action](b.dataset.val);
  const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.hash!=='#main'){e.preventDefault();render()}
 });
-sheet.addEventListener('close',()=>{graph=null;sheet.classList.remove('wideSheet');if(page==='asistan'&&['#asistan','#asistan/ekle'].includes(location.hash)){history.replaceState(null,'','#harita');page='harita'}});
+sheet.addEventListener('close',()=>{if(sheet.open)return;graph=null;sheet.classList.remove('wideSheet');if(page==='asistan'&&['#asistan','#asistan/ekle','#asistan/dene'].includes(location.hash)){history.replaceState(null,'','#harita');page='harita';if(returnTo)go('atolye',returnTo==='basla'?'':returnTo)}});
 window.addEventListener('hashchange',render);
 function beat(){
  if(document.hidden)return;

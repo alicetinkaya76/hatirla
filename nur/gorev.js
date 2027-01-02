@@ -95,7 +95,7 @@ export function mountQuests(el,api){
    '<div class="gx-journey">'+quests.map((q,n)=>{
     const ok=done.has(q.id),first=q===next;
     return btn('open-'+n,'<span class="gx-stamp">'+icon(ok?'check':q.icon)+'</span><span class="gx-label"><small>'+num(n+1)+' · '+q.field+'</small><strong>'+q.title+'</strong><span>'+q.sub+'</span></span><span class="gx-go">'+(ok?'Tekrar et':q.min+' dk')+icon('chevron')+'</span>','card'+(first?' gx-next':'')+(ok?' gx-done':'')+(q.id==='hata'?' gx-final':''))
-   }).join('')+'</div><div class="gx-after">'+btn('profile',icon('award')+' Puan ve rozetlerim','ghost')+'</div>';
+   }).join('')+'</div><div class="gx-after"><a class="gx-note-link" href="#gorev/karar">'+icon('book')+' Kanıt notum · İpucusuz tur '+icon('arrow')+'</a>'+btn('profile',icon('award')+' Puan ve rozetlerim','ghost')+'</div>';
   if(scroll)focus()
  }
  function open(n,scroll=true){
@@ -166,8 +166,9 @@ export function mountQuests(el,api){
   const next=nextQuest(quests.indexOf(quest)+1);
   box.innerHTML='<div class="gx-end"><span class="gx-stamp">'+icon('award')+'</span><span class="gx-eyebrow">'+(next?'Görev tamamlandı':'Yedi görevi tamamladın')+'</span><h2>'+quest.title+'</h2>'+
    '<p>'+(points>0?'<b>+'+points+' puan</b> · ':'Tekrar turu · ')+quest.steps.length+' adımın tamamını çözdün.</p>'+
-   '<p class="gx-result">'+(attempted?'Kanıta dönerek '+attempted+' adımda cevabını düzelttin.':'Her adımda ilk denemende doğru cevabı buldun.')+'</p>'+
-   (next?btn('open-'+quests.indexOf(next),'Sıradaki görev'+icon('arrow'),'primary'):btn('profile',icon('award')+' Rozetlerimi gör','primary'))+
+   '<p class="gx-result">'+(attempted?attempted+' adımda cevabını değiştirdin.':'Her adımda ilk denemende doğru cevabı buldun.')+'</p>'+
+   (quest.id==='hata'?'<div class="gx-invite"><span class="gx-eyebrow">İpucusuz tur · 3 dakika</span><h3>Bu kez kanıtı sen göster.</h3><p>Bedir üzerine üç yargıyı incele. Birini dayanağıyla yazıp telefonunda sakla.</p><a class="gx-primary" href="#gorev/karar">Kanıt notumu aç '+icon('arrow')+'</a></div>':'')+
+   (next?btn('open-'+quests.indexOf(next),'Sıradaki görev'+icon('arrow'),quest.id==='hata'?'ghost':'primary'):btn('profile',icon('award')+' Rozetlerimi gör',quest.id==='hata'?'ghost':'primary'))+
    '<div class="gx-tools">'+btn('home','Tüm görevler','ghost')+btn('library',icon('book')+' Kaynakları keşfet','ghost')+'</div></div>';
   focus()
  }
@@ -190,6 +191,146 @@ export function mountQuests(el,api){
    box.querySelector('h3').focus({preventScroll:true});box.scrollIntoView({block:'start'})
   }
  };
+ if(api.target==='karar'){mountDecision(box,api);return}
  const index=quests.findIndex(q=>q.id===api.target);
  if(index>=0)open(index,false);else home(false)
+}
+
+
+// An independent transfer task. The existing seven-quest counter and live
+// attendance never receive these answers, evidence choices or personal notes.
+const decisionKey='hatirla.nur.karar.bedir.v1';
+const labels=['Destekliyor','Çelişiyor','Yetmiyor'];
+const claims=[
+ ['Bedir, Medine’nin kuzeydoğusundaydı.',1,'İlk satırda güneybatı yazıyor. İki yön birbiriyle çelişiyor.'],
+ ['Bedir halkının tek geliri kervanlara verilen hizmetlerdi.',2,'Üçüncü satır bir gelir kaynağı gösteriyor. “Tek” diyebilmek için diğer gelirleri de araştırmak gerekir.'],
+ ['Mekke ile Medine arasındaki yol Bedir’de Suriye yönündeki kervan yoluyla birleşiyordu.',0,'İkinci satır iki yolun Bedir’de buluştuğunu söylüyor.']
+];
+const passage=refs.yol[1].match(/[^.]+\./g).map(s=>s.trim());
+const linesByClaim=[0,2,1];
+const blank=()=>({stage:1,answers:[-1,-1,-1],claim:0,line:-1,sentence:'',reason:''});
+const validIndex=v=>Number.isInteger(v)&&v>=0&&v<3;
+function loadDecision(){
+ try{
+  const data=JSON.parse(localStorage.getItem(decisionKey));
+  if(data&&[1,2,3].includes(data.stage)&&Array.isArray(data.answers)&&data.answers.length===3&&
+    data.answers.every(a=>validIndex(a)||(data.stage===1&&a===-1))&&validIndex(data.claim)&&
+    (validIndex(data.line)||(data.stage<3&&data.line===-1))&&
+    [data.sentence,data.reason].every(v=>typeof v==='string'&&v.length<=500))return data;
+ }catch{}
+ return blank()
+}
+function mountDecision(box,api){
+ let d=loadDecision();
+ const el=name=>box.querySelector('.gx-'+name);
+ const link='<a class="gx-original" href="'+refs.yol[2]+'" target="_blank" rel="noopener noreferrer">TDV · Bedir Gazvesi '+api.icon('link')+'</a>';
+ function save(){
+  const state=el('state');
+  try{
+   localStorage.setItem(decisionKey,JSON.stringify(d));
+   const txt=d.stage===3?'Notun bu tarayıcıda kayıtlı.':'Taslağın bu tarayıcıda saklanıyor.';
+   if(state.textContent!==txt)state.textContent=txt;
+  }catch{
+   state.textContent='Bu tarayıcı notu saklayamadı. Ayrılmadan önce notunu kopyala.';
+  }
+ }
+ function note(){
+  return ['NÛR · Kanıt notum','İlk yargı — '+claims[d.claim][0],'İlk kararım — '+labels[d.answers[d.claim]],
+   'Dayanağım — '+(d.line+1)+'. satır · '+passage[d.line],'Cümlem — '+d.sentence,'Gerekçem — '+d.reason,
+   'Kaynak — '+refs.yol[0]+' · Atölye özeti',refs.yol[2]].join('\n\n')
+ }
+ function render(focus=true){
+  box.innerHTML='<div class="gx-controls"><a href="#gorev">← Tüm görevler</a><span>İpucusuz tur · '+d.stage+' / 3</span></div>'+
+   '<div class="gx-steps" aria-hidden="true">'+[1,2,3].map(n=>'<i class="'+(d.stage>=n?'gx-complete':'')+'"></i>').join('')+'</div>'+
+   '<div class="gx-board gx-decision"><aside><div class="gx-heading"><span class="gx-stamp">'+api.icon('book')+'</span><h2 tabindex="-1">Kanıt notum</h2></div>'+
+   '<section class="gx-passage"><span class="gx-eyebrow">Bedir · Atölye özeti</span>'+
+   passage.map((line,i)=>'<p><b>'+(i+1)+'</b>'+line+'</p>').join('')+link+'</section>'+
+   '<small class="gx-local">Satır numaraları bu özete ait. Cevapların paylaşılmaz ve oyun puanını etkilemez. Kişisel bilgi yazma.</small></aside>'+
+   '<div class="gx-paper"><div class="gx-work"></div><p class="gx-state" role="status"></p></div></div>';
+  if(d.stage===1)decide();else if(d.stage===2)write();else compare();
+  save();
+  if(focus){
+   el('work').querySelector('h3').focus({preventScroll:true});
+   el('paper').scrollIntoView({block:'start'});
+  }
+ }
+ function decide(){
+  el('work').innerHTML='<h3 tabindex="-1">Özet bu yargıları destekliyor mu?</h3><p>Yalnızca üç satıra bakarak karar ver. Yargılar alıştırma için yazıldı.</p>'+
+   claims.map(([line],i)=>'<fieldset><legend>'+(i+1)+'. '+line+'</legend><div class="gx-judges">'+
+    labels.map((s,n)=>'<button type="button" data-claim="'+i+'" value="'+n+'" aria-pressed="'+(d.answers[i]===n)+'">'+s+'</button>').join('')+
+    '</div></fieldset>').join('')+'<button type="button" class="gx-primary gx-freeze"></button>';
+  const update=()=>{
+   const count=d.answers.filter(validIndex).length;
+   el('freeze').disabled=count!==3;
+   el('freeze').textContent=count===3?'Kararlarımı kaydet ve yazıya geç':'Kararların · '+count+' / 3';
+  };
+  update();
+  el('work').onclick=e=>{
+   const b=e.target.closest('[data-claim]');if(!b)return;
+   d.answers[+b.dataset.claim]=+b.value;
+   for(const other of b.parentElement.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b));
+   save();update();
+  };
+  el('freeze').onclick=()=>{d.stage=2;render()};
+ }
+ function write(){
+  el('work').innerHTML='<h3 tabindex="-1">Bir cümleyi savun ya da düzelt</h3><p>Yargılardan birini seç. Görüşünü hangi satıra dayandırdığını kendi sözlerinle yaz.</p>'+
+   '<form><label>Üzerinde çalışacağım yargı<select name="claim">'+
+   ['Bedir’in konumu','Halkın gelirleri','Kervan yolları'].map((s,i)=>'<option value="'+i+'">'+(i+1)+' · '+s+'</option>').join('')+'</select></label>'+
+   '<blockquote class="gx-claim"></blockquote><p class="gx-first"></p>'+
+   '<fieldset><legend>Dayanağım</legend><div class="gx-lines">'+passage.map((text,n)=>
+    '<label><input name="line" type="radio" value="'+n+'" required '+(d.line===n?'checked':'')+'><span>'+ (n+1)+'. '+text+'</span></label>').join('')+
+   '</div></fieldset><label>Cümlem<textarea name="sentence" dir="auto" rows="2" maxlength="500" required placeholder="Kaynağa dayanarak söyleyebileceğim…"></textarea></label>'+
+   '<label>Gerekçem<textarea name="reason" dir="auto" rows="2" maxlength="500" required placeholder="Bu ifadeyi korudum veya değiştirdim, çünkü…"></textarea></label>'+
+   '<button type="submit" class="gx-primary">Notumu kaydet ve karşılaştır</button></form>';
+  const form=box.querySelector('form'),fields=form.elements;
+  const showClaim=()=>{
+   el('claim').textContent=claims[d.claim][0];
+   el('first').textContent='İlk kararım · '+labels[d.answers[d.claim]];
+  };
+  fields.claim.value=String(d.claim);fields.sentence.value=d.sentence;fields.reason.value=d.reason;showClaim();
+  form.oninput=()=>{
+   d.claim=+fields.claim.value;showClaim();
+   d.line=fields.line.value===''?-1:+fields.line.value;
+   for(const name of ['sentence','reason']){
+    d[name]=fields[name].value;
+    fields[name].setCustomValidity(d[name].trim()?'':'Kendi cümleni yaz.');
+   }
+   save();
+  };
+  form.onsubmit=e=>{
+   e.preventDefault();form.oninput();
+   if(!form.reportValidity()||!validIndex(d.line))return;
+   d.stage=3;render();
+  };
+ }
+ function compare(){
+  const count=claims.filter(([,key],i)=>d.answers[i]===key).length;
+  const support=linesByClaim[d.claim];
+  el('work').innerHTML='<h3 tabindex="-1">İlk kararlarını karşılaştır</h3><p>Örnekle örtüşen kararların <b>'+count+' / 3</b>. Cümleni ve gerekçeni bir arkadaşınla birlikte değerlendir.</p>'+
+   claims.map(([line,key,why],i)=>'<div class="gx-checkline"><small class="'+(d.answers[i]===key?'gx-match':'gx-review')+'">'+(i+1)+' · Kararın “'+labels[d.answers[i]]+'”'+
+    (d.answers[i]===key?' · Uyumlu':' → “'+labels[key]+'”')+'</small><strong>'+line+'</strong><p>'+why+'</p></div>').join('')+
+   '<div class="gx-mynote"><small class="gx-eyebrow">Benim notum</small><h3 dir="auto"></h3><p dir="auto"></p><small></small></div>'+
+   (d.line===support?'<p class="gx-review-note">Seçtiğin satır örnektekiyle aynı. Bu satır cümlendeki her ayrıntıyı destekliyor mu?</p>':
+    '<p class="gx-review-note">Sen '+(d.line+1)+'. satırı seçtin. Örnek değerlendirme '+(support+1)+'. satıra dayanıyor. İki satırı yeniden oku. Hangisi kararını daha iyi açıklıyor?</p>')+
+   '<button type="button" class="gx-primary gx-copy">Kanıt notumu kopyala</button><div class="gx-clipboard" role="status"></div>'+
+   '<div class="gx-tools"><button type="button" class="gx-ghost gx-edit">Notu düzenle</button><button type="button" class="gx-ghost gx-discard">Sil ve yeniden dene</button></div>';
+  el('mynote').querySelector('h3').textContent=d.sentence;
+  el('mynote').querySelector('p').textContent=d.reason;
+  el('mynote').lastElementChild.textContent='Dayanağım · '+(d.line+1)+'. satır · '+passage[d.line];
+  el('edit').onclick=()=>{d.stage=2;render()};
+  el('discard').onclick=()=>{
+   if(!window.confirm('Bu turdaki notun ve kararların silinsin mi? İstersen önce kopyalayabilirsin.'))return;
+   d=blank();render(false);box.scrollIntoView({block:'start'});box.querySelector('h2').focus({preventScroll:true})
+  };
+  el('copy').onclick=async()=>{
+   const dest=el('clipboard'),text=note();
+   try{await navigator.clipboard.writeText(text);dest.textContent='Notun ve kaynak bağlantın kopyalandı.'}
+   catch{
+    dest.innerHTML='<label>Metni seçip kopyala<textarea readonly rows="5"></textarea></label>';
+    const field=dest.querySelector('textarea');field.value=text;field.focus();field.select()
+   }
+  };
+ }
+ render(false)
 }
