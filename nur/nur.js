@@ -1,4 +1,5 @@
-import {workshopPage} from './atolye.js?v=1';
+import {workshopPage} from './atolye.js?v=2';
+import {mountSina} from './sina.js?v=1';
 import {linkedSummary,cardSummary} from './linkler.js';
 import {examples} from './kaynak.js';
 import {mountQuests,quests} from './gorev.js?v=5';
@@ -143,7 +144,8 @@ function home(){
  <h1>Bir eser, <em>yüz keşif.</em></h1>
  <p>Arapça metne dokun, kaynakların izini sür. Keşiflerinle ortak bir kitap yaz.</p>
  <div class="toolbar"><a href="#oku" class="cta">${icon('book')} Okumaya başla</a>${btn('assistant','Kaynağa sor','spark')}</div></div><span class="artcaption">Temsilî Hicaz manzarası</span></div>
- <a class="wide wk-home" href="#atolye">${icon("spark")}<span>Öğrenci atölyesi<small>Bir yanıtı kaynakla sına · 4 adım</small></span>${icon("chevron")}</a>
+ <div class="wide sn-home"><a class="wk-home" href="#atolye">${icon("spark")}<span>Öğrenci atölyesi<small>Bir yanıtı kaynakla sına · 4 adım</small></span>${icon("chevron")}</a>
+ <a class="wk-home" href="#birlikte">${icon("user")}<span>Birlikte Sına<small>Bir arkadaşınla veya halkayla</small></span>${icon("chevron")}</a></div>
  <div class="wide homerow">
  <section><div class="stackline headingN"><h2 class="section-title">Bilgi haritası</h2>${btn('graph','Bağlantı ağı','layers','link-n')}</div>
  <div class="tabs" id="topicsN">${topicButtons()}</div>
@@ -400,16 +402,18 @@ function render(){
  dismiss();sheet.classList.remove('wideSheet');
  const [route,value]=location.hash.slice(1).split('/');
  page=route||'harita';try{param=decodeURIComponent(value||'')}catch{param=''}
- if(!['harita','oku','gorev','kitaplik','kitap','profil','canli','katil','hakkinda','asistan','atolye'].includes(page))page='harita';
+ if(!['harita','oku','gorev','kitaplik','kitap','profil','canli','katil','hakkinda','asistan','atolye','birlikte'].includes(page))page='harita';
  if(page==='harita'&&Object.hasOwn(atlas,param))chosen=param;
  if(page==='atolye')returnTo=['model','incele','cikis'].includes(param)?param:'basla';
  if(['canli','harita','profil'].includes(page))returnTo='';
- const selected=({kitap:'kitaplik',profil:'gorev',asistan:'harita'})[page]||page;
+ const selected=({kitap:'kitaplik',profil:'gorev',asistan:'harita',birlikte:'harita'})[page]||page;
  for(const [id] of nav){if(id===selected)$('n-'+id).setAttribute('aria-current','page');else $('n-'+id).removeAttribute('aria-current')}
  app.innerHTML='<section class="wide area" id="zone"></section>';
  window.scrollTo(0,0);badge();
  const el=$('zone');
  switch(page){
+  case 'birlikte':mountSina(el,{target:param,read,write,go,copy,icon,esc,toast,
+   api:(op,body={})=>call('library',{...body,action:'sina-'+op,token:secret(shared+'device')})});break;
   case 'atolye':workshopPage(el,{target:param,read,write,go,copy,icon,esc,toast,joined:workshop});break;
   case 'oku':mountReader(el,bindings());break;
   case 'gorev':mountQuests(el,bindings());break;

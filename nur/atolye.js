@@ -49,6 +49,7 @@ export function workshopPage(root,{target,read,write,go,copy,icon,esc,toast,join
    '<div class="wk-mini"><span class="wk-kicker">Aynı telefondan devam</span><p>Ortak ekrandaki yanıttan bir cümle yaz veya hazırlanmış örneği kullan.</p><button type="button" id="wkSample" class="tool">'+icon('book')+'Hazır örneği göster</button><div class="wk-stack" id="wkSampleText" '+(d.sample?'':'hidden')+'><small>Alıştırma için yazılmış örnek</small><p>'+example+'</p><button type="button" class="link-n" id="wkUse">İkinci cümleyi seç</button></div></div>'+
    field('sentence','İnceleyeceğin cümle','Yalnızca bir cümle yaz…',3,480)+
    '<button type="button" id="wkJudge" class="cta fill">Kaynağıyla karşılaştır</button>'+
+   '<a class="tool fill" href="#birlikte/atolye">'+icon('user')+'Birlikte Sına’ya götür</a>'+
    '<small>Telefondaki <a href="#asistan/dene">Kaynak asistanı</a> kayıtlar arasında arama yapar. Yeni cevap yazmaz.</small>';
  }
  function inspect(){
